@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Área de Evaluación C++: {{ ejercicio.titulo }} – LogicWeb UTA{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('theory.learning_path') }}" class="text-accent text-decoration-none">Mapa de Ruta</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Juez Online: Reto #{{ ejercicio.id }}</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-5 mt-3 align-items-center">
+        <div class="col-md-9">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-accent bg-opacity-10 rounded-3 border border-accent border-opacity-25 me-3">
+                    <i class="bi bi-terminal-fill text-accent fs-2"></i>
+                </div>
+                <div>
+                    <span class="text-secondary small fw-bold">JUEZ ONLINE C++ INTERACTIVO</span>
+                    <h2 class="text-white mb-0 fw-bold">{{ ejercicio.titulo }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('solved.view_solved', ejercicio_id=ejercicio.id) }}" class="btn btn-glass-secondary rounded-pill">
+                <i class="bi bi-search me-1"></i> Ver Guía Resuelta
+            </a>
+        </div>
+    </div>
+
+    <!-- Panel de Control e Interacción -->
+    <div class="row">
+        <!-- Formulario Interactivo de Parámetros (Lado Izquierdo) -->
+        <div class="col-lg-6 mb-4">
+            <div class="card card-glass border-0 p-4 shadow h-100 position-relative">
+                <!-- Overlay de Carga (Spinner) -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="text-center text-white">
+                        <div class="spinner-border text-accent mb-3" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">Procesando...</span>
+                        </div>
+                        <h5 class="fw-bold">Evaluando Algoritmo C++</h5>
+                        <p class="text-secondary small mb-0">Invocando binario a bajo nivel en el servidor...</p>
+                    </div>
+                </div>
+
+                <h4 class="text-white mb-3 fw-bold"><i class="bi bi-sliders text-accent me-1"></i> 1. Formulario de Parámetros</h4>
+                <p class="text-secondary small mb-4">{{ ejercicio.descripcion_caso_real }}</p>
+
+                <!-- Formulario AJAX -->
+                <form id="form-ejecutar-ejercicio" data-ejercicio-id="{{ ejercicio.id }}">
+                    {% for campo in formulario %}
+                    <div class="mb-4">
+                        <label for="{{ campo.id }}" class="form-label text-light-emphasis small fw-bold">{{ campo.label }}</label>
+                        <input type="{{ campo.tipo }}" class="form-control bg-transparent text-white border-secondary py-2.5" id="{{ campo.id }}" name="{{ campo.id }}" placeholder="{{ campo.placeholder }}" required>
+                        {% if campo.help %}
+                        <div class="form-text text-secondary small mt-1.5"><i class="bi bi-info-circle text-accent"></i> {{ campo.help }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-accent w-100 py-3 rounded-pill fw-bold" id="btn-submit-judge">
+                        <i class="bi bi-play-circle-fill me-1"></i> Ejecutar e Invocar C++
+                    </button>
+                </form>
+
+                <!-- Consejos Didácticos Básicos de Bajo Nivel -->
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-15">
+                    <h6 class="text-white fw-bold mb-2 small"><i class="bi bi-terminal me-1 text-muted"></i> Simula Casos del Juez Online:</h6>
+                    <div class="row text-secondary small">
+                        <div class="col-6 mb-1"><span class="badge bg-danger rounded">TLE</span> Ingresa <strong>9999</strong> (bucle infinito)</div>
+                        <div class="col-6 mb-1"><span class="badge bg-warning rounded">WA</span> Ingresa <strong>13</strong> (overflow Factorial)</div>
+                        <div class="col-6 mb-1"><span class="badge bg-danger rounded">RE</span> Ingresa <strong>0</strong> (division por cero en Año)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados del Juez Online (Lado Derecho) -->
+        <div class="col-lg-6 mb-4">
+            <!-- Contenedor dinámico del veredicto del Juez (cargado por Fetch API) -->
+            <div id="verdict-result-container" style="display: none;"></div>
+
+            <!-- Panel Inicial Fijo si no se ha ejecutado -->
+            <div class="card card-glass border-0 p-5 shadow text-center h-100 d-flex flex-column justify-content-center align-items-center" id="verdict-placeholder-card">
+                <div class="p-4 bg-dark bg-opacity-35 rounded-circle mb-3 border border-secondary border-opacity-15">
+                    <i class="bi bi-cpu text-accent fs-1"></i>
+                </div>
+                <h4 class="text-white fw-bold mb-2">Espera de Entrada</h4>
+                <p class="text-secondary small mx-auto" style="max-width: 320px;">Llena el formulario interactivo de la izquierda y haz clic en "Ejecutar" para mandar los datos a la consola C++ del servidor.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial de Intentos Específico de este Ejercicio (Módulo 13.6) -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card card-glass border-0 p-4 shadow">
+                <h4 class="text-white mb-4 fw-bold"><i class="bi bi-clock-history text-accent me-1"></i> Tus Últimos Intentos para este Desafío</h4>
+                
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle border-secondary border-opacity-15 mb-0 bg-transparent">
+                        <thead>
+                            <tr class="text-secondary small border-bottom border-secondary border-opacity-30">
+                                <th scope="col" class="py-3">Intento ID</th>
+                                <th scope="col" class="py-3">Datos Ingresados</th>
+                                <th scope="col" class="py-3">Salida Capturada (stdout)</th>
+                                <th scope="col" class="py-3">Estado Juez</th>
+                                <th scope="col" class="py-3">Fecha Evaluación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attempts-table-body">
+                            {% for intento in intentos %}
+                            <tr class="bg-transparent border-bottom border-secondary border-opacity-10 text-light-emphasis small">
+                                <td><span class="text-muted small">#{{ intento.id }}</span></td>
+                                <td>
+                                    <code class="text-light-accent">
+                                        {% for k, v in intento.datos_ingresados.items() %}
+                                            <strong>{{ k }}:</strong> {{ v }}{% if not loop.last %}, {% endif %}
+                                        {% endfor %}
+                                    </code>
+                                </td>
+                                <td>
+                                    <pre class="bg-dark text-light p-1 rounded font-monospace small mb-0 d-inline-block px-2" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code>{{ intento.resultado_obtenido.split('\n')[0] }}</code></pre>
+                                </td>
+                                <td>
+                                    {% if intento.estado_oj == 'AC' %}
+                                        <span class="badge badge-oj badge-oj-ac">AC</span>
+                                    {% elif intento.estado_oj == 'WA' %}
+                                        <span class="badge badge-oj badge-oj-wa">WA</span>
+                                    {% else %}
+                                        <span class="badge badge-oj badge-oj-re">{{ intento.estado_oj }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="text-muted small">{{ intento.fecha_intento.strftime('%d/%m/%Y %H:%M') }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr id="no-attempts-alert">
+                                <td colspan="5" class="text-center py-4 text-secondary small">
+                                    <i class="bi bi-journal-x fs-3 d-block mb-2"></i>
+                                    Aún no has realizado intentos de compilación para este reto.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Rendimiento y Gamificación – LogicWeb UTA{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Encabezado de Rendimiento -->
+    <div class="d-flex align-items-center mb-5 mt-3">
+        <div class="p-3 bg-accent bg-opacity-10 rounded-3 border border-accent border-opacity-25 me-3">
+            <i class="bi bi-speedometer2 text-accent fs-2"></i>
+        </div>
+        <div>
+            <span class="text-secondary small fw-bold">DASHBOARD DE RENDIMIENTO ESTUDIANTIL</span>
+            <h2 class="text-white mb-0 fw-bold">Panel de Control de Lógica C++</h2>
+        </div>
+    </div>
+
+    <!-- 1. Cuadro de Métricas Clave (Módulo 13.6) -->
+    <div class="row mb-5">
+        <div class="col-md-3 col-sm-6 mb-4 animate-pulse">
+            <div class="card card-glass border-0 stat-box h-100">
+                <span class="text-secondary small fw-bold d-block mb-1">TOTAL ENVIADOS</span>
+                <span class="stat-number text-white">{{ stats.total_intentos }}</span>
+                <span class="text-muted small d-block mt-2">Intentos de Compilación</span>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-4 animate-pulse">
+            <div class="card card-glass border-0 stat-box h-100">
+                <span class="text-secondary small fw-bold d-block mb-1">APROBADOS (AC)</span>
+                <span class="stat-number text-success">{{ stats.exitos_ac }}</span>
+                <span class="text-muted small d-block mt-2">Algoritmos Correctos</span>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-4 animate-pulse">
+            <div class="card card-glass border-0 stat-box h-100">
+                <span class="text-secondary small fw-bold d-block mb-1">TASA DE ACIERTO</span>
+                <span class="stat-number text-warning">{{ stats.tasa_acierto }}%</span>
+                <span class="text-muted small d-block mt-2">Relación de Aceptados</span>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-4 animate-pulse">
+            <div class="card card-glass border-0 stat-box h-100">
+                <span class="text-secondary small fw-bold d-block mb-1">COMPLETADO</span>
+                <span class="stat-number text-accent">{{ stats.progreso_porcentaje }}%</span>
+                <span class="text-muted small d-block mt-2">Nodos del Mapa</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Recompensas e Insignias Desbloqueadas (Gamificación) -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card card-glass border-0 p-4 shadow">
+                <h4 class="text-white mb-4 fw-bold"><i class="bi bi-trophy-fill text-warning me-1"></i> Tus Logros e Insignias Desbloqueados</h4>
+                
+                {% if stats.insignias %}
+                <div class="row">
+                    {% for badge in stats.insignias %}
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="badge-card card border-0 h-100">
+                            <div class="badge-icon">
+                                <i class="bi {{ badge.icono }} text-{{ badge.color }}"></i>
+                            </div>
+                            <h5 class="text-white fw-bold mb-1">{{ badge.titulo }}</h5>
+                            <p class="text-secondary small mb-0">{{ badge.descripcion }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 bg-dark bg-opacity-25 rounded border border-secondary border-opacity-15">
+                    <i class="bi bi-award text-muted fs-2 d-block mb-2"></i>
+                    <p class="text-secondary small mb-1">Aún no tienes insignias desbloqueadas.</p>
+                    <p class="text-muted small mb-0">¡Resuelve tu primer ejercicio interactivo con veredicto <span class="badge bg-success">AC</span> para ganar tu primer logro!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Historial de Intentos Global -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-glass border-0 p-4 shadow">
+                <h4 class="text-white mb-4 fw-bold"><i class="bi bi-clock-history text-accent me-1"></i> Historial Completo de Evaluaciones C++</h4>
+                
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle border-secondary border-opacity-15 mb-0 bg-transparent">
+                        <thead>
+                            <tr class="text-secondary small border-bottom border-secondary border-opacity-30">
+                                <th scope="col" class="py-3">ID Envíos</th>
+                                <th scope="col" class="py-3">Nombre del Ejercicio</th>
+                                <th scope="col" class="py-3">Valores Enviados</th>
+                                <th scope="col" class="py-3">Salida stdout C++</th>
+                                <th scope="col" class="py-3">Veredicto Juez</th>
+                                <th scope="col" class="py-3">Fecha y Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for intento in intentos %}
+                            {% set ej = ejercicios.get(intento.ejercicio_id) %}
+                            <tr class="bg-transparent border-bottom border-secondary border-opacity-10 text-light-emphasis small">
+                                <td><span class="text-muted small">#{{ intento.id }}</span></td>
+                                <td>
+                                    <span class="fw-bold text-white small d-block">
+                                        {% if ej %}{{ ej.titulo }}{% else %}Desafío #{{ intento.ejercicio_id }}{% endif %}
+                                    </span>
+                                    <span class="text-muted small">Unidad {% if ej %}{{ ej.unidad_id }}{% else %}-{% endif %}</span>
+                                </td>
+                                <td>
+                                    <code class="text-light-accent">
+                                        {% for k, v in intento.datos_ingresados.items() %}
+                                            <strong>{{ k }}:</strong> {{ v }}{% if not loop.last %}, {% endif %}
+                                        {% endfor %}
+                                    </code>
+                                </td>
+                                <td>
+                                    <pre class="bg-dark text-light p-1 rounded font-monospace small mb-0 d-inline-block px-2" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code>{{ intento.resultado_obtenido.split('\n')[0] }}</code></pre>
+                                </td>
+                                <td>
+                                    {% if intento.estado_oj == 'AC' %}
+                                        <span class="badge badge-oj badge-oj-ac">AC</span>
+                                    {% elif intento.estado_oj == 'WA' %}
+                                        <span class="badge badge-oj badge-oj-wa">WA</span>
+                                    {% else %}
+                                        <span class="badge badge-oj badge-oj-re">{{ intento.estado_oj }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="text-muted small">{{ intento.fecha_intento.strftime('%d/%m/%Y %H:%M') }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-secondary small">
+                                    <i class="bi bi-calendar2-x fs-2 d-block mb-2"></i>
+                                    No se registran envíos en tu historial académico.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
