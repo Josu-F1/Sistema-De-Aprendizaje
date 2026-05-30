@@ -177,6 +177,21 @@ h1, h2, h3, h4, h5, h6 {
 .text-secondary-chalk { color: #cbd5e1; }
 .text-muted-chalk { color: #64748b; }
 
+/* Brand Accent Text Utility Classes */
+.text-accent {
+    color: #818cf8 !important; /* Índigo vibrante en Modo Oscuro */
+}
+.text-light-accent {
+    color: #a5b4fc !important; /* Índigo suave en Modo Oscuro */
+}
+
+[data-theme="light"] .text-accent {
+    color: var(--academic-ink) !important; /* Tinta Índigo profunda en Modo Claro */
+}
+[data-theme="light"] .text-light-accent {
+    color: var(--academic-ink-light) !important; /* Tinta Índigo suave en Modo Claro */
+}
+
 /* Custom scrollbar matching chalkboard */
 ::-webkit-scrollbar {
     width: 8px;
@@ -206,9 +221,18 @@ h1, h2, h3, h4, h5, h6 {
 .brand-text {
     font-size: 1.5rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #818cf8 100%); /* Blanco a Índigo brillante en Modo Oscuro */
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: #ffffff; /* Fallback */
+    transition: all 0.3s ease;
+}
+
+[data-theme="light"] .brand-text {
+    background: linear-gradient(135deg, #0f172a 0%, var(--academic-ink) 100%) !important; /* Carbón a Tinta Violeta en Modo Claro */
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: #0f172a !important; /* Fallback */
 }
 
 .navbar-nav .nav-link {
@@ -939,5 +963,48 @@ p.lead {
 [data-theme="light"] .exercise-circle-node.completed i {
     color: var(--mint-approved) !important; /* Icono check en color de tinta verde */
 }
+
+/* ==========================================================================
+   DISEÑO PREMIUM BLUEPRINT PARA ESPERA DE ENTRADA (JUEZ ONLINE)
+   ========================================================================== */
+.placeholder-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.08);
+    border: 2px dashed var(--academic-ink-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.05);
+    animation: placeholderPulse 3s infinite ease-in-out;
+    transition: all 0.3s ease;
+}
+
+@keyframes placeholderPulse {
+    0% {
+        transform: scale(1);
+        border-color: var(--academic-ink-light);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.05);
+    }
+    50% {
+        transform: scale(1.05);
+        border-color: #06b6d4; /* Destello cian didáctico */
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+    }
+    100% {
+        transform: scale(1);
+        border-color: var(--academic-ink-light);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.05);
+    }
+}
+
+[data-theme="light"] .placeholder-icon-wrapper {
+    background: rgba(99, 102, 241, 0.04) !important;
+    border: 2px dashed var(--academic-ink) !important;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.04) !important;
+}
+
 
 

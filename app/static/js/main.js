@@ -114,7 +114,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 if (resultado.success) {
                     // Ocultar placeholder inicial
-                    if (verdictPlaceholder) verdictPlaceholder.style.display = "none";
+                    if (verdictPlaceholder) {
+                        verdictPlaceholder.classList.add("d-none");
+                        verdictPlaceholder.classList.remove("d-flex");
+                    }
                     
                     // Renderizar veredicto interactivo (Sello del Docente + Pestañas)
                     actualizarVeredictoUI(resultado, verdictContainer, ejercicioId);
