@@ -1,23 +1,50 @@
 /**
- * LogicWeb UTA - Client-Side Interactive Engine
- * Orchestrates AJAX submissions to the C++ judge, handles dynamic DOM updates,
- * manages loading states, and processes code visualization interactions.
+ * LogicWeb UTA - Client-Side Interactive Engine (EdTech Cozy Redesign)
+ * Orchestrates AJAX submissions, handles paper stamp animations,
+ * manages academic classroom tabs, and coordinates C++ annotator interaction.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Inicializar el visualizador interactivo de líneas de código C++
+    // 0. Inicializar y Gestionar el Tema (Claro / Oscuro)
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    const themeIcon = document.getElementById("theme-toggle-icon");
+    
+    const aplicarTema = (tema) => {
+        if (tema === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+            if (themeIcon) {
+                themeIcon.className = "bi bi-moon-fill text-accent";
+            }
+        } else {
+            document.documentElement.removeAttribute("data-theme");
+            if (themeIcon) {
+                themeIcon.className = "bi bi-sun-fill text-warning";
+            }
+        }
+    };
+
+    // Inicialización al cargar la página
+    const temaGuardado = localStorage.getItem("theme") || "dark";
+    aplicarTema(temaGuardado);
+
+    // Evento Click para alternar temas
+    if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+            const temaActual = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            const nuevoTema = temaActual === "light" ? "dark" : "light";
+            localStorage.setItem("theme", nuevoTema);
+            aplicarTema(nuevoTema);
+        });
+    }
+
+    // 1. Inicializar el anotador táctil de C++
     const lineasCodigo = document.querySelectorAll(".code-line-commented");
     const panelExplicacion = document.getElementById("cpp-line-explanation");
     
     lineasCodigo.forEach(linea => {
         linea.addEventListener("click", () => {
-            // Quitar clase activa de todas las líneas
             lineasCodigo.forEach(l => l.classList.remove("bg-primary-subtle", "border-start", "border-primary", "border-3"));
-            
-            // Activar la línea cliqueada
             linea.classList.add("bg-primary-subtle", "border-start", "border-primary", "border-3");
-            
-            // Obtener explicación desde el atributo de datos
             const explicacion = linea.getAttribute("data-explanation");
             if (panelExplicacion && explicacion) {
                 panelExplicacion.innerHTML = `
@@ -43,15 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const loadingOverlay = document.getElementById("loading-overlay");
             const btnSubmit = formEjecutar.querySelector("button[type='submit']");
             const verdictContainer = document.getElementById("verdict-result-container");
+            const verdictPlaceholder = document.getElementById("verdict-placeholder-card");
             
-            // Recoger datos del formulario
             const formData = new FormData(formEjecutar);
             const data = {};
-            formData.forEach((value, key) => {
-                data[key] = value;
-            });
+            formData.forEach((value, key) => data[key] = value);
             
-            // Validaciones preventivas en el cliente
             let hayErrores = false;
             formEjecutar.querySelectorAll("input").forEach(input => {
                 if (input.value.trim() === "") {
@@ -62,47 +86,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             
-            if (hayErrores) {
-                return;
-            }
+            if (hayErrores) return;
 
-            // Mostrar estado de carga (Bootstrap spinners y overlay)
+            // Mostrar cargando con desenfoque
             if (loadingOverlay) loadingOverlay.style.display = "flex";
             if (btnSubmit) {
                 btnSubmit.disabled = true;
-                btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Evaluando en Juez C++...`;
+                btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Compilando C++...`;
             }
 
             try {
-                // Petición Fetch API asíncrona (JSON)
                 const respuesta = await fetch(`/interactive/${ejercicioId}/run`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(data)
                 });
                 
                 const resultado = await respuesta.json();
                 
                 if (resultado.success) {
-                    // Actualizar el DOM con el veredicto del Juez C++
-                    actualizarVeredictoUI(resultado, verdictContainer);
+                    // Ocultar placeholder inicial
+                    if (verdictPlaceholder) verdictPlaceholder.style.display = "none";
                     
-                    // Sincronizar dinámicamente la tabla de intentos sin recargar
+                    // Renderizar veredicto interactivo (Sello del Docente + Pestañas)
+                    actualizarVeredictoUI(resultado, verdictContainer, ejercicioId);
+                    
+                    // Sincronizar tabla de intentos sin recarga
                     agregarIntentoATabla(resultado, data);
                     
-                    // Desplazarse de forma fluida hacia el veredicto
                     verdictContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 } else {
-                    mostrarAlertaVisual(resultado.error || "Ocurrió un error en la evaluación.");
+                    mostrarAlertaVisual(resultado.error || "Error en la compilación.");
                 }
                 
             } catch (error) {
-                console.error("Error al enviar la petición:", error);
-                mostrarAlertaVisual("Fallo de red o error interno en el servidor de compilación.");
+                console.error("Fetch error:", error);
+                mostrarAlertaVisual("Fallo de red al conectar con el servidor de evaluación.");
             } finally {
-                // Quitar estado de carga
                 if (loadingOverlay) loadingOverlay.style.display = "none";
                 if (btnSubmit) {
                     btnSubmit.disabled = false;
@@ -114,29 +134,34 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Renderiza dinámicamente las tarjetas de veredicto según el estado devuelto (AC, WA, RE, TLE)
+ * Renderiza el veredicto didáctico con el "Sello del Docente" y un sistema de pestañas de cuaderno de laboratorio
  */
-function actualizarVeredictoUI(resultado, container) {
+function actualizarVeredictoUI(resultado, container, ejercicioId) {
     if (!container) return;
     
     const { estado_oj, salida, tiempo_ejecucion, feedback } = resultado;
+    ejercicioId = parseInt(ejercicioId);
     
-    // Asignar icono y clase de color según el Online Judge
+    // Determinar tokens del sello
     let claseCard = "verdict-ac";
-    let iconClass = "bi-check-circle-fill text-success";
-    let badgeClass = "badge-oj-ac";
+    let textStamp = "ACCEPTED";
+    let classStamp = "stamp-mark-ac";
     
     if (estado_oj === "WA") {
         claseCard = "verdict-wa";
-        iconClass = "bi-exclamation-triangle-fill text-warning";
-        badgeClass = "badge-oj-wa";
-    } else if (estado_oj === "RE" || estado_oj === "TLE") {
-        claseCard = `verdict-${estado_oj.toLowerCase()}`;
-        iconClass = "bi-exclamation-octagon-fill text-danger";
-        badgeClass = "badge-oj-re";
+        textStamp = "REVISAR";
+        classStamp = "stamp-mark-wa";
+    } else if (estado_oj === "RE") {
+        claseCard = "verdict-re";
+        textStamp = "FALLO RE";
+        classStamp = "stamp-mark-re";
+    } else if (estado_oj === "TLE") {
+        claseCard = "verdict-tle";
+        textStamp = "BUCLE TLE";
+        classStamp = "stamp-mark-tle";
     }
     
-    // Construir la lista de recomendaciones
+    // Generar recomendaciones
     const listaRecomendaciones = feedback.recomendaciones.map(rec => `
         <li class="mb-2 d-flex align-items-start">
             <i class="bi bi-arrow-right-short text-accent me-1 fs-5 mt-0.5"></i>
@@ -144,41 +169,101 @@ function actualizarVeredictoUI(resultado, container) {
         </li>
     `).join("");
 
+    // Generar explicación del concepto clave por ejercicio
+    let conceptoClave = "";
+    if (ejercicioId === 1) {
+        conceptoClave = `
+            <p><strong>Límite de Tipo Físico en C++:</strong> En C++, un <code>int</code> tiene un límite firmado de 32 bits (2,147,483,647). Al calcular el factorial de 13, el número resultante supera esta capacidad física.</p>
+            <p class="mb-0">El procesador de la máquina no detiene el programa, simplemente desborda el bit de signo, devolviendo un valor inválido (negativo). Para solucionar esto en programas reales, se debe validar preventivamente el número o emplear variables tipo <code>long long</code> de 64 bits.</p>
+        `;
+    } else if (ejercicioId === 2) {
+        conceptoClave = `
+            <p><strong>Condicionales Compuestos en C++:</strong> El orden de evaluación y la precedencia de operadores lógicos es vital. La expresión <code>(year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)</code> evalúa primero los paréntesis.</p>
+            <p class="mb-0">Si ingresaste <strong>0</strong>, el simulador del Juez C++ provocó una división por cero didáctica (Floating Point Exception) para demostrar que los valores atípicos colapsan ejecutables que no validan sus parámetros.</p>
+        `;
+    } else if (ejercicioId === 3) {
+        conceptoClave = `
+            <p><strong>Complejidad e Iteración Optimizada:</strong> En el bucle de validación de primos, la condición de parada <code>i * i <= n</code> es equivalente a evaluar hasta la raíz cuadrada de N (√N).</p>
+            <p class="mb-0">Esto reduce el número de operaciones de millones de ciclos a solo unos pocos miles, garantizando que el programa nunca exceda el tiempo límite de ejecución (TLE) en el servidor y protegiendo tus bases de datos.</p>
+        `;
+    } else if (ejercicioId === 4) {
+        conceptoClave = `
+            <p><strong>Ordenación de Vectores:</strong> El uso de <code>std::sort</code> implementa el algoritmo <em>Introsort</em> (una mezcla híbrida de QuickSort, HeapSort e InsertionSort).</p>
+            <p class="mb-0">Es una de las funciones más rápidas y seguras de C++ estándar, ideal para ordenar ráfagas de datos en pilotos automáticos e instrumentos de aviónica.</p>
+        `;
+    }
+
     container.innerHTML = `
-        <div class="card card-glass border-0 verdict-card ${claseCard} animate-fade-in mb-4">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title m-0 d-flex align-items-center">
-                        <i class="bi ${iconClass} fs-3 me-2"></i>
-                        <span class="verdict-title fw-bold">${feedback.titulo}</span>
-                    </h5>
-                    <span class="badge badge-oj ${badgeClass}">${estado_oj}</span>
-                </div>
-                
-                <div class="mb-3">
-                    <p class="text-muted small mb-1">Métricas de Ejecución:</p>
-                    <span class="badge bg-dark border border-secondary text-secondary py-1.5 px-3">
-                        <i class="bi bi-clock me-1"></i> Tiempo: ${tiempo_ejecucion} ms
-                    </span>
-                </div>
-                
-                <div class="mb-3">
-                    <p class="text-muted small mb-1">Salida Estándar (stdout C++):</p>
-                    <pre class="bg-black text-light p-3 rounded font-monospace small border border-secondary mb-0" style="max-height: 200px; overflow-y: auto;"><code>${salida || '(Sin salida)'}</code></pre>
-                </div>
-                
-                <div class="mt-3 bg-dark bg-opacity-25 p-3 rounded border border-light border-opacity-10">
-                    <h6 class="text-white mb-2 fw-semibold">
-                        <i class="bi bi-lightbulb-fill text-warning me-1"></i> Retroalimentación y Análisis de Lógica:
-                    </h6>
-                    <ul class="list-unstyled mb-0 text-secondary small">
-                        ${listaRecomendaciones}
-                    </ul>
+        <div class="card card-glass border-0 verdict-card ${claseCard} mb-4 position-relative">
+            <!-- Sello del Docente (Signature Watermark) -->
+            <div class="stamp-mark ${classStamp}">
+                ${textStamp}
+            </div>
+
+            <div class="card-body p-1">
+                <h5 class="text-white fw-bold mb-1">${feedback.titulo}</h5>
+                <p class="text-muted small mb-3"><i class="bi bi-cpu me-1"></i> Invocado con éxito en ${tiempo_ejecucion} ms</p>
+
+                <!-- Pestañas del Cuaderno de Laboratorio -->
+                <ul class="nav nav-tabs nav-tabs-classroom border-secondary border-opacity-25" id="classroomTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="analisis-tab" data-bs-toggle="tab" data-bs-target="#analisis-pane" type="button" role="tab" aria-controls="analisis-pane" aria-selected="true">
+                            <i class="bi bi-journal-text me-1"></i> Análisis
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="consola-tab" data-bs-toggle="tab" data-bs-target="#consola-pane" type="button" role="tab" aria-controls="consola-pane" aria-selected="false">
+                            <i class="bi bi-terminal me-1"></i> Consola C++
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="concepto-tab" data-bs-toggle="tab" data-bs-target="#concepto-pane" type="button" role="tab" aria-controls="concepto-pane" aria-selected="false">
+                            <i class="bi bi-lightbulb me-1"></i> Concepto Clave
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Contenido de las Pestañas -->
+                <div class="tab-content" id="classroomTabsContent">
+                    <!-- Ficha 1: Análisis Didáctico -->
+                    <div class="tab-pane fade show active" id="analisis-pane" role="tabpanel" aria-labelledby="analisis-tab" tabindex="0">
+                        <div class="bg-dark bg-opacity-20 p-3 rounded border border-light border-opacity-5">
+                            <h6 class="text-white mb-2 small fw-bold">
+                                <i class="bi bi-journal-bookmark-fill text-warning me-1"></i> Notas del Profesor:
+                            </h6>
+                            <ul class="list-unstyled mb-0 text-secondary small">
+                                ${listaRecomendaciones}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Ficha 2: Consola stdout C++ -->
+                    <div class="tab-pane fade" id="consola-pane" role="tabpanel" aria-labelledby="consola-tab" tabindex="0">
+                        <p class="text-muted small mb-2">Flujo de salida estándar (std::cout) capturado:</p>
+                        <pre class="bg-black text-light p-3 rounded font-monospace small border border-secondary border-opacity-20 mb-0" style="max-height: 160px; overflow-y: auto;"><code>${salida || '(Sin salida)'}</code></pre>
+                    </div>
+
+                    <!-- Ficha 3: Concepto Clave C++ -->
+                    <div class="tab-pane fade" id="concepto-pane" role="tabpanel" aria-labelledby="concepto-tab" tabindex="0">
+                        <div class="bg-dark bg-opacity-35 p-3 rounded border border-secondary border-opacity-20 small text-secondary">
+                            ${conceptoClave}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     `;
     container.style.display = "block";
+    
+    // Inicializar el sistema de pestañas de Bootstrap en el contenedor inyectado
+    const triggerTabList = [].slice.call(container.querySelectorAll('#classroomTabs button'));
+    triggerTabList.forEach(triggerEl => {
+        const tabTrigger = new bootstrap.Tab(triggerEl);
+        triggerEl.addEventListener('click', event => {
+            event.preventDefault();
+            tabTrigger.show();
+        });
+    });
 }
 
 /**
@@ -192,20 +277,15 @@ function agregarIntentoATabla(resultado, inputs) {
     if (vacioAlerta) vacioAlerta.style.display = "none";
     
     const { intento_id, estado_oj, salida } = resultado;
-    
-    // Crear inputs de forma legible
     const inputsStr = Object.entries(inputs).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(", ");
     
-    // Obtener badge class
     let badgeClass = "badge-oj-ac";
     if (estado_oj === "WA") badgeClass = "badge-oj-wa";
     if (estado_oj === "RE" || estado_oj === "TLE") badgeClass = "badge-oj-re";
     
-    // Formatear fecha
     const fecha = new Date().toLocaleString('es-ES', { hour12: false });
-    
     const nuevaFila = document.createElement("tr");
-    nuevaFila.className = "animate-fade-in bg-transparent border-bottom border-secondary border-opacity-20";
+    nuevaFila.className = "animate-fade-in bg-transparent border-bottom border-secondary border-opacity-20 text-light-emphasis small";
     nuevaFila.innerHTML = `
         <td><span class="text-muted small">#${intento_id}</span></td>
         <td><code class="text-light-accent">${inputsStr}</code></td>
@@ -214,12 +294,11 @@ function agregarIntentoATabla(resultado, inputs) {
         <td><span class="text-muted small">${fecha}</span></td>
     `;
     
-    // Insertar al principio de la tabla
     tablaCuerpo.insertBefore(nuevaFila, tablaCuerpo.firstChild);
 }
 
 /**
- * Muestra alertas emergentes ante errores de red o excepciones controladas
+ * Muestra alertas de red amigables
  */
 function mostrarAlertaVisual(mensaje) {
     const mainContent = document.getElementById("main-content-area");

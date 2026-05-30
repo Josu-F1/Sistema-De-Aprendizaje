@@ -1,163 +1,305 @@
 /* ==========================================================================
-   DESIGN SYSTEM - LOGICWEB UTA
-   Sleek Space-Dark Aesthetics, Glassmorphism, and Learning Path Skill Trees
+   DISEÑO ACADÉMICO COZY - LOGICWEB UTA (Signature interface-design)
+   Cuaderno de Apuntes de Laboratorio, Pizarras de Tiza y Sellos de Aprobación
    ========================================================================== */
 
 :root {
-    --bg-primary: #0a0e17;
-    --bg-secondary: #0f172a;
-    --glass-bg: rgba(15, 23, 42, 0.65);
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --bg-universe: #070a13;
+    --chalkboard-bg: #1e293b;
+    --paper-bg: rgba(30, 41, 59, 0.7);
+    --grid-line: rgba(99, 102, 241, 0.05);
     
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted-accent: #6366f1;
+    /* Academic Cozy Tokens */
+    --academic-ink: #6366f1;
+    --academic-ink-light: #818cf8;
+    --mint-approved: #10b981;
+    --lightbulb-amber: #f59e0b;
+    --coral-correction: #f43f5e;
+    --chalkboard-white: #f8fafc;
     
-    /* Neon Palettes */
-    --accent-color: #7c3aed; /* Violet */
-    --accent-glow: rgba(124, 58, 237, 0.4);
+    --border-chalk: rgba(255, 255, 255, 0.06);
+    --radius-cozy: 20px;
+    --spacing-base: 8px;
+    --gradient-body: radial-gradient(circle at 50% 0%, #171738 0%, var(--bg-universe) 100%);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.25);
     
-    --ac-color: #10b981; /* Emerald */
-    --ac-glow: rgba(16, 185, 129, 0.25);
-    
-    --wa-color: #f59e0b; /* Amber */
-    --wa-glow: rgba(245, 158, 11, 0.25);
-    
-    --re-color: #f43f5e; /* Rose */
-    --re-glow: rgba(244, 63, 94, 0.25);
+    --navbar-bg: rgba(11, 15, 25, 0.85);
+    --nav-active-color: #ffffff;
+    --text-muted: #94a3b8;
 }
 
-/* Base Body Styling */
+[data-theme="light"] {
+    --bg-universe: #f4f4f5; /* Soft, warm classroom parchment gray */
+    --chalkboard-bg: #0f172a; /* Chalkboard display keeps a high-contrast charcoal look */
+    --paper-bg: rgba(255, 255, 255, 0.95); /* Pure white paper card */
+    --grid-line: rgba(99, 102, 241, 0.07); /* Blueprint grids */
+    
+    --chalkboard-white: #0f172a; /* Deep charcoal ink text for high readability */
+    --border-chalk: rgba(0, 0, 0, 0.08); /* Soft slate pencil line border */
+    
+    --gradient-body: radial-gradient(circle at 50% 0%, #e2e8f0 0%, var(--bg-universe) 100%);
+    --shadow-soft: 0 10px 30px rgba(99, 102, 241, 0.08);
+    
+    --navbar-bg: rgba(244, 244, 245, 0.85);
+    --nav-active-color: #0f172a;
+    --text-muted: #475569;
+}
+
+/* ==========================================================================
+   SOBREESCRITURA GLOBAL DE CONTRASTE PARA MODO CLARO (EdTech Core)
+   Asegura que las clases rígidas "text-white" de Bootstrap se vuelvan oscuras
+   pero mantiene claro el pizarrón oscuro C++ de forma selectiva.
+   ========================================================================== */
+
+/* Declarar explícitamente el color de text-muted de forma dinámica según el tema */
+.text-muted,
+td span.text-muted {
+    color: var(--text-muted) !important; /* Usa variables CSS para transición perfecta */
+}
+
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-white-50,
+[data-theme="light"] .text-light,
+[data-theme="light"] .text-light-emphasis,
+[data-theme="light"] .text-secondary-chalk,
+[data-theme="light"] h1, 
+[data-theme="light"] h2, 
+[data-theme="light"] h3, 
+[data-theme="light"] h4, 
+[data-theme="light"] h5, 
+[data-theme="light"] h6 {
+    color: #0f172a !important; /* Forzar tinta carbón oscuro */
+}
+
+[data-theme="light"] .text-secondary,
+[data-theme="light"] .text-white-50 {
+    color: #475569 !important; /* Gris de soporte legible */
+}
+
+[data-theme="light"] .navbar-brand {
+    color: #0f172a !important;
+}
+
+[data-theme="light"] .navbar-nav .nav-link:hover {
+    color: #0f172a !important;
+    background: rgba(99, 102, 241, 0.08) !important;
+}
+
+[data-theme="light"] .navbar-toggler-icon,
+[data-theme="light"] .btn-close {
+    filter: invert(1); /* Volver oscuros los iconos del menú e interfaz Bootstrap */
+}
+
+/* Forzar contraste total para todos los textos de la tarjeta del Juez (evita letras blancas invisibles) */
+[data-theme="light"] .verdict-card,
+[data-theme="light"] .verdict-card h5,
+[data-theme="light"] .verdict-card h6,
+[data-theme="light"] .verdict-card p,
+[data-theme="light"] .verdict-card span,
+[data-theme="light"] .verdict-card li,
+[data-theme="light"] .verdict-card code,
+[data-theme="light"] .verdict-card button {
+    color: #0f172a !important; /* Texto carbón oscuro en modo claro */
+}
+
+/* Fondos suaves y didácticos para la tarjeta del Juez en modo claro */
+[data-theme="light"] .verdict-card.verdict-ac {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.10) 0%, rgba(255, 255, 255, 0.95) 100%) !important;
+}
+[data-theme="light"] .verdict-card.verdict-wa {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.10) 0%, rgba(255, 255, 255, 0.95) 100%) !important;
+}
+[data-theme="light"] .verdict-card.verdict-re,
+[data-theme="light"] .verdict-card.verdict-tle {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.10) 0%, rgba(255, 255, 255, 0.95) 100%) !important;
+}
+
+/* Campos suaves de pergamino dentro de la tarjeta de veredicto en modo claro */
+[data-theme="light"] .verdict-card .bg-dark.bg-opacity-20,
+[data-theme="light"] .verdict-card .bg-dark.bg-opacity-35 {
+    background-color: rgba(99, 102, 241, 0.04) !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+}
+
+/* Corregir el hover de los nodos del Skill Tree en modo claro */
+[data-theme="light"] .exercise-circle-node:hover {
+    background-color: #e0e7ff !important; /* Fondo índigo claro y acogedor */
+    border-color: var(--academic-ink) !important;
+}
+[data-theme="light"] .exercise-circle-node:hover i {
+    color: var(--academic-ink) !important; /* Icono en color de tinta */
+}
+
+/* Preservar textos claros exclusivamente dentro del pizarrón oscuro de C++ */
+[data-theme="light"] pre.code-block,
+[data-theme="light"] pre.code-block span,
+[data-theme="light"] pre.code-block code,
+[data-theme="light"] #cpp-line-explanation,
+[data-theme="light"] #cpp-line-explanation h6,
+[data-theme="light"] #cpp-line-explanation p,
+[data-theme="light"] #cpp-line-explanation i,
+[data-theme="light"] .verdict-card pre,
+[data-theme="light"] .verdict-card pre code {
+    color: #f1f5f9 !important; /* Preserva texto blanco/tiza sobre pizarrón */
+}
+
+/* Corregir las previsualizaciones de consola dentro de celdas de tabla en modo claro */
+[data-theme="light"] td pre,
+[data-theme="light"] td pre.bg-dark,
+[data-theme="light"] td pre code,
+[data-theme="light"] td pre.bg-dark code,
+[data-theme="light"] td pre span,
+[data-theme="light"] td pre.bg-dark span {
+    background-color: rgba(0, 0, 0, 0.05) !important; /* Caja gris claro de libro de texto */
+    color: #1e293b !important; /* Tinta carbón legible */
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Base Setup */
 body {
-    background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg-primary) 80%);
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
+    background: var(--gradient-body);
+    color: var(--chalkboard-white);
+    font-family: 'Inter', system-ui, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
-h1, h2, h3, h4, h5, h6, .brand-text {
+h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
-/* Custom Styled Scrollbar */
+/* Text Hierarchy */
+.text-primary-chalk { color: var(--chalkboard-white); }
+.text-secondary-chalk { color: #cbd5e1; }
+.text-muted-chalk { color: #64748b; }
+
+/* Custom scrollbar matching chalkboard */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: var(--bg-primary);
+    background: var(--bg-universe);
 }
 ::-webkit-scrollbar-thumb {
     background: #334155;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-color);
+    background: var(--academic-ink);
 }
 
-/* Glassmorphic Navbar */
+/* Navigation: Cozy Glass Navbar */
 .navbar-glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
-    border-bottom: 1px solid var(--glass-border);
+    background: var(--navbar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-chalk);
     padding: 0.8rem 0;
-    transition: all 0.3s ease;
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .brand-text {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: 800;
-    color: #ffffff;
-}
-
-.text-accent {
-    color: var(--accent-color);
-    background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .navbar-nav .nav-link {
-    color: var(--text-secondary);
-    font-weight: 500;
-    padding: 0.5rem 1rem !important;
-    border-radius: 20px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.4rem 1.2rem !important;
+    border-radius: 30px;
     transition: all 0.2s ease;
 }
 
 .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--nav-active-color);
+    background: rgba(99, 102, 241, 0.1);
 }
 
 .user-badge {
-    background: rgba(124, 58, 237, 0.12);
-    border: 1px solid rgba(124, 58, 237, 0.25);
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid var(--border-chalk);
+    padding: 0.45rem 1.1rem;
+    border-radius: 30px;
 }
 
-/* Glassmorphic Cards & Alerts */
+/* ==========================================================================
+   LAB NOTEBOOK SURFACES (Cozy Grid Textures)
+   ========================================================================== */
 .card-glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 1.5rem;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--paper-bg);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px; /* Textura de cuaderno cuadriculado de ingeniería */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-chalk);
+    border-radius: var(--radius-cozy);
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .card-glass:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px 0 rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.3);
+    border-color: rgba(99, 102, 241, 0.25);
+    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.08);
 }
 
-.glass-alert {
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--glass-border) !important;
-    color: var(--text-primary);
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Custom Glass Buttons */
+/* Buttons */
 .btn-accent {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, var(--academic-ink) 0%, #4f46e5 100%);
     color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
     border: none;
-    box-shadow: 0 4px 15px var(--accent-glow);
-    transition: all 0.2s ease;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    transition: all 0.25s ease;
 }
 
 .btn-accent:hover {
-    background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
-    color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
 }
 
 .btn-glass-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--chalkboard-white);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     font-weight: 600;
+    border-radius: 30px;
     transition: all 0.2s ease;
 }
 
 .btn-glass-secondary:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Módulo 13.2 - LEARNING PATH SKILL TREE MAP (Exercism Style) */
+/* ==========================================================================
+   SKILL TREE COMPASS MAP (Exercism Cozy Redesign)
+   ========================================================================== */
 .learning-path-container {
     position: relative;
     max-width: 800px;
@@ -165,13 +307,17 @@ h1, h2, h3, h4, h5, h6, .brand-text {
     padding: 3rem 1rem;
 }
 
+/* Dotted educational track */
 .path-line {
     position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: linear-gradient(to bottom, var(--accent-color) 30%, #334155 70%);
+    left: 50%; top: 0; bottom: 0; width: 6px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #475569,
+        #475569 8px,
+        transparent 8px,
+        transparent 18px
+    );
     transform: translateX(-50%);
     z-index: 1;
 }
@@ -179,93 +325,130 @@ h1, h2, h3, h4, h5, h6, .brand-text {
 .unit-node {
     position: relative;
     z-index: 2;
-    margin-bottom: 5rem;
+    margin-bottom: 5.5rem;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--border-chalk);
+    background-image: 
+        linear-gradient(rgba(99, 102, 241, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 2rem;
+    border-radius: 24px;
 }
 
 .unit-badge-header {
-    background: #1e1b4b;
-    border: 1px solid var(--accent-color);
-    color: #a78bfa;
-    display: inline-block;
-    padding: 0.4rem 1.2rem;
-    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+    border: 1px solid var(--academic-ink-light);
+    color: #e0f2fe;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.3rem;
+    border-radius: 50px;
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 1rem;
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
 }
 
 .exercises-connector {
     display: flex;
     justify-content: center;
-    gap: 3rem;
-    margin-top: 1.5rem;
+    gap: 3.5rem;
+    margin-top: 2rem;
     flex-wrap: wrap;
 }
 
 .exercise-circle-node {
-    width: 100px;
-    height: 100px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    background: #0f172a;
-    border: 4px solid #334155;
+    background: #1e293b;
+    border: 5px solid #475569;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
     position: relative;
     text-decoration: none !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .exercise-circle-node i {
-    font-size: 2rem;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
+    font-size: 2.2rem;
+    color: #64748b;
+    transition: all 0.25s ease;
 }
 
 .exercise-circle-node .node-label {
     position: absolute;
-    bottom: -32px;
+    bottom: -46px; /* Aumentar separación para evitar que se pegue al círculo */
     width: 150px;
     text-align: center;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.35;
+    transition: all 0.25s ease;
 }
 
-/* Node States: Locked, Completed, Active */
+/* Diseño didáctico académico para el número de Reto y Título en el Skill Tree */
+.exercise-circle-node .node-label span.d-block:first-child {
+    color: var(--academic-ink-light) !important; /* Tinta viva para el número de reto */
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 800;
+}
+
+[data-theme="light"] .exercise-circle-node .node-label span.d-block:first-child {
+    color: var(--academic-ink) !important; /* Tinta más oscura en modo claro */
+}
+
+.exercise-circle-node .node-label span.d-block:last-child {
+    color: #cbd5e1; /* Gris claro legible en modo oscuro */
+}
+
+[data-theme="light"] .exercise-circle-node .node-label span.d-block:last-child {
+    color: #0f172a !important; /* Negro carbón en modo claro */
+}
+
+/* Circle Node States */
 .exercise-circle-node.completed {
-    border-color: var(--ac-color);
-    box-shadow: 0 0 20px var(--ac-glow);
+    border-color: var(--mint-approved);
+    background: rgba(16, 185, 129, 0.08);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
 }
 .exercise-circle-node.completed i {
-    color: var(--ac-color);
+    color: var(--mint-approved);
 }
 .exercise-circle-node.completed .node-label {
-    color: var(--ac-color);
+    color: var(--mint-approved);
 }
 
 .exercise-circle-node.active-node {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 25px var(--accent-glow);
-    animation: pulse-border 2s infinite;
+    border-color: var(--academic-ink);
+    background: rgba(99, 102, 241, 0.08);
+    animation: activeGlowPulse 2s infinite;
 }
 .exercise-circle-node.active-node i {
-    color: var(--text-primary);
+    color: #ffffff;
 }
 .exercise-circle-node.active-node .node-label {
     color: #ffffff;
 }
 
+@keyframes activeGlowPulse {
+    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
 .exercise-circle-node:hover {
-    transform: scale(1.1);
-    background: #1e1b4b;
-    border-color: var(--accent-color);
+    transform: scale(1.15) translateY(-4px);
+    background: #312e81;
+    border-color: var(--academic-ink-light);
 }
 .exercise-circle-node:hover i {
     color: #ffffff;
@@ -274,155 +457,487 @@ h1, h2, h3, h4, h5, h6, .brand-text {
     color: #ffffff;
 }
 
-/* Animations */
-@keyframes pulse-border {
+/* ==========================================================================
+   SIGNATURE ELEMENT: EXAM GRADING STAMPS (Sello del Docente)
+   ========================================================================== */
+.verdict-card {
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border-chalk) !important;
+    position: relative;
+    overflow: hidden;
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    animation: stampFall 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes stampFall {
     0% {
-        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7);
-    }
-    70% {
-        box-shadow: 0 0 0 15px rgba(124, 58, 237, 0);
+        transform: scale(1.3) rotate(8deg);
+        opacity: 0;
     }
     100% {
-        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+        transform: scale(1) rotate(0);
+        opacity: 1;
     }
 }
 
-.animate-pulse {
-    animation: heartbeat 2.5s infinite alternate;
-}
-
-@keyframes heartbeat {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.08); }
-}
-
-/* C++ Code Visualizer */
-pre.code-block {
-    background: #090d16 !important;
-    border: 1px solid #1e293b;
+.stamp-mark {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: 4px double;
     border-radius: 12px;
-    padding: 1.2rem;
-    color: #e2e8f0;
-    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    transform: rotate(-10deg);
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    animation: stampImpact 0.4s ease-out;
+}
+
+@keyframes stampImpact {
+    0% { transform: scale(3) rotate(-35deg); opacity: 0; }
+    80% { transform: scale(0.9) rotate(-7deg); opacity: 0.9; }
+    100% { transform: scale(1) rotate(-10deg); opacity: 0.85; }
+}
+
+.stamp-mark-ac {
+    border-color: var(--mint-approved);
+    color: var(--mint-approved);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.stamp-mark-wa {
+    border-color: var(--lightbulb-amber);
+    color: var(--lightbulb-amber);
+}
+
+.stamp-mark-re, .stamp-mark-tle {
+    border-color: var(--coral-correction);
+    color: var(--coral-correction);
+}
+
+/* Verdict classes */
+.verdict-card.verdict-ac { border-top: 8px solid var(--mint-approved) !important; }
+.verdict-card.verdict-wa { border-top: 8px solid var(--lightbulb-amber) !important; }
+.verdict-card.verdict-re, .verdict-card.verdict-tle { border-top: 8px solid var(--coral-correction) !important; }
+
+/* Interactive Classroom Tabs */
+.nav-tabs-classroom {
+    border-bottom: 2px solid #334155;
+    margin-bottom: 1.5rem;
+}
+.nav-tabs-classroom .nav-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
     font-size: 0.9rem;
-    overflow-x: auto;
+    position: relative;
+    transition: all 0.2s ease;
+}
+.nav-tabs-classroom .nav-link:hover {
+    color: #ffffff;
+}
+.nav-tabs-classroom .nav-link.active {
+    color: var(--academic-ink-light);
+}
+.nav-tabs-classroom .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0; height: 3px;
+    background: var(--academic-ink);
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+   CHALKBOARD CODE VISUALIZER (Pizarrón)
+   ========================================================================== */
+pre.code-block {
+    background: #0d131f !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.3rem;
+    color: #f1f5f9;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 0.88rem;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+    line-height: 1.5;
 }
 
 .code-line-commented {
-    transition: all 0.2s ease;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
     cursor: pointer;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
+    transition: all 0.2s ease;
 }
 .code-line-commented:hover {
-    background: rgba(124, 58, 237, 0.2);
+    background: rgba(99, 102, 241, 0.15);
     color: #ffffff;
 }
 
-/* Juez Online Verdict Styles */
-.verdict-header {
-    font-weight: 800;
-    font-size: 1.5rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+/* Cozy Advice lightbulb alert */
+.classroom-advice-box {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.18);
+    border-radius: 14px;
+    padding: 1.2rem;
 }
 
-.verdict-card {
-    border-left: 6px solid !important;
-}
-
-.verdict-card.verdict-ac {
-    background: rgba(16, 185, 129, 0.06);
-    border-color: var(--ac-color) !important;
-    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
-}
-.verdict-card.verdict-ac .verdict-title { color: var(--ac-color); }
-
-.verdict-card.verdict-wa {
-    background: rgba(245, 158, 11, 0.06);
-    border-color: var(--wa-color) !important;
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
-}
-.verdict-card.verdict-wa .verdict-title { color: var(--wa-color); }
-
-.verdict-card.verdict-re {
-    background: rgba(244, 63, 94, 0.06);
-    border-color: var(--re-color) !important;
-    box-shadow: 0 4px 20px rgba(244, 63, 94, 0.15);
-}
-.verdict-card.verdict-re .verdict-title { color: var(--re-color); }
-
-.verdict-card.verdict-tle {
-    background: rgba(244, 63, 94, 0.06);
-    border-color: var(--re-color) !important;
-    box-shadow: 0 4px 20px rgba(244, 63, 94, 0.15);
-}
-.verdict-card.verdict-tle .verdict-title { color: var(--re-color); }
-
-/* Badges for online judge list */
-.badge-oj {
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 0.35em 0.6em;
-    border-radius: 4px;
-}
-.badge-oj-ac { background-color: var(--ac-color); color: #ffffff; }
-.badge-oj-wa { background-color: var(--wa-color); color: #ffffff; }
-.badge-oj-re { background-color: var(--re-color); color: #ffffff; }
-.badge-oj-tle { background-color: var(--re-color); color: #ffffff; }
-
-/* Dashboard Gamified Logics */
-.stat-box {
-    text-align: center;
-    border-radius: 12px;
-    padding: 1.5rem 1rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.stat-number {
-    font-size: 2.2rem;
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 0.3rem;
-}
-
-.badge-card {
-    text-align: center;
-    padding: 1.5rem;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-    border: 1px solid rgba(255,255,255,0.05);
-    transition: all 0.3s ease;
-}
-.badge-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-color);
-    box-shadow: 0 4px 15px var(--accent-glow);
-}
-.badge-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: rgba(124, 58, 237, 0.1);
-    border: 2px solid rgba(124, 58, 237, 0.3);
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.8rem;
-    color: var(--accent-color);
-    margin-bottom: 1rem;
-}
-
-/* Loading Overlay */
+/* Loading overlay overlay with heavy blur */
 .loading-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(10, 14, 23, 0.85);
+    background: rgba(7, 10, 19, 0.88);
     z-index: 100;
     display: none;
     justify-content: center;
     align-items: center;
-    border-radius: 16px;
-    backdrop-filter: blur(4px);
+    border-radius: var(--radius-cozy);
+    backdrop-filter: blur(10px);
 }
+
+/* Gamified Folder Boxes */
+.stat-box {
+    text-align: center;
+    border-radius: 20px;
+    padding: 2.2rem 1.2rem;
+    background-color: var(--paper-bg);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid var(--border-chalk);
+}
+
+.stat-number {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid var(--border-chalk);
+    transition: all 0.25s ease;
+}
+.badge-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--academic-ink);
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.3);
+}
+.badge-icon {
+    width: 65px; height: 65px; border-radius: 50%;
+    background: rgba(99, 102, 241, 0.1);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    display: inline-flex; justify-content: center; align-items: center;
+    font-size: 2rem; margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   REFINAMIENTOS DE DISEÑO DE INTERFAZ (interface-design guidelines)
+   Corrige la separación de contenedores, espaciados y inputs en modo claro.
+   ========================================================================== */
+
+/* Aumentar la separación de los contenedores globales */
+.container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2.2rem !important;
+}
+
+/* Espaciado generoso entre columnas de Bootstrap */
+.row {
+    --bs-gutter-x: 2.5rem !important;
+    --bs-gutter-y: 2.5rem !important;
+}
+
+/* Margen inferior para separar tarjetas apiladas */
+.card-glass {
+    padding: 2.5rem !important;
+    margin-bottom: 2.5rem !important;
+    border-radius: 24px !important;
+}
+
+/* Separación didáctica en la ruta de aprendizaje */
+.unit-node {
+    margin-bottom: 9rem !important;
+    padding: 3.5rem !important;
+}
+
+/* Espaciado de textos y jerarquías */
+p.lead {
+    margin-bottom: 2rem !important;
+    line-height: 1.8 !important;
+}
+
+/* ==========================================================================
+   CORRECCIÓN COMPLETA DE INPUTS Y CONTROLES EN MODO CLARO
+   Previene el error de texto blanco sobre fondo blanco en formularios.
+   ========================================================================== */
+[data-theme="light"] input.form-control,
+[data-theme="light"] select.form-select,
+[data-theme="light"] textarea.form-control {
+    color: #0f172a !important; /* Texto de escritura en carbón oscuro */
+    background-color: rgba(0, 0, 0, 0.03) !important; /* Fondo sutil grisáceo */
+    border: 2px solid rgba(99, 102, 241, 0.15) !important; /* Borde bien contrastado */
+    border-radius: 12px !important;
+    transition: all 0.2s ease;
+}
+
+[data-theme="light"] input.form-control::placeholder {
+    color: #64748b !important; /* Placeholder perfectamente visible */
+}
+
+[data-theme="light"] input.form-control:focus,
+[data-theme="light"] select.form-select:focus {
+    background-color: #ffffff !important;
+    border-color: var(--academic-ink) !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+}
+
+[data-theme="light"] .form-label {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
+
+[data-theme="light"] .form-text {
+    color: #475569 !important;
+}
+
+/* ==========================================================================
+   CONVERSIÓN DE TABLAS MODO OSCURO A HOJAS DE CONTROL CLARAS
+   Previene tablas negras chocantes en la atmósfera de cuaderno de pergamino.
+   ========================================================================== */
+[data-theme="light"] .table-dark {
+    background: transparent !important;
+    color: #0f172a !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .table-dark th {
+    background: rgba(99, 102, 241, 0.04) !important;
+    color: #1e293b !important;
+    font-weight: 800 !important;
+    border-bottom: 2px solid rgba(99, 102, 241, 0.15) !important;
+    padding: 1rem !important;
+}
+
+[data-theme="light"] .table-dark td {
+    background: transparent !important;
+    color: #334155 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    padding: 1rem !important;
+}
+
+[data-theme="light"] .table-dark.table-hover > tbody > tr:hover > * {
+    background-color: rgba(99, 102, 241, 0.06) !important;
+    color: #0f172a !important;
+}
+
+/* ==========================================================================
+   COMPLEMENTOS VISUALES EN MODO CLARO
+   ========================================================================== */
+[data-theme="light"] .btn-glass-secondary {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="light"] .btn-glass-secondary:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+[data-theme="light"] .badge-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="light"] .stat-box {
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.06) !important;
+    border-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+[data-theme="light"] .stat-number {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme="light"] .badge-icon {
+    background: rgba(99, 102, 241, 0.06) !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+[data-theme="light"] .classroom-advice-box {
+    background: rgba(245, 158, 11, 0.04) !important;
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    color: #78350f !important;
+}
+
+[data-theme="light"] .nav-tabs-classroom {
+    border-bottom: 2px solid rgba(99, 102, 241, 0.15) !important;
+}
+[data-theme="light"] .nav-tabs-classroom .nav-link {
+    color: #475569 !important;
+}
+[data-theme="light"] .nav-tabs-classroom .nav-link:hover {
+    color: #0f172a !important;
+}
+[data-theme="light"] .nav-tabs-classroom .nav-link.active {
+    color: var(--academic-ink) !important;
+}
+
+/* ==========================================================================
+   ESTILOS DE BADGES DEL JUEZ ONLINE (Veredictos de la Tabla)
+   ========================================================================== */
+.badge-oj {
+    padding: 0.45rem 0.9rem !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    border-radius: 30px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+/* Dark Mode Badges */
+.badge-oj-ac {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+.badge-oj-wa {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.badge-oj-re {
+    background-color: rgba(244, 63, 94, 0.15) !important;
+    color: #fca5a5 !important;
+    border: 1px solid rgba(244, 63, 94, 0.3) !important;
+}
+
+/* Light Mode Badges (High Contrast) */
+[data-theme="light"] .badge-oj-ac {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #065f46 !important;
+    border: 1px solid rgba(16, 185, 129, 0.4) !important;
+}
+
+[data-theme="light"] .badge-oj-wa {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    color: #92400e !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+[data-theme="light"] .badge-oj-re {
+    background-color: rgba(244, 63, 94, 0.1) !important;
+    color: #991b1b !important;
+    border: 1px solid rgba(244, 63, 94, 0.4) !important;
+}
+
+/* ==========================================================================
+   DISEÑO COZY DE LAS UNIDADES EN EL MAPA DE RUTA (Modo Claro & Espaciado)
+   ========================================================================== */
+
+/* Fondo de Cuaderno Claro para el nodo de cada unidad en la ruta */
+[data-theme="light"] .unit-node {
+    background-color: var(--paper-bg) !important;
+    border: 1px solid var(--border-chalk) !important;
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) !important;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.05) !important;
+}
+
+/* Badge de cabecera de la Unidad en modo claro (Alta legibilidad) */
+[data-theme="light"] .unit-badge-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%) !important;
+    border: 1px solid var(--academic-ink) !important;
+    color: var(--academic-ink) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.04) !important;
+}
+
+/* Botón de Estudiar Teoría de la Unidad en modo claro */
+[data-theme="light"] .unit-node .btn-outline-light {
+    border-color: var(--academic-ink) !important;
+    color: var(--academic-ink) !important;
+    background: transparent !important;
+}
+[data-theme="light"] .unit-node .btn-outline-light:hover {
+    background: var(--academic-ink) !important;
+    color: #ffffff !important;
+}
+
+/* Espaciador del botón Guía Resuelta para evitar colisiones con la etiqueta del círculo */
+.learning-path-btn-wrapper {
+    margin-top: 4.2rem !important;
+    position: relative;
+    display: inline-block;
+}
+
+/* Complemento: Cajas de desafíos en teoría de unidad y alertas en modo claro */
+[data-theme="light"] .col-lg-4 .bg-dark.bg-opacity-35 {
+    background-color: rgba(99, 102, 241, 0.04) !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="light"] .alert.bg-accent.bg-opacity-10 {
+    background-color: rgba(99, 102, 241, 0.06) !important;
+    border: 1px solid rgba(99, 102, 241, 0.18) !important;
+    color: #0f172a !important;
+}
+
+/* ==========================================================================
+   ESTILIZACIÓN COMPLETA DE NODOS DEL ÁRBOL (SKILL TREE) EN MODO CLARO
+   ========================================================================== */
+
+/* Nodos Base (Bloqueados por defecto) */
+[data-theme="light"] .exercise-circle-node {
+    background-color: #f1f5f9 !important; /* Fondo gris suave de cuaderno */
+    border-color: #cbd5e1 !important; /* Borde gris tiza escolar */
+}
+[data-theme="light"] .exercise-circle-node i {
+    color: #94a3b8 !important; /* Icono de candado gris */
+}
+
+/* Nodo Activo (Play con alto contraste) */
+[data-theme="light"] .exercise-circle-node.active-node {
+    background-color: rgba(99, 102, 241, 0.12) !important;
+    border-color: var(--academic-ink) !important;
+}
+[data-theme="light"] .exercise-circle-node.active-node i {
+    color: var(--academic-ink) !important; /* Play en color de tinta violeta oscura */
+}
+
+/* Nodo Completado (Aprobado en modo claro) */
+[data-theme="light"] .exercise-circle-node.completed {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    border-color: var(--mint-approved) !important;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.12) !important;
+}
+[data-theme="light"] .exercise-circle-node.completed i {
+    color: var(--mint-approved) !important; /* Icono check en color de tinta verde */
+}
+
+
