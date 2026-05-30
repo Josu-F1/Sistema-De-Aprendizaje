@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <script>
+        // Evitar el destello (flicker) del tema oscuro al cargar la página en modo claro
+        (function() {
+            const temaGuardado = localStorage.getItem("theme") || "dark";
+            if (temaGuardado === "light") {
+                document.documentElement.setAttribute("data-theme", "light");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="LogicWeb UTA - Plataforma web educativa y gamificada para el aprendizaje de lógica de programación y algoritmos en C++ con Juez Online integrado.">

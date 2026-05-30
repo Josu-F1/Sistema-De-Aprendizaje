@@ -37,6 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Autofocus automático al primer campo de entrada editable de cualquier formulario visible
+    const primerInput = document.querySelector("form input:not([type='hidden']):not([readonly]):not([disabled]), form select:not([disabled]), form textarea:not([readonly])");
+    if (primerInput) {
+        setTimeout(() => {
+            primerInput.focus();
+        }, 100);
+    }
+
     // 1. Inicializar el anotador táctil de C++
     const lineasCodigo = document.querySelectorAll(".code-line-commented");
     const panelExplicacion = document.getElementById("cpp-line-explanation");
