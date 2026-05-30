@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio – LogicWeb UTA – Soluciones Reales{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="text-center py-5 mb-5 position-relative">
+        <div class="mb-4">
+            <i class="bi bi-cpu-fill text-accent display-1 animate-pulse"></i>
+        </div>
+        <h1 class="display-3 fw-extrabold text-white mb-3">LogicWeb <span class="text-accent">UTA</span></h1>
+        <p class="lead text-secondary mx-auto mb-4" style="max-width: 700px;">
+            Plataforma educativa interactiva y gamificada para el aprendizaje de lógica de programación y algoritmos estructurados en C++. Desarrolla soluciones reales inspiradas en la industria.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            {% if g.usuario %}
+                <a href="{{ url_for('theory.learning_path') }}" class="btn btn-accent px-5 py-3 rounded-pill fs-5">
+                    <i class="bi bi-map-fill me-2"></i> Ir a mi Ruta de Aprendizaje
+                </a>
+                <a href="{{ url_for('reports.dashboard') }}" class="btn btn-glass-secondary px-5 py-3 rounded-pill fs-5">
+                    <i class="bi bi-speedometer2 me-2"></i> Mi Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-accent px-5 py-3 rounded-pill fs-5">
+                    <i class="bi bi-rocket-takeoff-fill me-2"></i> Comenzar Ahora
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-glass-secondary px-5 py-3 rounded-pill fs-5">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Módulos del Sistema (Requerimiento 13) -->
+    <div class="my-5">
+        <div class="text-center mb-5">
+            <span class="text-accent small fw-bold text-uppercase tracking-wider">Módulos del Sistema</span>
+            <h2 class="text-white display-6 fw-bold mt-2">Explora los Componentes Educativos</h2>
+            <p class="text-secondary small mx-auto" style="max-width: 600px;">
+                LogicWeb UTA está diseñado bajo una arquitectura de tres capas para ofrecer una experiencia de aprendizaje teórica, práctica y estadística.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Módulo 1: Gestión de Usuarios -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-people-fill text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Gestión de Usuarios</h4>
+                    <p class="text-secondary small mb-0">
+                        Registro seguro de estudiantes y autenticación con control de permisos para acceder a las guías de estudio y el juez evaluador de código.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Módulo 2: Contenidos Teóricos -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-book-half text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Contenidos Teóricos</h4>
+                    <p class="text-secondary small mb-0">
+                        Explicaciones didácticas y resumidas sobre lógica de programación, diagramas de flujo, pseudocódigo y sintaxis del lenguaje C++ organizados por unidades.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Módulo 3: Ejercicios Resueltos -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-file-earmark-check-fill text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Ejercicios Resueltos</h4>
+                    <p class="text-secondary small mb-0">
+                        Guías detalladas paso a paso con el análisis lógico de problemas del mundo real, acompañados de sus respectivos flujogramas y código fuente anotado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Módulo 4: Ejercicios Interactivos -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-terminal-fill text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Workspace Interactivo</h4>
+                    <p class="text-secondary small mb-0">
+                        Ingresa datos en formularios web interactivos y ejecútalos de forma nativa en subprocesos C++ en el servidor o mediante simulación de alta fidelidad.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Módulo 5: Retroalimentación -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-chat-left-text-fill text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Retroalimentación OJ</h4>
+                    <p class="text-secondary small mb-0">
+                        Evaluación formativa del Juez Online al estilo de competencias reales (AC, WA, RE, TLE) con notas didácticas y recomendaciones según el error cometido.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Módulo 6: Reportes y Estadísticas -->
+            <div class="col-md-4">
+                <div class="card card-glass border-0 h-100 p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-speedometer2 text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Reportes y Logros</h4>
+                    <p class="text-secondary small mb-0">
+                        Seguimiento continuo de tu aprendizaje mediante el registro automático de intentos, estadísticas de rendimiento y sistema de insignias de gamificación.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

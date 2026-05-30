@@ -4,7 +4,7 @@ Orquesta la integración de SQLAlchemy, registra Blueprints y realiza la semilla
 """
 
 import os
-from flask import Flask, redirect, url_for, session, g
+from flask import Flask, redirect, url_for, session, g, render_template
 from config import Config
 from app.infrastructure.database.models import db, ExerciseModel
 
@@ -31,9 +31,7 @@ def create_app(config_class=Config) -> Flask:
     # Redirección en el punto de entrada raíz
     @app.route('/')
     def index():
-        if 'usuario_id' in session:
-            return redirect(url_for('theory.learning_path'))
-        return redirect(url_for('auth.login'))
+        return render_template('index.html')
 
     # Inicializar Base de Datos e Inyectar Ejercicios Base
     with app.app_context():
