@@ -693,9 +693,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 .nav-tabs-classroom .nav-link:hover {
     color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: none !important;
 }
 .nav-tabs-classroom .nav-link.active {
-    color: var(--academic-ink-light);
+    color: var(--academic-ink-light) !important;
+    background-color: rgba(99, 102, 241, 0.12) !important; /* Fondo suave para la pestaña activa */
+    border: none !important;
+    border-radius: 8px 8px 0 0 !important;
 }
 .nav-tabs-classroom .nav-link.active::after {
     content: '';
@@ -980,10 +985,15 @@ p.lead {
     color: #475569 !important;
 }
 [data-theme="light"] .nav-tabs-classroom .nav-link:hover {
-    color: #000000 !important;
+    color: #0f172a !important;
+    background-color: rgba(0, 0, 0, 0.03) !important;
+    border: none !important;
 }
 [data-theme="light"] .nav-tabs-classroom .nav-link.active {
     color: var(--academic-ink) !important;
+    background-color: rgba(99, 102, 241, 0.06) !important; /* Fondo pergamino para la pestaña activa */
+    border: none !important;
+    border-radius: 8px 8px 0 0 !important;
 }
 
 /* ==========================================================================
@@ -1491,13 +1501,17 @@ p.lead {
 
 /* Pestañas de Unidades y de Referencia (Pseudocódigo / C++) */
 [data-theme="light"] .nav-tabs-classroom .nav-link:hover {
-    color: #000000 !important;
+    color: #0f172a !important;
+    background-color: rgba(0, 0, 0, 0.03) !important;
+    border: none !important;
 }
 [data-theme="light"] .nav-tabs-classroom .nav-link.active {
-    color: #000000 !important;
+    color: var(--academic-ink) !important;
+    background-color: rgba(99, 102, 241, 0.06) !important;
+    border: none !important;
 }
 [data-theme="light"] .nav-tabs-classroom .nav-link.active::after {
-    background-color: #000000 !important;
+    background-color: var(--academic-ink) !important;
 }
 
 /* Cajas de Conceptos Clave y Sintaxis en Material de Estudio */
@@ -1615,6 +1629,120 @@ p.lead {
 [data-theme="light"] .attempt-details-pre code {
     color: #22c55e !important;
 }
+
+/* ==========================================================================
+   CONSOLIDACIÓN DE CONTRASTE Y COHERENCIA DE TEMA (Modo Claro & Oscuro)
+   Previene errores de textos claros invisibles sobre cajas oscuras o viceversa.
+   ========================================================================== */
+
+/* 1. Transformar contenedores oscuros transparentes en pergamino índigo en Modo Claro */
+[data-theme="light"] .bg-black.bg-opacity-35,
+[data-theme="light"] .bg-black.bg-opacity-40,
+[data-theme="light"] .bg-dark.bg-opacity-10,
+[data-theme="light"] .bg-dark.bg-opacity-20,
+[data-theme="light"] .bg-dark.bg-opacity-25,
+[data-theme="light"] .bg-dark.bg-opacity-35 {
+    background-color: rgba(99, 102, 241, 0.04) !important;
+    border-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+/* 2. Forzar que el pizarrón de código C++ de solved.html preserve su texto tiza claro en Modo Claro */
+[data-theme="light"] .bg-black .code-line-commented,
+[data-theme="light"] .bg-black .code-line-commented code,
+[data-theme="light"] .bg-black .code-line-commented span,
+[data-theme="light"] .code-line-commented,
+[data-theme="light"] .code-line-commented code,
+[data-theme="light"] .code-line-commented span {
+    color: #f1f5f9 !important; /* Preserva texto blanco/tiza sobre pizarrón */
+}
+
+[data-theme="light"] .code-line-commented:hover,
+[data-theme="light"] .code-line-commented:hover code,
+[data-theme="light"] .code-line-commented:hover span {
+    color: #ffffff !important;
+}
+
+/* 3. Forzar fondo sólido oscuro en el panel explicativo de C++ en solved.html para contraste ideal */
+[data-theme="light"] #cpp-line-explanation {
+    background-color: #0d131f !important; /* Fondo negro de pizarra sólida */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="light"] #cpp-line-explanation h6,
+[data-theme="light"] #cpp-line-explanation p,
+[data-theme="light"] #cpp-line-explanation code,
+[data-theme="light"] #cpp-line-explanation i {
+    color: #f1f5f9 !important; /* Texto tiza claro legible */
+}
+
+/* 4. Deshabilitar el resaltado de hover para las filas de detalle expandido no-hover */
+.table-hover > tbody > tr.no-hover:hover > * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+[data-theme="light"] .table-dark.table-hover > tbody > tr.no-hover:hover > * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   DISEÑO PREMIUM COZY PARA MARCOS DE ICONOS EN ENCABEZADOS (Flicker Free)
+   ========================================================================== */
+.icon-frame-cozy {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px !important;
+    background-color: rgba(129, 140, 248, 0.1) !important; /* Índigo translúcido en Modo Oscuro */
+    border: 1px solid rgba(129, 140, 248, 0.25) !important;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+[data-theme="light"] .icon-frame-cozy {
+    background-color: rgba(99, 102, 241, 0.06) !important; /* Índigo papel suave en Modo Claro */
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+}
+
+/* ==========================================================================
+   PIZARRAS DE C++ INTERACTIVAS Y ANOTADOR ACADÉMICO (Fondo Ocupado Bloqueado)
+   ========================================================================== */
+
+/* Bloquear las líneas de cuadrícula y dar fondo sólido en ambos temas */
+#cpp-line-explanation {
+    background-color: #0d131f !important; /* Fondo negro de pizarra sólida */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+#cpp-line-explanation h6,
+#cpp-line-explanation p,
+#cpp-line-explanation code,
+#cpp-line-explanation i {
+    color: #f1f5f9 !important; /* Forzar legibilidad de textos claro tiza */
+}
+
+/* Forzar que la pizarra interactiva de C++ sea sólida y mantenga su contraste en ambos temas */
+.interactive-code-chalkboard {
+    background-color: #0d131f !important; /* Pizarra negra C++ sólida */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+.interactive-code-chalkboard .code-line-commented,
+.interactive-code-chalkboard .code-line-commented code,
+.interactive-code-chalkboard .code-line-commented span {
+    color: #f1f5f9 !important; /* Texto tiza claro legible en ambos modos */
+}
+
+.interactive-code-chalkboard .code-line-commented:hover,
+.interactive-code-chalkboard .code-line-commented:hover code,
+.interactive-code-chalkboard .code-line-commented:hover span {
+    color: #ffffff !important;
+}
+
+
 
 
 
