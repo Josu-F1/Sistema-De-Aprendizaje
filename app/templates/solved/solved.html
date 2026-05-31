@@ -63,7 +63,7 @@
                 
                 <div class="d-flex flex-column align-items-center justify-content-center border border-secondary border-opacity-25 rounded-3 p-3 bg-dark bg-opacity-10 h-100">
                     <div class="mermaid w-100">
-                    {% if ejercicio.id == 1 %}
+                    {% if ejercicio.ruta_binario_cpp == 'factorial' %}
                     graph TD
                         A([Inicio]) --> B[/Leer n/]
                         B --> C{¿n < 0?}
@@ -76,7 +76,7 @@
                         I --> G
                         G -- NO --> J[/Mostrar fact/]
                         J --> E
-                    {% elif ejercicio.id == 2 %}
+                    {% elif ejercicio.ruta_binario_cpp == 'bisiesto' %}
                     graph TD
                         A([Inicio]) --> B[/Leer año/]
                         B --> C{¿año % 4 == 0 AND año % 100 != 0 <br/> OR año % 400 == 0?}
@@ -84,7 +84,7 @@
                         C -- NO --> E[/Mostrar: No es Bisiesto/]
                         D --> F([Fin])
                         E --> F
-                    {% elif ejercicio.id == 3 %}
+                    {% elif ejercicio.ruta_binario_cpp == 'primo' %}
                     graph TD
                         A([Inicio]) --> B[/Leer n/]
                         B --> C{¿n <= 1?}
@@ -102,7 +102,7 @@
                         L -- SÍ --> M[/Mostrar: Es Primo/]
                         L -- NO --> D
                         M --> E
-                    {% elif ejercicio.id == 4 %}
+                    {% elif ejercicio.ruta_binario_cpp == 'ordenar' %}
                     graph TD
                         A([Inicio]) --> B[/Leer a, b, c/]
                         B --> C[Almacenar en Arreglo arr]
@@ -125,102 +125,11 @@
                 
                 <div class="bg-black p-3 rounded border border-dark overflow-auto" style="max-height: 480px;">
                     <ol class="list-unstyled font-monospace small mb-0 text-white-50">
-                        {% if ejercicio.id == 1 %}
-                        <li class="code-line-commented mb-1" data-explanation="Directiva de preprocesamiento que importa el módulo standard 'iostream' que permite las operaciones de entrada/salida como cin y cout.">
-                            <code>1: <span class="text-danger">#include</span> <span class="text-success">&lt;iostream&gt;</span></code>
+                        {% for line in lineas_codigo %}
+                        <li class="code-line-commented mb-1" data-explanation="{{ line.explanation }}">
+                            <code>{{ line.number }}: {{ line.html_content | safe }}</code>
                         </li>
-                        <li class="code-line-commented mb-1" data-explanation="Espacio de nombres standard para no escribir 'std::' antes de cada instrucción cin o cout.">
-                            <code>2: <span class="text-danger">using namespace</span> std;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Punto de entrada obligatorio de todo ejecutable nativo en C++. Retorna un valor entero al sistema operativo.">
-                            <code>3: <span class="text-warning">int</span> <span class="text-info">main</span>() {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Declara una variable tipo int (entero de 32 bits firmado) para recibir la entrada.">
-                            <code>4:     <span class="text-warning">int</span> n;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Pasa el flujo de entrada a la variable n. Valida si la entrada ingresada es un número válido.">
-                            <code>5:     <span class="text-danger">if</span> (!(cin &gt;&gt; n)) {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Imprime un mensaje en el canal stderr si la entrada no es un entero.">
-                            <code>6:         cerr &lt;&lt; <span class="text-success">"Error: Entrada no valida."</span> &lt;&lt; endl;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Termina el programa indicando fallo (código de salida 1, que el juez online capta).">
-                            <code>7:         <span class="text-danger">return</span> 1;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Cierre de la condición de validación.">
-                            <code>8:     }</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Evalúa si el entero ingresado es negativo.">
-                            <code>9:     <span class="text-danger">if</span> (n &lt; 0) {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Imprime que no existe factorial para negativos.">
-                            <code>10:        cout &lt;&lt; <span class="text-success">"El factorial de numeros negativos no esta definido."</span> &lt;&lt; endl;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Retorna con éxito (código de salida 0).">
-                            <code>11:        <span class="text-danger">return</span> 0;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Cierre del condicional.">
-                            <code>12:    }</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Inicializa el acumulador del factorial en 1.">
-                            <code>13:    <span class="text-warning">int</span> fact = 1;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Ciclo iterativo controlado por contador para acumular las multiplicaciones consecutivas.">
-                            <code>14:    <span class="text-danger">for</span> (<span class="text-warning">int</span> i = 1; i &lt;= n; i++) {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Multiplica de forma compuesta fact por el valor actual del contador 'i'. ¡Aquí ocurre overflow si n > 12!">
-                            <code>15:        fact *= i;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Cierre del bucle for.">
-                            <code>16:    }</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Imprime el resultado final formateado en la salida estándar (stdout).">
-                            <code>17:    cout &lt;&lt; <span class="text-success">"Resultado: "</span> &lt;&lt; fact &lt;&lt; endl;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Indica finalización exitosa del proceso al Juez Online.">
-                            <code>18:    <span class="text-danger">return</span> 0;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Cierre del bloque de la función principal.">
-                            <code>19: }</code>
-                        </li>
-                        {% elif ejercicio.id == 2 %}
-                        <li class="code-line-commented mb-1" data-explanation="Librería estándar C++ para entrada/salida.">
-                            <code>1: <span class="text-danger">#include</span> <span class="text-success">&lt;iostream&gt;</span></code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Punto de entrada de C++.">
-                            <code>2: <span class="text-warning">int</span> <span class="text-info">main</span>() {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Declaración del año de tipo entero con signo.">
-                            <code>3:     <span class="text-warning">int</span> year;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Lee y valida la entrada numérica del usuario.">
-                            <code>4:     cin &gt;&gt; year;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Condicional booleano compuesto: divisible por 4 y no por 100, o divisible por 400.">
-                            <code>5:     <span class="text-danger">if</span> ((year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0)) {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Imprime veredicto positivo.">
-                            <code>6:         std::cout &lt;&lt; <span class="text-success">"El ano "</span> &lt;&lt; year &lt;&lt; <span class="text-success">" es BISIESTO"</span> &lt;&lt; std::endl;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Salto al flujo en caso de no cumplirse la expresión booleana.">
-                            <code>7:     } <span class="text-danger">else</span> {</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Imprime veredicto negativo.">
-                            <code>8:         std::cout &lt;&lt; <span class="text-success">"El ano "</span> &lt;&lt; year &lt;&lt; <span class="text-success">" es NO BISIESTO"</span> &lt;&lt; std::endl;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Cierre de bloques.">
-                            <code>9:     }</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Retorna 0 (Éxito).">
-                            <code>10:    <span class="text-danger">return</span> 0;</code>
-                        </li>
-                        <li class="code-line-commented mb-1" data-explanation="Fin.">
-                            <code>11: }</code>
-                        </li>
-                        {% else %}
-                        <li class="mb-1"><code>// Verifique en código C++ la estructura estándar</code></li>
-                        <li class="mb-1"><code>// Esta disponible en cpp_modules/src/</code></li>
-                        {% endif %}
+                        {% endfor %}
                     </ol>
                 </div>
             </div>

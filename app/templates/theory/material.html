@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Material de Estudio: Lógica y Algoritmos – LogicWeb UTA{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Encabezado Académico -->
+    <div class="text-center py-4 mb-5">
+        <div class="mb-3">
+            <i class="bi bi-book-half text-white display-4"></i>
+        </div>
+        <h1 class="display-5 fw-bold text-white mb-2" style="font-family: 'Outfit', sans-serif;">
+            Material de Estudio de <span class="text-accent">Lógica y Algoritmos</span>
+        </h1>
+        <p class="lead text-secondary mx-auto mb-4" style="max-width: 750px; font-size: 1.1rem;">
+            Explora las unidades académicas de la asignatura, repasa los conceptos clave y analiza detalladamente los flujogramas y código fuente de cada ejercicio resuelto.
+        </p>
+    </div>
+
+    <!-- Menú de Pestañas de Unidades (Estilo Classroom Tabs de custom.css) -->
+    <ul class="nav nav-tabs nav-tabs-classroom justify-content-center mb-5" id="unitTabs" role="tablist">
+        {% for u in unidades %}
+        <li class="nav-item" role="presentation">
+            <button class="nav-link {% if loop.first %}active{% endif %} px-4" 
+                    id="unit-tab-{{ u.id }}" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#unit-content-{{ u.id }}" 
+                    type="button" 
+                    role="tab" 
+                    aria-controls="unit-content-{{ u.id }}" 
+                    aria-selected="{% if loop.first %}true{% else %}false{% endif %}">
+                <i class="bi bi-mortarboard me-2"></i> Unidad {{ u.id }}
+            </button>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Contenido de las Pestañas -->
+    <div class="tab-content" id="unitTabsContent">
+        {% for u in unidades %}
+        <div class="tab-pane fade {% if loop.first %}show active{% endif %}" 
+             id="unit-content-{{ u.id }}" 
+             role="tabpanel" 
+             aria-labelledby="unit-tab-{{ u.id }}">
+            
+            <div class="row">
+                <!-- Columna Izquierda: Teoría Resumida -->
+                <div class="col-lg-7 mb-4">
+                    <div class="card card-glass border-0 h-100 shadow">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="p-3 bg-accent bg-opacity-10 rounded-3 border border-accent border-opacity-20 me-3">
+                                <i class="bi bi-journal-text text-accent fs-3"></i>
+                            </div>
+                            <div>
+                                <span class="text-secondary small fw-bold">APUNTES ACADÉMICOS</span>
+                                <h3 class="text-white mb-0 fw-bold">{{ u.titulo }}</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary lead mb-4" style="font-size: 1rem; line-height: 1.6;">
+                            {{ u.introduccion }}
+                        </p>
+
+                        <!-- Acordeón o Secciones Conceptuales -->
+                        <div class="mb-4">
+                            <h5 class="text-white fw-bold mb-3"><i class="bi bi-bookmark-star text-accent me-1"></i> Conceptos Clave</h5>
+                            {% for sec in u.secciones %}
+                            <div class="p-3 bg-dark bg-opacity-20 border border-secondary border-opacity-10 rounded-3 mb-3">
+                                <h6 class="text-white fw-bold mb-1">{{ sec.subtitulo }}</h6>
+                                <p class="text-secondary small mb-0" style="line-height: 1.5;">{{ sec.contenido }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Lógica y Diseño de Algoritmos -->
+                        <div class="classroom-advice-box mb-4">
+                            <h6 class="text-warning fw-bold mb-2">
+                                <i class="bi bi-bezier2 me-1"></i> Lógica y Diseño de Algoritmos:
+                            </h6>
+                            <p class="text-secondary small mb-0" style="line-height: 1.5;">
+                                {{ u.logica_algoritmos }}
+                            </p>
+                        </div>
+
+                        <!-- Sintaxis en C++ -->
+                        <div class="p-3 rounded-3 border border-secondary border-opacity-15 bg-black bg-opacity-40">
+                            <h6 class="text-white fw-bold mb-2">
+                                <i class="bi bi-code-slash text-accent me-1"></i> Estructura y Sintaxis C++:
+                            </h6>
+                            <p class="text-secondary small mb-0" style="line-height: 1.5;">
+                                {{ u.sintaxis_cpp }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Ejercicios Resueltos Paso a Paso -->
+                <div class="col-lg-5 mb-4">
+                    <div class="card card-glass border-0 h-100 shadow">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 me-3">
+                                <i class="bi bi-file-earmark-check text-success fs-3"></i>
+                            </div>
+                            <div>
+                                <span class="text-secondary small fw-bold">GUÍAS Y CASOS</span>
+                                <h3 class="text-white mb-0 fw-bold">Ejercicios Resueltos</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary small mb-4">
+                            Haz clic en "Ver Guía Resuelta" para estudiar el análisis lógico del negocio, el pseudocódigo paso a paso, el diagrama de flujo y la explicación línea por línea de la solución en C++.
+                        </p>
+
+                        <div class="d-flex flex-column gap-3">
+                            {% for ej in u.ejercicios %}
+                            <div class="p-3 bg-dark bg-opacity-30 border border-secondary border-opacity-15 rounded-3 hover-border-accent">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="text-white fw-bold mb-0">{{ ej.titulo }}</h6>
+                                    <span class="badge bg-secondary bg-opacity-25 text-white small" style="font-size: 0.65rem;">
+                                        Reto #{{ ej.id }}
+                                    </span>
+                                </div>
+                                <p class="text-secondary small mb-3 text-truncate-2-lines">
+                                    {{ ej.descripcion_caso_real }}
+                                </p>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('solved.view_solved', ejercicio_id=ej.id) }}" 
+                                       class="btn btn-glass-secondary btn-sm py-1.5 px-3 rounded-pill flex-fill text-center" 
+                                       title="Ver pseudocódigo, flujograma y explicación paso a paso">
+                                        <i class="bi bi-file-earmark-text me-1"></i> Guía Resuelta
+                                    </a>
+                                    <a href="{{ url_for('interactive.view_interactive', ejercicio_id=ej.id) }}" 
+                                       class="btn btn-accent btn-sm py-1.5 px-3 rounded-pill flex-fill text-center" 
+                                       title="Resolver interactivo en el Juez Online">
+                                        <i class="bi bi-terminal me-1"></i> Probar Lógica
+                                    </a>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="text-center p-4 bg-dark bg-opacity-15 rounded-3 border border-secondary border-opacity-10">
+                                <i class="bi bi-inbox text-muted fs-3 mb-2 d-block"></i>
+                                <span class="text-muted small">No hay ejercicios para esta unidad todavía.</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

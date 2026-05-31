@@ -380,15 +380,16 @@ h1, h2, h3, h4, h5, h6 {
 .unit-node {
     position: relative;
     z-index: 2;
-    margin-bottom: 5.5rem;
+    margin-bottom: 6rem;
     background: rgba(10, 10, 10, 0.7);
     border: 1px solid var(--border-chalk);
     background-image: 
         linear-gradient(rgba(var(--accent-rgb), 0.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(var(--accent-rgb), 0.02) 1px, transparent 1px);
     background-size: 20px 20px;
-    padding: 2rem;
-    border-radius: 24px;
+    padding: 3rem 2rem;
+    border-radius: 32px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
 }
 
 .unit-badge-header {
@@ -408,11 +409,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .exercises-connector {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 180px); /* Dos columnas fijas para el diseño 2x2 */
     justify-content: center;
-    gap: 3.5rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
+    gap: 3.5rem 2rem; /* Espaciado entre filas (vertical) y columnas (horizontal) */
+    margin-top: 3rem;
+    padding-bottom: 1rem;
+}
+
+/* Ocultar scrollbar ya no es necesario con el grid pero lo mantenemos por si acaso */
+.exercises-connector::-webkit-scrollbar {
+    display: none;
+}
+.exercises-connector {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 .exercise-circle-node {
@@ -436,20 +447,26 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.25s ease;
 }
 
-.exercise-circle-node .node-label {
-    position: absolute;
-    bottom: -46px;
-    width: 150px;
+.node-label {
+    display: block;
+    width: 100%;
     text-align: center;
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--text-muted);
     line-height: 1.35;
+    margin-top: 1.2rem;
     transition: all 0.25s ease;
 }
 
+.exercise-circle-node:hover + .node-label,
+.exercise-circle-node.active-node + .node-label,
+.exercise-circle-node.completed + .node-label {
+    color: #ffffff;
+}
+
 /* Diseño didáctico académico para el número de Reto y Título en el Skill Tree */
-.exercise-circle-node .node-label span.d-block:first-child {
+.node-label span.d-block:first-child {
     color: #cccccc !important; /* Tinta plateada para el número de reto */
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -457,63 +474,50 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 800;
 }
 
-[data-theme="light"] .exercise-circle-node .node-label span.d-block:first-child {
+[data-theme="light"] .node-label span.d-block:first-child {
     color: #525252 !important; /* Gris oscuro en modo claro */
 }
 
-.exercise-circle-node .node-label span.d-block:last-child {
+.node-label span.d-block:last-child {
     color: #cbd5e1;
 }
 
-[data-theme="light"] .exercise-circle-node .node-label span.d-block:last-child {
+[data-theme="light"] .node-label span.d-block:last-child {
     color: #000000 !important;
 }
 
 /* Circle Node States */
 .exercise-circle-node.completed {
-    border-color: #ffffff;
-    background: #ffffff;
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
 }
 .exercise-circle-node.completed i {
-    color: #000000;
-}
-.exercise-circle-node.completed .node-label {
-    color: #ffffff;
+    color: #10b981;
 }
 
 [data-theme="light"] .exercise-circle-node.completed {
-    border-color: #000000;
-    background: #000000;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+    border-color: #059669;
+    background: rgba(5, 150, 105, 0.05);
 }
 [data-theme="light"] .exercise-circle-node.completed i {
-    color: #ffffff;
-}
-[data-theme="light"] .exercise-circle-node.completed .node-label {
-    color: #000000;
+    color: #059669;
 }
 
 .exercise-circle-node.active-node {
     border-color: #ffffff;
-    background: #000000;
+    background: rgba(255, 255, 255, 0.1);
     animation: activeGlowPulse 2s infinite;
 }
 .exercise-circle-node.active-node i {
     color: #ffffff;
 }
-.exercise-circle-node.active-node .node-label {
-    color: #ffffff;
-}
 
 [data-theme="light"] .exercise-circle-node.active-node {
     border-color: #000000;
-    background: #ffffff;
+    background: rgba(0, 0, 0, 0.05);
 }
 [data-theme="light"] .exercise-circle-node.active-node i {
-    color: #000000;
-}
-[data-theme="light"] .exercise-circle-node.active-node .node-label {
     color: #000000;
 }
 
@@ -1192,4 +1196,79 @@ p.lead {
 [data-theme='light'] .mermaid {
     background: rgba(0, 0, 0, 0.03) !important;
     filter: invert(0.9) hue-rotate(180deg); /* Truco para invertir colores de mermaid en modo claro sin configurar mucho */
+}
+
+/* Estilos Adicionales para Landing Page Dinámica */
+.stat-card {
+    background: rgba(var(--accent-rgb), 0.03);
+    border: 1px solid rgba(var(--accent-rgb), 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #a3a3a3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme='light'] .text-gradient {
+    background: linear-gradient(135deg, #000000 0%, #444444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.feature-icon-small {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--chalkboard-white);
+    margin-bottom: 15px;
+}
+
+/* Estilos para el efecto de escritura (Typing Effect) */
+.typing-container {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    min-height: 1.5em;
+    display: inline-block;
+}
+
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: var(--accent-rgb);
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.code-card-dynamic {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+[data-theme='light'] .code-card-dynamic {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }

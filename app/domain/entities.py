@@ -50,7 +50,8 @@ class Ejercicio:
         descripcion_caso_real: str,
         pseudocodigo: str,
         diagrama_ruta: str,  # Ruta al SVG o identificador visual del diagrama
-        ruta_binario_cpp: str  # Nombre o ruta relativa del ejecutable de C++
+        ruta_binario_cpp: str,  # Nombre o ruta relativa del ejecutable de C++
+        codigo_fuente_cpp: Optional[str] = None # Código real C++ para mostrar al estudiante
     ):
         self.id = id
         self.unidad_id = unidad_id
@@ -59,6 +60,7 @@ class Ejercicio:
         self.pseudocodigo = pseudocodigo
         self.diagrama_ruta = diagrama_ruta
         self.ruta_binario_cpp = ruta_binario_cpp
+        self.codigo_fuente_cpp = codigo_fuente_cpp
         self.validar_entidad()
 
     def validar_entidad(self) -> None:

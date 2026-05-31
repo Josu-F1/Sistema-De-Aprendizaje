@@ -53,6 +53,7 @@ class ExerciseModel(db.Model):
     titulo = db.Column(db.String(200), nullable=False)
     descripcion_caso_real = db.Column(db.Text, nullable=False)
     pseudocodigo = db.Column(db.Text, nullable=False)
+    codigo_fuente_cpp = db.Column(db.Text, nullable=True) # Código real C++ para mostrar al estudiante
     diagrama_ruta = db.Column(db.String(255), nullable=False)
     ruta_binario_cpp = db.Column(db.String(255), nullable=False)
 
@@ -65,7 +66,8 @@ class ExerciseModel(db.Model):
             descripcion_caso_real=self.descripcion_caso_real,
             pseudocodigo=self.pseudocodigo,
             diagrama_ruta=self.diagrama_ruta,
-            ruta_binario_cpp=self.ruta_binario_cpp
+            ruta_binario_cpp=self.ruta_binario_cpp,
+            codigo_fuente_cpp=self.codigo_fuente_cpp
         )
 
     @classmethod
@@ -78,7 +80,8 @@ class ExerciseModel(db.Model):
             descripcion_caso_real=exercise.descripcion_caso_real,
             pseudocodigo=exercise.pseudocodigo,
             diagrama_ruta=exercise.diagrama_ruta,
-            ruta_binario_cpp=exercise.ruta_binario_cpp
+            ruta_binario_cpp=exercise.ruta_binario_cpp,
+            codigo_fuente_cpp=exercise.codigo_fuente_cpp
         )
 
 

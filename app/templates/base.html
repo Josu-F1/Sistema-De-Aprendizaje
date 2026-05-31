@@ -45,12 +45,17 @@
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
                     <li class="nav-item">
-                        <a class="nav-link {% if request.blueprint == 'theory' %}active{% endif %}" href="{{ url_for('theory.learning_path') }}" id="nav-learning-path">
+                        <a class="nav-link {% if request.endpoint == 'theory.study_material' %}active{% endif %}" href="{{ url_for('theory.study_material') }}" id="nav-study-material">
+                            <i class="bi bi-book-half me-1"></i> Material de Estudio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'theory.learning_path' %}active{% endif %}" href="{{ url_for('theory.learning_path') }}" id="nav-learning-path">
                             <i class="bi bi-map-fill me-1"></i> Mapa de Ruta
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if request.blueprint == 'reports' %}active{% endif %}" href="{{ url_for('reports.dashboard') }}" id="nav-dashboard">
+                        <a class="nav-link {% if request.endpoint == 'reports.dashboard' %}active{% endif %}" href="{{ url_for('reports.dashboard') }}" id="nav-dashboard">
                             <i class="bi bi-speedometer2 me-1"></i> Panel (Dashboard)
                         </a>
                     </li>

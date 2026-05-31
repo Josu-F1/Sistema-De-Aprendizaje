@@ -90,13 +90,14 @@ class ObtenerEstadisticasUsuarioUseCase:
                 "color": "info"
             })
 
-        # Estructura de progreso por unidades teóricas
-        # Unidad 1: Lógica Básica (Ejercicios 1 y 2)
-        # Unidad 2: Algoritmos Avanzados (Ejercicios 3 y 4)
-        progreso_unidades = {
-            1: {"completados": sum(1 for e in ejercicios_resueltos_ids if e in [1, 2]), "total": 2},
-            2: {"completados": sum(1 for e in ejercicios_resueltos_ids if e in [3, 4]), "total": 2}
-        }
+        # Estructura de progreso por unidades teóricas (6 unidades con 4 ejercicios cada una)
+        progreso_unidades = {}
+        for u in range(1, 7):
+            inicio = (u - 1) * 4 + 1
+            fin = u * 4
+            ids_unidad = list(range(inicio, fin + 1))
+            completados = sum(1 for e in ejercicios_resueltos_ids if e in ids_unidad)
+            progreso_unidades[u] = {"completados": completados, "total": 4}
 
         return {
             "total_intentos": total_intentos,

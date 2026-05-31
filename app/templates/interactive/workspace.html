@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+         {% extends 'base.html' %}
 
 {% block title %}Área de Evaluación C++: {{ ejercicio.titulo }} – LogicWeb UTA{% endblock %}
 
@@ -35,7 +35,7 @@
     <!-- Panel de Control e Interacción -->
     <div class="row">
         <!-- Formulario Interactivo de Parámetros (Lado Izquierdo) -->
-        <div class="col-lg-6 mb-4">
+        <div class="col-lg-5 mb-4">
             <div class="card card-glass border-0 p-4 shadow h-100 position-relative">
                 <!-- Overlay de Carga (Spinner) -->
                 <div class="loading-overlay" id="loading-overlay">
@@ -80,8 +80,8 @@
             </div>
         </div>
 
-        <!-- Resultados del Juez Online (Lado Derecho) -->
-        <div class="col-lg-6 mb-4">
+        <!-- Resultados del Juez Online (Centro) -->
+        <div class="col-lg-4 mb-4">
             <!-- Contenedor dinámico del veredicto del Juez (cargado por Fetch API) -->
             <div id="verdict-result-container" style="display: none;"></div>
 
@@ -91,7 +91,17 @@
                     <i class="bi bi-cpu-fill text-accent fs-2"></i>
                 </div>
                 <h4 class="text-white fw-bold mb-2">Espera de Entrada</h4>
-                <p class="text-secondary small mx-auto" style="max-width: 320px;">Llena el formulario interactivo de la izquierda y haz clic en "Ejecutar" para mandar los datos a la consola C++ del servidor.</p>
+                <p class="text-secondary small mx-auto" style="max-width: 320px;">Llena el formulario interactivo y haz clic en "Ejecutar" para mandar los datos a la consola C++.</p>
+            </div>
+        </div>
+
+        <!-- Código Fuente (Lado Derecho) -->
+        <div class="col-lg-3 mb-4">
+            <div class="card card-glass border-0 p-4 shadow h-100">
+                <h4 class="text-white mb-3 fw-bold"><i class="bi bi-code-slash text-accent me-1"></i> C++ Source</h4>
+                <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-10 h-100 overflow-auto">
+                    <pre class="mb-0 small"><code class="text-light-accent font-monospace" style="font-size: 0.8rem; line-height: 1.4;">{{ ejercicio.codigo_fuente_cpp }}</code></pre>
+                </div>
             </div>
         </div>
     </div>
