@@ -1448,4 +1448,59 @@ p.lead {
     box-shadow: none !important;
 }
 
+/* Badge de Unidad en Mapa de Ruta en modo claro */
+[data-theme="light"] .unit-badge-header {
+    color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+}
+[data-theme="light"] .unit-badge-header * {
+    color: #000000 !important;
+}
+
+/* Forzar borde oscuro en botones secundarios con estilos en línea */
+[data-theme="light"] .btn-glass-secondary {
+    border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Nodo Meta / Fin de Ruta */
+.finish-node-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #000000;
+    border: 4px solid #f59e0b;
+    color: #f59e0b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+.finish-node-label {
+    background-color: var(--paper-bg);
+    border: 1px solid var(--border-chalk);
+    box-shadow: var(--shadow-soft);
+    z-index: 2;
+}
+.finish-node-label span {
+    color: #f59e0b !important;
+}
+
+[data-theme="light"] .finish-node-circle {
+    background: #ffffff;
+    border-color: #d97706;
+    color: #d97706;
+    box-shadow: 0 0 20px rgba(217, 119, 6, 0.25);
+}
+[data-theme="light"] .finish-node-label {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+[data-theme="light"] .finish-node-label span {
+    color: #d97706 !important;
+}
+
+
+
 

@@ -89,6 +89,20 @@
             </div>
         </div>
         {% endfor %}
+
+        <!-- Nodo Fin de la Ruta -->
+        <div class="text-center position-relative mt-5" style="z-index: 2; margin-bottom: 2rem;">
+            <div class="d-inline-flex flex-column align-items-center">
+                <!-- Círculo Meta con Icono de Copa/Trofeo -->
+                <div class="finish-node-circle mb-3 animate-pulse">
+                    <i class="bi bi-trophy-fill fs-2"></i>
+                </div>
+                <!-- Etiqueta de Meta -->
+                <div class="finish-node-label py-1.5 px-4 rounded-pill border shadow-sm">
+                    <span class="fw-bold small text-uppercase tracking-wider">¡Meta Alcanzada!</span>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
