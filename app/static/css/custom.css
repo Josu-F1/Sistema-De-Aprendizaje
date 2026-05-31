@@ -1599,6 +1599,23 @@ p.lead {
     color: #22c55e !important;
 }
 
+/* Conservar la consola de los detalles de intento en modo claro como terminal */
+.attempt-details-pre {
+    background-color: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+.attempt-details-pre code {
+    color: #22c55e !important;
+}
+
+[data-theme="light"] .attempt-details-pre {
+    background-color: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+[data-theme="light"] .attempt-details-pre code {
+    color: #22c55e !important;
+}
+
 
 
 

@@ -312,7 +312,7 @@ function agregarIntentoATabla(resultado, inputs) {
     if (!tablaCuerpo) return;
     if (vacioAlerta) vacioAlerta.style.display = "none";
     
-    const { intento_id, estado_oj, salida } = resultado;
+    const { intento_id, estado_oj, salida, feedback } = resultado;
     const inputsStr = Object.entries(inputs).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(", ");
     
     let badgeClass = "badge-oj-ac";
@@ -329,17 +329,68 @@ function agregarIntentoATabla(resultado, inputs) {
     }
     
     const fecha = new Date().toLocaleString('es-ES', { hour12: false });
+    
+    // Fila principal clicable
     const nuevaFila = document.createElement("tr");
-    nuevaFila.className = "animate-fade-in bg-transparent border-bottom border-secondary border-opacity-20 text-light-emphasis small";
+    nuevaFila.className = "animate-fade-in accordion-toggle cursor-pointer bg-transparent border-bottom border-secondary border-opacity-20 text-light-emphasis small";
+    nuevaFila.setAttribute("data-bs-toggle", "collapse");
+    nuevaFila.setAttribute("data-bs-target", `#collapse-attempt-${intento_id}`);
+    nuevaFila.setAttribute("aria-expanded", "false");
+    
     nuevaFila.innerHTML = `
-        <td><span class="text-muted small">#${intento_id}</span></td>
+        <td>
+            <div class="d-flex align-items-center">
+                <i class="bi bi-chevron-down text-muted me-2 collapse-chevron"></i>
+                <span class="text-muted small">#${intento_id}</span>
+            </div>
+        </td>
         <td><code class="text-light-accent">${inputsStr}</code></td>
         <td><pre class="bg-dark text-light p-1 rounded font-monospace small mb-0 d-inline-block px-2" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code>${salida.split('\n')[0] || ''}</code></pre></td>
         <td><span class="badge badge-oj ${badgeClass}">${badgeText}</span></td>
         <td><span class="text-muted small">${fecha}</span></td>
     `;
     
+    // Fila colapsable de detalle
+    const nuevaFilaDetalle = document.createElement("tr");
+    nuevaFilaDetalle.className = "border-0";
+    
+    const recomendaciones = (feedback && feedback.recomendaciones && feedback.recomendaciones.length > 0)
+        ? feedback.recomendaciones.map(rec => `
+            <li class="mb-1.5 d-flex align-items-start">
+                <i class="bi bi-arrow-right-short text-accent me-1 fs-6 mt-0.5"></i>
+                <span>${rec}</span>
+            </li>
+        `).join("")
+        : `<li class="text-muted small">No hay recomendaciones adicionales para este intento.</li>`;
+        
+    nuevaFilaDetalle.innerHTML = `
+        <td colspan="5" class="p-0 border-0">
+            <div class="collapse" id="collapse-attempt-${intento_id}">
+                <div class="p-3 my-2 rounded border border-secondary border-opacity-15 bg-black bg-opacity-35 mx-3 text-start">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h6 class="text-white fw-bold mb-2 small">
+                                <i class="bi bi-chat-left-text-fill text-accent me-1"></i> Retroalimentación Académica:
+                            </h6>
+                            <ul class="list-unstyled mb-0 text-secondary small">
+                                ${recomendaciones}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-white fw-bold mb-2 small">
+                                <i class="bi bi-terminal-fill text-accent me-1"></i> Salida stdout Completa:
+                            </h6>
+                            <pre class="attempt-details-pre text-light p-2.5 rounded font-monospace small mb-0" style="max-height: 150px; overflow-y: auto; font-size: 0.85rem;"><code>${salida}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </td>
+    `;
+    
+    // Insertamos ambas filas consecutivamente al inicio
     tablaCuerpo.insertBefore(nuevaFila, tablaCuerpo.firstChild);
+    tablaCuerpo.insertBefore(nuevaFilaDetalle, nuevaFila.nextSibling);
 }
 
 /**

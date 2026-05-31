@@ -108,6 +108,9 @@ class Intento:
         if self.ejercicio_id <= 0:
             raise IntentoInvalido("El intento debe estar asociado a un ejercicio existente.")
 
+    def obtener_feedback(self) -> 'Feedback':
+        return Feedback.generar(self.estado_oj, self.resultado_obtenido, self.ejercicio_id, self.datos_ingresados)
+
     def __repr__(self) -> str:
         return f"<Intento ID: {self.id} | Ejercicio: {self.ejercicio_id} | Estado: {self.estado_oj}>"
 

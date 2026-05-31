@@ -126,8 +126,13 @@
                         </thead>
                         <tbody id="attempts-table-body">
                             {% for intento in intentos %}
-                            <tr class="bg-transparent border-bottom border-secondary border-opacity-10 text-light-emphasis small">
-                                <td><span class="text-muted small">#{{ intento.id }}</span></td>
+                            <tr data-bs-toggle="collapse" data-bs-target="#collapse-attempt-{{ intento.id }}" aria-expanded="false" class="accordion-toggle cursor-pointer bg-transparent border-bottom border-secondary border-opacity-10 text-light-emphasis small">
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-chevron-down text-muted me-2 collapse-chevron"></i>
+                                        <span class="text-muted small">#{{ intento.id }}</span>
+                                    </div>
+                                </td>
                                 <td>
                                     <code class="text-light-accent">
                                         {% for k, v in intento.datos_ingresados.items() %}
@@ -148,6 +153,38 @@
                                      {% endif %}
                                 </td>
                                 <td><span class="text-muted small">{{ intento.fecha_intento.strftime('%d/%m/%Y %H:%M') }}</span></td>
+                            </tr>
+                            <tr class="border-0">
+                                <td colspan="5" class="p-0 border-0">
+                                    <div class="collapse" id="collapse-attempt-{{ intento.id }}">
+                                        <div class="p-3 my-2 rounded border border-secondary border-opacity-15 bg-black bg-opacity-35 mx-3 text-start">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3 mb-md-0">
+                                                    <h6 class="text-white fw-bold mb-2 small">
+                                                        <i class="bi bi-chat-left-text-fill text-accent me-1"></i> Retroalimentación Académica:
+                                                    </h6>
+                                                    {% set feedback = intento.obtener_feedback() %}
+                                                    <ul class="list-unstyled mb-0 text-secondary small">
+                                                        {% for rec in feedback.recomendaciones %}
+                                                        <li class="mb-1.5 d-flex align-items-start">
+                                                            <i class="bi bi-arrow-right-short text-accent me-1 fs-6 mt-0.5"></i>
+                                                            <span>{{ rec }}</span>
+                                                        </li>
+                                                        {% else %}
+                                                        <li class="text-muted small">No hay recomendaciones adicionales para este intento.</li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6 class="text-white fw-bold mb-2 small">
+                                                        <i class="bi bi-terminal-fill text-accent me-1"></i> Salida stdout Completa:
+                                                    </h6>
+                                                    <pre class="attempt-details-pre text-light p-2.5 rounded font-monospace small mb-0" style="max-height: 150px; overflow-y: auto; font-size: 0.85rem;"><code>{{ intento.resultado_obtenido }}</code></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                             </tr>
                             {% else %}
                             <tr id="no-attempts-alert">

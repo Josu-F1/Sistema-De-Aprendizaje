@@ -22,9 +22,9 @@ def view_interactive(ejercicio_id: int):
         use_case = ObtenerEjercicioPorIdUseCase(ejercicio_repo)
         ejercicio = use_case.ejecutar(ejercicio_id)
         
-        # Obtener los últimos 5 intentos del estudiante para este ejercicio en particular
+        # Obtener todos los intentos del estudiante para este ejercicio en particular
         intento_repo = SqliteIntentoRepository()
-        ultimos_intentos = intento_repo.obtener_por_usuario_y_ejercicio(g.usuario.id, ejercicio_id)[:5]
+        ultimos_intentos = intento_repo.obtener_por_usuario_y_ejercicio(g.usuario.id, ejercicio_id)
         
     except LogicWebException as e:
         flash(e.message, "danger")

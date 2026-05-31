@@ -13,13 +13,22 @@
     </nav>
 
     <!-- Título Principal -->
-    <div class="d-flex align-items-center mb-5 mt-3">
-        <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 me-3">
-            <i class="bi bi-file-earmark-check-fill text-success fs-2 animate-pulse"></i>
+    <div class="row mb-5 mt-3 align-items-center">
+        <div class="col-md-9">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 me-3">
+                    <i class="bi bi-file-earmark-check-fill text-success fs-2 animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-secondary small fw-bold">CASO DE ESTUDIO RESUELTO</span>
+                    <h2 class="text-white mb-0 fw-bold">{{ ejercicio.titulo }}</h2>
+                </div>
+            </div>
         </div>
-        <div>
-            <span class="text-secondary small fw-bold">CASO DE ESTUDIO RESUELTO</span>
-            <h2 class="text-white mb-0 fw-bold">{{ ejercicio.titulo }}</h2>
+        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('interactive.view_interactive', ejercicio_id=ejercicio.id) }}" class="btn btn-glass-secondary rounded-pill">
+                <i class="bi bi-arrow-left me-1"></i> Regresar al Reto
+            </a>
         </div>
     </div>
 
@@ -65,49 +74,49 @@
                     <div class="mermaid w-100">
                     {% if ejercicio.ruta_binario_cpp == 'factorial' %}
                     graph TD
-                        A([Inicio]) --> B[/Leer n/]
-                        B --> C{¿n < 0?}
-                        C -- SÍ --> D[/Mostrar: Negativo no definido/]
+                        A([Inicio]) --> B[/"Leer n"/]
+                        B --> C{"¿n < 0?"}
+                        C -- SÍ --> D[/"Mostrar: Negativo no definido"/]
                         D --> E([Fin])
-                        C -- NO --> F[fact = 1]
-                        F --> G{¿i <= n?}
-                        G -- SÍ --> H[fact = fact * i]
-                        H --> I[i = i + 1]
+                        C -- NO --> F["fact = 1"]
+                        F --> G{"¿i <= n?"}
+                        G -- SÍ --> H["fact = fact * i"]
+                        H --> I["i = i + 1"]
                         I --> G
-                        G -- NO --> J[/Mostrar fact/]
+                        G -- NO --> J[/"Mostrar fact"/]
                         J --> E
                     {% elif ejercicio.ruta_binario_cpp == 'bisiesto' %}
                     graph TD
-                        A([Inicio]) --> B[/Leer año/]
-                        B --> C{¿año % 4 == 0 AND año % 100 != 0 <br/> OR año % 400 == 0?}
-                        C -- SÍ --> D[/Mostrar: Es Bisiesto/]
-                        C -- NO --> E[/Mostrar: No es Bisiesto/]
+                        A([Inicio]) --> B[/"Leer año"/]
+                        B --> C{"¿año % 4 == 0 AND año % 100 != 0 <br/> OR año % 400 == 0?"}
+                        C -- SÍ --> D[/"Mostrar: Es Bisiesto"/]
+                        C -- NO --> E[/"Mostrar: No es Bisiesto"/]
                         D --> F([Fin])
                         E --> F
                     {% elif ejercicio.ruta_binario_cpp == 'primo' %}
                     graph TD
-                        A([Inicio]) --> B[/Leer n/]
-                        B --> C{¿n <= 1?}
-                        C -- SÍ --> D[/Mostrar: No es Primo/]
+                        A([Inicio]) --> B[/"Leer n"/]
+                        B --> C{"¿n <= 1?"}
+                        C -- SÍ --> D[/"Mostrar: No es Primo"/]
                         D --> E([Fin])
-                        C -- NO --> F[es_primo = verdadero <br/> i = 2]
-                        F --> G{¿i * i <= n?}
-                        G -- SÍ --> H{¿n % i == 0?}
-                        H -- SÍ --> I[es_primo = falso]
-                        I --> J[Salir Ciclo]
-                        H -- NO --> K[i = i + 1]
+                        C -- NO --> F["es_primo = verdadero <br/> i = 2"]
+                        F --> G{"¿i * i <= n?"}
+                        G -- SÍ --> H{"¿n % i == 0?"}
+                        H -- SÍ --> I["es_primo = falso"]
+                        I --> J["Salir Ciclo"]
+                        H -- NO --> K["i = i + 1"]
                         K --> G
-                        G -- NO --> L{¿es_primo?}
+                        G -- NO --> L{"¿es_primo?"}
                         J --> L
-                        L -- SÍ --> M[/Mostrar: Es Primo/]
+                        L -- SÍ --> M[/"Mostrar: Es Primo"/]
                         L -- NO --> D
                         M --> E
                     {% elif ejercicio.ruta_binario_cpp == 'ordenar' %}
                     graph TD
-                        A([Inicio]) --> B[/Leer a, b, c/]
-                        B --> C[Almacenar en Arreglo arr]
-                        C --> D[Ordenar arr ascendentemente]
-                        D --> E[/Mostrar arr[0], arr[1], arr[2]/]
+                        A([Inicio]) --> B[/"Leer a, b, c"/]
+                        B --> C["Almacenar en Arreglo arr"]
+                        C --> D["Ordenar arr ascendentemente"]
+                        D --> E[/"Mostrar arr[0], arr[1], arr[2]"/]
                         E --> F([Fin])
                     {% endif %}
                     </div>
