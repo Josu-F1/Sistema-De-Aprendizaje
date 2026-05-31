@@ -55,62 +55,62 @@
             </div>
         </div>
 
-        <!-- Diagrama de Flujo (Representación Visual en SVG) -->
+        <!-- Diagrama de Flujo (Representación Visual con Mermaid) -->
         <div class="col-md-6 mb-4">
             <div class="card card-glass border-0 p-4 shadow h-100">
                 <h4 class="text-white mb-3 fw-bold"><i class="bi bi-diagram-3-fill text-accent me-1"></i> 3. Flujograma Lógico</h4>
                 <p class="text-secondary small mb-3">Representación visual secuencial de las condiciones y bucles:</p>
                 
-                <div class="d-flex flex-column align-items-center justify-content-center border border-secondary border-opacity-25 rounded-3 p-4 bg-dark bg-opacity-25 h-100">
+                <div class="d-flex flex-column align-items-center justify-content-center border border-secondary border-opacity-25 rounded-3 p-3 bg-dark bg-opacity-10 h-100">
+                    <div class="mermaid w-100">
                     {% if ejercicio.id == 1 %}
-                    <!-- SVG Factorial Diagram -->
-                    <svg width="100%" height="240" viewBox="0 0 300 240" fill="none" class="animate-pulse">
-                        <rect x="90" y="10" width="120" height="35" rx="17.5" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="32" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">Inicio (Leer n)</text>
-                        
-                        <path d="M150 45 L150 70" stroke="#7c3aed" stroke-width="2"/>
-                        <polygon points="150,70 146,65 154,65" fill="#7c3aed"/>
-                        
-                        <polygon points="150,70 90,95 150,120 210,95" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="100" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">¿n < 0?</text>
-                        
-                        <path d="M210 95 L250 95 L250 150" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="230" y="90" fill="#f43f5e" font-size="9">SÍ (Error)</text>
-                        
-                        <path d="M150 120 L150 150" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="156" y="135" fill="#10b981" font-size="9">NO (fact=1)</text>
-                        
-                        <rect x="90" y="150" width="120" height="35" rx="4" fill="#0f172a" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="172" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">Ciclo i=1 hasta n</text>
-                        
-                        <path d="M150 185 L150 205" stroke="#7c3aed" stroke-width="2"/>
-                        <rect x="200" y="150" width="80" height="35" rx="17.5" fill="#1e1b4b" stroke="#10b981" stroke-width="2"/>
-                        <text x="240" y="172" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">Fin (fact)</text>
-                    </svg>
+                    graph TD
+                        A([Inicio]) --> B[/Leer n/]
+                        B --> C{¿n < 0?}
+                        C -- SÍ --> D[/Mostrar: Negativo no definido/]
+                        D --> E([Fin])
+                        C -- NO --> F[fact = 1]
+                        F --> G{¿i <= n?}
+                        G -- SÍ --> H[fact = fact * i]
+                        H --> I[i = i + 1]
+                        I --> G
+                        G -- NO --> J[/Mostrar fact/]
+                        J --> E
                     {% elif ejercicio.id == 2 %}
-                    <!-- SVG Leap Year Diagram -->
-                    <svg width="100%" height="240" viewBox="0 0 300 240" fill="none" class="animate-pulse">
-                        <rect x="90" y="10" width="120" height="35" rx="17.5" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="32" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">Leer year</text>
-                        
-                        <path d="M150 45 L150 70" stroke="#7c3aed" stroke-width="2"/>
-                        
-                        <polygon points="150,70 80,100 150,130 220,100" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="104" fill="#fff" font-size="9" text-anchor="middle" font-family="Inter">¿Div por 4 y no 100?</text>
-                        
-                        <path d="M220 100 L260 100 L260 160" stroke="#10b981" stroke-width="2"/>
-                        <text x="235" y="92" fill="#10b981" font-size="9">SÍ (Bisiesto)</text>
-                        
-                        <path d="M150 130 L150 160" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="155" y="145" fill="#f59e0b" font-size="9">NO</text>
-                        
-                        <polygon points="150,160 90,185 150,210 210,185" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
-                        <text x="150" y="188" fill="#fff" font-size="9" text-anchor="middle" font-family="Inter">¿Div por 400?</text>
-                    </svg>
-                    {% else %}
-                    <i class="bi bi-diagram-3 text-accent display-1 mb-3"></i>
-                    <span class="text-secondary small">Visualizador Gráfico de Diagramas Estructurados UTA</span>
+                    graph TD
+                        A([Inicio]) --> B[/Leer año/]
+                        B --> C{¿año % 4 == 0 AND año % 100 != 0 <br/> OR año % 400 == 0?}
+                        C -- SÍ --> D[/Mostrar: Es Bisiesto/]
+                        C -- NO --> E[/Mostrar: No es Bisiesto/]
+                        D --> F([Fin])
+                        E --> F
+                    {% elif ejercicio.id == 3 %}
+                    graph TD
+                        A([Inicio]) --> B[/Leer n/]
+                        B --> C{¿n <= 1?}
+                        C -- SÍ --> D[/Mostrar: No es Primo/]
+                        D --> E([Fin])
+                        C -- NO --> F[es_primo = verdadero <br/> i = 2]
+                        F --> G{¿i * i <= n?}
+                        G -- SÍ --> H{¿n % i == 0?}
+                        H -- SÍ --> I[es_primo = falso]
+                        I --> J[Salir Ciclo]
+                        H -- NO --> K[i = i + 1]
+                        K --> G
+                        G -- NO --> L{¿es_primo?}
+                        J --> L
+                        L -- SÍ --> M[/Mostrar: Es Primo/]
+                        L -- NO --> D
+                        M --> E
+                    {% elif ejercicio.id == 4 %}
+                    graph TD
+                        A([Inicio]) --> B[/Leer a, b, c/]
+                        B --> C[Almacenar en Arreglo arr]
+                        C --> D[Ordenar arr ascendentemente]
+                        D --> E[/Mostrar arr[0], arr[1], arr[2]/]
+                        E --> F([Fin])
                     {% endif %}
+                    </div>
                 </div>
             </div>
         </div>

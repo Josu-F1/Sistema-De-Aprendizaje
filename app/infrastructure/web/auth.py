@@ -36,7 +36,7 @@ def cargar_usuario_actual():
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():
     if g.usuario:
-        return redirect(url_for('theory.learning_path'))
+        return redirect(url_for('index'))
         
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
@@ -69,7 +69,7 @@ def register():
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if g.usuario:
-        return redirect(url_for('theory.learning_path'))
+        return redirect(url_for('index'))
         
     if request.method == 'POST':
         username_o_email = request.form.get('username_o_email', '').strip()
@@ -90,7 +90,7 @@ def login():
             session['username'] = usuario.username
             
             flash(f"¡Bienvenido de vuelta, {usuario.username}!", "success")
-            return redirect(url_for('theory.learning_path'))
+            return redirect(url_for('index'))
         except LogicWebException as e:
             flash(e.message, "danger")
             
