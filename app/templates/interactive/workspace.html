@@ -139,13 +139,13 @@
                                     <pre class="bg-dark text-light p-1 rounded font-monospace small mb-0 d-inline-block px-2" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code>{{ intento.resultado_obtenido.split('\n')[0] }}</code></pre>
                                 </td>
                                 <td>
-                                    {% if intento.estado_oj == 'AC' %}
-                                        <span class="badge badge-oj badge-oj-ac">AC</span>
-                                    {% elif intento.estado_oj == 'WA' %}
-                                        <span class="badge badge-oj badge-oj-wa">WA</span>
-                                    {% else %}
-                                        <span class="badge badge-oj badge-oj-re">{{ intento.estado_oj }}</span>
-                                    {% endif %}
+                                     {% if intento.estado_oj == 'AC' %}
+                                         <span class="badge badge-oj badge-oj-ac">Éxito</span>
+                                     {% elif intento.estado_oj == 'WA' %}
+                                         <span class="badge badge-oj badge-oj-wa">Fallecido</span>
+                                     {% else %}
+                                         <span class="badge badge-oj badge-oj-re">Fallecido ({{ intento.estado_oj }})</span>
+                                     {% endif %}
                                 </td>
                                 <td><span class="text-muted small">{{ intento.fecha_intento.strftime('%d/%m/%Y %H:%M') }}</span></td>
                             </tr>

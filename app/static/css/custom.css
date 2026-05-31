@@ -889,8 +889,45 @@ p.lead {
     padding: 1rem !important;
 }
 
-[data-theme="light"] .table-dark.table-hover > tbody > tr:hover > * {
-    background-color: rgba(var(--accent-rgb), 0.06) !important;
+.cursor-pointer {
+    cursor: pointer !important;
+}
+
+.collapse-chevron {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-toggle[aria-expanded="true"] .collapse-chevron {
+    transform: rotate(180deg);
+}
+
+/* Hover and selection styling for collapsible table rows */
+.table-dark.table-hover > tbody > tr.accordion-toggle:hover > * {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+.table-dark.table-hover > tbody > tr.accordion-toggle[aria-expanded="true"] > * {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-bottom-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-theme="light"] .table-dark.table-hover > tbody > tr.accordion-toggle:hover > * {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+}
+
+[data-theme="light"] .table-dark.table-hover > tbody > tr.accordion-toggle[aria-expanded="true"] > * {
+    background-color: rgba(0, 0, 0, 0.02) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-bottom-color: rgba(0, 0, 0, 0.1) !important;
     color: #000000 !important;
 }
 

@@ -291,8 +291,17 @@ function agregarIntentoATabla(resultado, inputs) {
     const inputsStr = Object.entries(inputs).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(", ");
     
     let badgeClass = "badge-oj-ac";
-    if (estado_oj === "WA") badgeClass = "badge-oj-wa";
-    if (estado_oj === "RE" || estado_oj === "TLE") badgeClass = "badge-oj-re";
+    let badgeText = "Éxito";
+    if (estado_oj === "WA") {
+        badgeClass = "badge-oj-wa";
+        badgeText = "Fallecido";
+    } else if (estado_oj === "RE" || estado_oj === "TLE") {
+        badgeClass = "badge-oj-re";
+        badgeText = `Fallecido (${estado_oj})`;
+    } else if (estado_oj !== "AC") {
+        badgeClass = "badge-oj-re";
+        badgeText = estado_oj;
+    }
     
     const fecha = new Date().toLocaleString('es-ES', { hour12: false });
     const nuevaFila = document.createElement("tr");
@@ -301,7 +310,7 @@ function agregarIntentoATabla(resultado, inputs) {
         <td><span class="text-muted small">#${intento_id}</span></td>
         <td><code class="text-light-accent">${inputsStr}</code></td>
         <td><pre class="bg-dark text-light p-1 rounded font-monospace small mb-0 d-inline-block px-2" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><code>${salida.split('\n')[0] || ''}</code></pre></td>
-        <td><span class="badge badge-oj ${badgeClass}">${estado_oj}</span></td>
+        <td><span class="badge badge-oj ${badgeClass}">${badgeText}</span></td>
         <td><span class="text-muted small">${fecha}</span></td>
     `;
     

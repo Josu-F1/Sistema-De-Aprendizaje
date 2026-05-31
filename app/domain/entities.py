@@ -166,8 +166,9 @@ class Feedback:
             recomendaciones.append("Posible División por Cero: Revisa que tus datos de entrada no obliguen a dividir para cero en el algoritmo C++.")
             recomendaciones.append("Desbordamiento de Memoria o Buffer: Revisa si el tamaño de tus inputs causó que el programa consumiera recursos inválidos.")
         elif estado_oj == "TLE":
-            recomendaciones.append("El algoritmo tardó más de los 3.0 segundos permitidos.")
-            recomendaciones.append("Esto es provocado comúnmente por bucles infinitos (`while` o `for` sin condición de parada adecuada).")
-            recomendaciones.append("Asegúrate de que la variable de control del bucle se incremente o decremente correctamente en cada iteración.")
+            recomendaciones.append("El algoritmo tardó más de los 3.0 segundos permitidos en el Juez Online (Límite de Tiempo Excedido - TLE).")
+            recomendaciones.append("Esto ocurre comúnmente por dos razones:")
+            recomendaciones.append("1) Bucle Infinito: El ciclo repetitivo ('while' o 'for') no tiene una condición de parada correcta o su variable de control no se modifica, quedando atrapado en una repetición eterna.")
+            recomendaciones.append("2) Complejidad Temporal Excesiva: Ingresaste un valor numérico extremadamente grande (como 999999999) que obliga al bucle a dar cientos de millones de vueltas, superando el tiempo de procesamiento permitido por el Juez para proteger el servidor.")
             
         return cls(estado_oj, salida, recomendaciones)

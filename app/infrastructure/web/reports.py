@@ -31,9 +31,43 @@ def dashboard():
     # Mapear los ejercicios para asociar títulos en la tabla del historial
     ejercicios = {e.id: e for e in ejercicio_repo.obtener_todos()}
 
+    # Agrupar intentos por ejercicio para una vista más organizada y resumida
+    from collections import defaultdict
+    intentos_por_ejercicio = defaultdict(list)
+    for intento in intentos:
+        intentos_por_ejercicio[intento.ejercicio_id].append(intento)
+        
+    grouped_history = []
+    for ej_id, attempts in intentos_por_ejercicio.items():
+        ej = ejercicios.get(ej_id)
+        # Ordenar intentos del ejercicio de más nuevo a más viejo
+        attempts.sort(key=lambda x: x.id, reverse=True)
+        
+        total = len(attempts)
+        exitos = sum(1 for a in attempts if a.estado_oj == 'AC')
+        fracasos = total - exitos
+        resuelto = exitos > 0
+        ultimo_intento = attempts[0].fecha_intento
+        
+        grouped_history.append({
+            "ejercicio_id": ej_id,
+            "titulo": ej.titulo if ej else f"Desafío #{ej_id}",
+            "unidad_id": ej.unidad_id if ej else "-",
+            "total_intentos": total,
+            "exitos": exitos,
+            "fracasos": fracasos,
+            "resuelto": resuelto,
+            "ultimo_intento": ultimo_intento,
+            "intentos_detalle": attempts
+        })
+        
+    # Ordenar historial agrupado por la fecha del último intento descending
+    grouped_history.sort(key=lambda x: x["ultimo_intento"], reverse=True)
+
     return render_template(
         'reports/dashboard.html',
         intentos=intentos,
         stats=stats,
-        ejercicios=ejercicios
+        ejercicios=ejercicios,
+        grouped_history=grouped_history
     )

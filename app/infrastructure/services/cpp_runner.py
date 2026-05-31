@@ -145,7 +145,27 @@ class SubprocessCppRunner(CppRunnerInterface):
         # 1. Simulación de Factorial (ID 1)
         if "factorial" in nombre:
             try:
-                n = int(inputs.get("n", 0))
+                # Comprobar si el valor es un entero válido de 32 bits en C++
+                val_raw = inputs.get("n", 0)
+                try:
+                    n = int(val_raw)
+                except ValueError:
+                    return {
+                        "salida": "",
+                        "error": "Error: Entrada no valida en C++ (debe ser un numero entero).\n",
+                        "estado_oj": "RE",
+                        "tiempo_ejecucion": 0.001
+                    }
+                
+                # Simular desbordamiento de lectura cin >> n (si excede los límites de un int de 32 bits firmado)
+                if n < -2147483648 or n > 2147483647:
+                    return {
+                        "salida": "",
+                        "error": "Error: Entrada no valida en C++ (debe ser un numero entero de 32 bits firmados).\n",
+                        "estado_oj": "RE",
+                        "tiempo_ejecucion": 0.001
+                    }
+
                 if n < 0:
                     # En nuestro código C++, el factorial de negativos imprime un mensaje amigable
                     return {
@@ -155,13 +175,13 @@ class SubprocessCppRunner(CppRunnerInterface):
                         "tiempo_ejecucion": 0.002
                     }
                 
-                # Simulación de bucle infinito didáctico (TLE)
-                # Si el usuario ingresa un número de la suerte (ej: 9999) simulamos un bucle infinito
-                if n == 9999:
+                # Simulación de bucle infinito didáctico o TLE por volumen masivo de iteraciones
+                # Si el usuario ingresa un número de la suerte (ej: 9999) o n >= 50000 simulamos un bucle infinito / TLE
+                if n == 9999 or n >= 50000:
                     time.sleep(1.0)  # Forzar retraso para la demostración
                     return {
                         "salida": "",
-                        "error": "Límite de tiempo de ejecución excedido (TLE) de 3.0s.",
+                        "error": f"Límite de tiempo de ejecución excedido (TLE) de 3.0s. El proceso tardó demasiado en responder con n = {n}.",
                         "estado_oj": "TLE",
                         "tiempo_ejecucion": 3.0
                     }
