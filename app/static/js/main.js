@@ -51,8 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
     
     lineasCodigo.forEach(linea => {
         linea.addEventListener("click", () => {
-            lineasCodigo.forEach(l => l.classList.remove("bg-primary-subtle", "border-start", "border-primary", "border-3"));
-            linea.classList.add("bg-primary-subtle", "border-start", "border-primary", "border-3");
+            lineasCodigo.forEach(l => l.classList.remove("code-line-active"));
+            linea.classList.add("code-line-active");
             const explicacion = linea.getAttribute("data-explanation");
             if (panelExplicacion && explicacion) {
                 panelExplicacion.innerHTML = `
