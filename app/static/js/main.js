@@ -312,19 +312,9 @@ function agregarIntentoATabla(resultado, inputs) {
  * Muestra alertas de red amigables
  */
 function mostrarAlertaVisual(mensaje) {
-    const mainContent = document.getElementById("main-content-area");
-    if (!mainContent) return;
-    
-    const divAlerta = document.createElement("div");
-    divAlerta.className = "alert alert-danger alert-dismissible fade show border-0 shadow-sm glass-alert container my-2";
-    divAlerta.role = "alert";
-    divAlerta.innerHTML = `
-        <div class="d-flex align-items-center">
-            <i class="bi bi-exclamation-octagon-fill fs-4 me-2"></i>
-            <div>${mensaje}</div>
-        </div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    `;
-    
-    mainContent.insertBefore(divAlerta, mainContent.firstChild);
+    if (typeof showToast === "function") {
+        showToast(mensaje, "danger");
+    } else {
+        alert(mensaje);
+    }
 }

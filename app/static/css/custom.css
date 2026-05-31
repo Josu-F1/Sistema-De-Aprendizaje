@@ -45,6 +45,10 @@
     --nav-active-color: #000000;
     --text-muted: #525252;
     --accent-rgb: 0, 0, 0;
+    
+    /* Academic Monochromatic Tokens in Light Mode */
+    --academic-ink: #000000;
+    --academic-ink-light: #334155;
 }
 
 /* ==========================================================================
@@ -1272,3 +1276,176 @@ p.lead {
     border-color: rgba(0, 0, 0, 0.1);
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
+
+/* ==========================================================================
+   CORRECCIÓN DE CONTRASTE Y VISIBILIDAD DE BOTONES EN MODO CLARO/OSCURO
+   ========================================================================== */
+
+/* .btn-accent */
+.btn-accent,
+.btn-accent *,
+.btn-accent.text-black,
+.btn-accent .text-black {
+    color: #000000 !important;
+}
+[data-theme="light"] .btn-accent,
+[data-theme="light"] .btn-accent *,
+[data-theme="light"] .btn-accent.text-black,
+[data-theme="light"] .btn-accent .text-black {
+    color: #ffffff !important;
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+/* .btn-dark-puro */
+.btn-dark-puro,
+.btn-dark-puro *,
+.btn-dark-puro.text-white,
+.btn-dark-puro .text-white {
+    color: #ffffff !important;
+}
+[data-theme="dark"] .btn-dark-puro,
+[data-theme="dark"] .btn-dark-puro *,
+[data-theme="dark"] .btn-dark-puro.text-white,
+[data-theme="dark"] .btn-dark-puro .text-white {
+    color: #000000 !important;
+}
+
+/* .btn-light-glass */
+.btn-light-glass,
+.btn-light-glass * {
+    color: #000000 !important;
+}
+[data-theme="dark"] .btn-light-glass,
+[data-theme="dark"] .btn-light-glass * {
+    color: #ffffff !important;
+}
+
+/* .btn-glass-secondary */
+.btn-glass-secondary,
+.btn-glass-secondary * {
+    color: #ffffff !important;
+}
+[data-theme="light"] .btn-glass-secondary,
+[data-theme="light"] .btn-glass-secondary * {
+    color: #000000 !important;
+}
+
+/* .btn-outline-light */
+[data-theme="light"] .btn-outline-light {
+    border-color: #0f172a !important;
+    color: #0f172a !important;
+}
+[data-theme="light"] .btn-outline-light:hover {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   SISTEMA DE NOTIFICACIONES FLOTANTES PREMIUM (GLASS TOASTS)
+   ========================================================================== */
+#toast-notification-container {
+    position: fixed;
+    top: 85px;
+    right: 24px;
+    z-index: 1080;
+    max-width: 380px;
+    width: 100%;
+    pointer-events: none;
+}
+.toast-item {
+    pointer-events: auto;
+}
+.glass-toast {
+    background-color: var(--paper-bg);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-chalk) !important;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+.glass-toast.hide {
+    transform: translateX(120%);
+    opacity: 0;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border: 0 !important;
+    overflow: hidden;
+}
+.toast-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+.toast-message {
+    color: var(--chalkboard-white) !important;
+}
+
+/* ==========================================================================
+   CORRECCIONES DE CONTRASTE EN MODO CLARO PARA TABS Y CAJAS CONCEPTUALES
+   ========================================================================== */
+
+/* Pestañas de Unidades y de Referencia (Pseudocódigo / C++) */
+[data-theme="light"] .nav-tabs-classroom .nav-link:hover {
+    color: #000000 !important;
+}
+[data-theme="light"] .nav-tabs-classroom .nav-link.active {
+    color: #000000 !important;
+}
+[data-theme="light"] .nav-tabs-classroom .nav-link.active::after {
+    background-color: #000000 !important;
+}
+
+/* Cajas de Conceptos Clave y Sintaxis en Material de Estudio */
+[data-theme="light"] .card-glass .bg-dark,
+[data-theme="light"] .card-glass .bg-black,
+[data-theme="light"] .bg-dark.bg-opacity-10,
+[data-theme="light"] .bg-dark.bg-opacity-20,
+[data-theme="light"] .bg-dark.bg-opacity-25,
+[data-theme="light"] .bg-dark.bg-opacity-35,
+[data-theme="light"] .bg-black.bg-opacity-40 {
+    background-color: rgba(0, 0, 0, 0.035) !important;
+    border-color: rgba(0, 0, 0, 0.09) !important;
+}
+
+/* Conservar el fondo oscuro para el panel de explicación de línea C++ en modo claro */
+[data-theme="light"] #cpp-line-explanation {
+    background-color: #0d131f !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Alinear los prepends de los inputs en modo claro */
+[data-theme="light"] .input-group-text.bg-dark {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+    color: #000000 !important;
+}
+
+/* Barra de progreso en modo claro */
+[data-theme="light"] .progress {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+}
+[data-theme="light"] .progress-bar.bg-accent {
+    background-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+

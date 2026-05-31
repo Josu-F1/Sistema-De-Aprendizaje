@@ -85,23 +85,30 @@
         </div>
     </nav>
 
-    <!-- Contenedor de Mensajes Flash -->
-    <div class="container mt-3">
+    <!-- Contenedor de Notificaciones Flotantes (Toasts) -->
+    <div id="toast-notification-container" role="presentation">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show border-0 shadow-sm glass-alert" role="alert" id="flash-alert-{{ loop.index }}">
-                        <div class="d-flex align-items-center">
-                            {% if category == 'success' %}
-                                <i class="bi bi-check-circle-fill fs-4 me-2"></i>
-                            {% elif category == 'danger' %}
-                                <i class="bi bi-exclamation-octagon-fill fs-4 me-2"></i>
-                            {% else %}
-                                <i class="bi bi-info-circle-fill fs-4 me-2"></i>
-                            {% endif %}
-                            <div>{{ message }}</div>
+                    <div class="toast-item glass-toast border-0 shadow mb-3" role="alert" id="flash-alert-{{ loop.index }}">
+                        <div class="toast-indicator bg-{{ 'success' if category == 'success' else 'danger' if category == 'danger' else 'warning' if category == 'warning' else 'info' }}"></div>
+                        <div class="d-flex align-items-center p-3">
+                            <div class="toast-icon me-3">
+                                {% if category == 'success' %}
+                                    <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                                {% elif category == 'danger' %}
+                                    <i class="bi bi-exclamation-octagon-fill text-danger fs-4"></i>
+                                {% elif category == 'warning' %}
+                                    <i class="bi bi-exclamation-triangle-fill text-warning fs-4"></i>
+                                {% else %}
+                                    <i class="bi bi-info-circle-fill text-info fs-4"></i>
+                                {% endif %}
+                            </div>
+                            <div class="toast-content flex-grow-1">
+                                <div class="toast-message small fw-medium">{{ message }}</div>
+                            </div>
+                            <button type="button" class="btn-close ms-2" onclick="closeToast(this.closest('.toast-item'))" aria-label="Close"></button>
                         </div>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 {% endfor %}
             {% endif %}
@@ -139,6 +146,81 @@
                 curve: 'basis'
             }
         });
+    </script>
+
+    <!-- Sistema de Animación y Autodesvanecimiento de Toasts -->
+    <script>
+        function closeToast(toastElement) {
+            if (!toastElement) return;
+            toastElement.classList.remove('show');
+            toastElement.classList.add('hide');
+            setTimeout(() => {
+                toastElement.remove();
+            }, 400);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const toasts = document.querySelectorAll("#toast-notification-container .toast-item");
+            toasts.forEach((toast) => {
+                // Activar animación de entrada
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 100);
+
+                // Auto ocultar tras 5 segundos
+                setTimeout(() => {
+                    closeToast(toast);
+                }, 5000);
+            });
+        });
+
+        function showToast(mensaje, tipo = "info") {
+            const container = document.getElementById("toast-notification-container");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            toast.className = "toast-item glass-toast border-0 shadow mb-3";
+            toast.setAttribute("role", "alert");
+
+            let iconClass = "bi-info-circle-fill text-info";
+            let indicatorBg = "bg-info";
+            if (tipo === "success") {
+                iconClass = "bi-check-circle-fill text-success";
+                indicatorBg = "bg-success";
+            } else if (tipo === "danger" || tipo === "error") {
+                iconClass = "bi-exclamation-octagon-fill text-danger";
+                indicatorBg = "bg-danger";
+                tipo = "danger";
+            } else if (tipo === "warning") {
+                iconClass = "bi-exclamation-triangle-fill text-warning";
+                indicatorBg = "bg-warning";
+            }
+
+            toast.innerHTML = `
+                <div class="toast-indicator ${indicatorBg}"></div>
+                <div class="d-flex align-items-center p-3">
+                    <div class="toast-icon me-3">
+                        <i class="bi ${iconClass} fs-4"></i>
+                    </div>
+                    <div class="toast-content flex-grow-1">
+                        <div class="toast-message small fw-medium">${mensaje}</div>
+                    </div>
+                    <button type="button" class="btn-close ms-2" onclick="closeToast(this.closest('.toast-item'))" aria-label="Close"></button>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 50);
+            });
+
+            setTimeout(() => {
+                closeToast(toast);
+            }, 5000);
+        }
     </script>
     {% block scripts %}{% endblock %}
 </body>
