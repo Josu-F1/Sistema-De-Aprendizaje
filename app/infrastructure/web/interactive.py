@@ -30,21 +30,22 @@ def view_interactive(ejercicio_id: int):
         flash(e.message, "danger")
         return redirect(url_for('theory.learning_path'))
 
-    # Configuración de campos dinámicos para dibujar el formulario HTML según el ejercicio
+    # Configuración de campos dinámicos para dibujar el formulario HTML según el binario C++ de destino
     formulario_config = []
-    if ejercicio_id == 1:
+    binario = ejercicio.ruta_binario_cpp.lower()
+    if binario == "factorial":
         formulario_config = [
             {"id": "n", "label": "Ingrese el valor de n:", "tipo": "number", "placeholder": "Ej. 5 (positivo)", "help": "Prueba valores negativos o mayores a 12 para observar límites de C++."}
         ]
-    elif ejercicio_id == 2:
+    elif binario == "bisiesto":
         formulario_config = [
             {"id": "year", "label": "Ingrese el año:", "tipo": "number", "placeholder": "Ej. 2024", "help": "Prueba años divisibles para 4, 100, 400. Prueba ingresar 0 para un error de Runtime."}
         ]
-    elif ejercicio_id == 3:
+    elif binario == "primo":
         formulario_config = [
             {"id": "number", "label": "Ingrese el número entero:", "tipo": "number", "placeholder": "Ej. 17", "help": "Prueba números primos, compuestos, menores que 1, o 0."}
         ]
-    elif ejercicio_id == 4:
+    elif binario == "ordenar":
         formulario_config = [
             {"id": "a", "label": "Primer número (a):", "tipo": "number", "placeholder": "Ej. 15", "help": ""},
             {"id": "b", "label": "Segundo número (b):", "tipo": "number", "placeholder": "Ej. 3", "help": ""},

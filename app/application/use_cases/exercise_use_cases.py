@@ -54,7 +54,7 @@ class EjecutarEjercicioUseCase:
             raise EjercicioNoEncontrado(ejercicio_id)
 
         # 1. Validaciones de entrada preventivas
-        self._validar_entradas(ejercicio_id, inputs)
+        self._validar_entradas(ejercicio.ruta_binario_cpp, inputs)
 
         # 2. Ejecutar C++ a través de la infraestructura
         # Capturamos excepciones de infraestructura (como TLE o RE) y las mapeamos a estados del Online Judge
@@ -68,7 +68,7 @@ class EjecutarEjercicioUseCase:
             
             # Si el runner no devolvió un error específico (TLE o RE), evaluamos la exactitud del resultado (AC vs WA)
             if estado_oj == "AC":
-                es_correcto = self._evaluar_resultado_matematico(ejercicio_id, inputs, salida)
+                es_correcto = self._evaluar_resultado_matematico(ejercicio.ruta_binario_cpp, inputs, salida)
                 if not es_correcto:
                     estado_oj = "WA"  # Wrong Answer (el resultado del C++ es lógicamente incorrecto o se desbordó)
             else:
@@ -109,9 +109,10 @@ class EjecutarEjercicioUseCase:
             }
         }
 
-    def _validar_entradas(self, ejercicio_id: int, inputs: Dict[str, Any]) -> None:
+    def _validar_entradas(self, binario: str, inputs: Dict[str, Any]) -> None:
         """Valida que los campos requeridos estén presentes y en formatos correctos en el backend."""
-        if ejercicio_id == 1:  # Factorial
+        binario = binario.lower()
+        if binario == "factorial":
             if "n" not in inputs or inputs["n"] == "":
                 raise IntentoInvalido("El número 'n' es requerido.")
             try:
@@ -119,7 +120,7 @@ class EjecutarEjercicioUseCase:
             except ValueError:
                 raise IntentoInvalido("El valor ingresado para 'n' debe ser un número entero.")
                 
-        elif ejercicio_id == 2:  # Año Bisiesto
+        elif binario == "bisiesto":
             if "year" not in inputs or inputs["year"] == "":
                 raise IntentoInvalido("El año es requerido.")
             try:
@@ -127,7 +128,7 @@ class EjecutarEjercicioUseCase:
             except ValueError:
                 raise IntentoInvalido("El año ingresado debe ser un número entero.")
                 
-        elif ejercicio_id == 3:  # Verificador de Primos
+        elif binario == "primo":
             if "number" not in inputs or inputs["number"] == "":
                 raise IntentoInvalido("El número a verificar es requerido.")
             try:
@@ -135,7 +136,7 @@ class EjecutarEjercicioUseCase:
             except ValueError:
                 raise IntentoInvalido("El valor debe ser un número entero.")
                 
-        elif ejercicio_id == 4:  # Ordenamiento de 3 números
+        elif binario == "ordenar":
             for campo in ["a", "b", "c"]:
                 if campo not in inputs or inputs[campo] == "":
                     raise IntentoInvalido(f"El número '{campo}' es requerido.")
@@ -144,13 +145,14 @@ class EjecutarEjercicioUseCase:
                 except ValueError:
                     raise IntentoInvalido(f"El valor de '{campo}' debe ser un número entero.")
 
-    def _evaluar_resultado_matematico(self, ejercicio_id: int, inputs: Dict[str, Any], salida: str) -> bool:
+    def _evaluar_resultado_matematico(self, binario: str, inputs: Dict[str, Any], salida: str) -> bool:
         """
         Evalúa matemáticamente si la salida producida por el programa C++ es correcta.
         Detecta desbordamientos y errores de lógica.
         """
+        binario = binario.lower()
         try:
-            if ejercicio_id == 1:  # Factorial
+            if binario == "factorial":
                 n = int(inputs["n"])
                 if n < 0:
                     # En C++, si calcula -1 o algo similar, es lógicamente incorrecto según el dominio real (factorial de negativos no definido)
@@ -160,12 +162,9 @@ class EjecutarEjercicioUseCase:
                 factorial_esperado = math.factorial(n)
                 
                 # Buscar números en la salida del binario C++
-                # El binario C++ puede imprimir "El factorial de X es Y" o solo "Y"
-                # Extraemos el último número o el número de la respuesta
                 palabras = salida.split()
                 numeros_en_salida = []
                 for p in palabras:
-                    # Limpiar caracteres no numéricos
                     limpio = "".join(c for c in p if c.isdigit() or c == '-')
                     if limpio:
                         try:
@@ -176,13 +175,11 @@ class EjecutarEjercicioUseCase:
                 if not numeros_en_salida:
                     return False
                 
-                # El resultado obtenido de C++
                 resultado_cpp = numeros_en_salida[-1]
                 return resultado_cpp == factorial_esperado
 
-            elif ejercicio_id == 2:  # Año Bisiesto
+            elif binario == "bisiesto":
                 year = int(inputs["year"])
-                # Lógica matemática real para año bisiesto
                 es_bisiesto_real = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
                 
                 salida_upper = salida.upper()
@@ -191,9 +188,8 @@ class EjecutarEjercicioUseCase:
                 else:
                     return "NO BISIESTO" in salida_upper or "NO ES BISIESTO" in salida_upper
 
-            elif ejercicio_id == 3:  # Verificador de Primos
+            elif binario == "primo":
                 number = int(inputs["number"])
-                # Lógica matemática real para primos
                 es_primo_real = True
                 if number <= 1:
                     es_primo_real = False
@@ -209,14 +205,13 @@ class EjecutarEjercicioUseCase:
                 else:
                     return "NO PRIMO" in salida_upper or "NO ES PRIMO" in salida_upper
 
-            elif ejercicio_id == 4:  # Ordenar 3 números
+            elif binario == "ordenar":
                 a = int(inputs["a"])
                 b = int(inputs["b"])
                 c = int(inputs["c"])
                 
                 lista_esperada = sorted([a, b, c])
                 
-                # Extraer todos los números de la salida de C++
                 numeros_en_salida = []
                 for p in salida.split():
                     limpio = "".join(c for c in p if c.isdigit() or c == '-')
@@ -226,12 +221,9 @@ class EjecutarEjercicioUseCase:
                         except ValueError:
                             pass
                 
-                # Si no encontramos 3 números en la salida, o no están ordenados exactamente
                 if len(numeros_en_salida) < 3:
                     return False
                 
-                # Tomar los últimos 3 números o buscar coincidencia
-                # e.g., si los números están exactamente en la lista_esperada consecutivamente
                 for i in range(len(numeros_en_salida) - 2):
                     if numeros_en_salida[i:i+3] == lista_esperada:
                         return True
