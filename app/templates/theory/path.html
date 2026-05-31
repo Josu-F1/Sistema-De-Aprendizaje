@@ -62,13 +62,16 @@
 
                     <div class="d-flex flex-column align-items-center text-center">
                         <a href="{{ url_for('interactive.view_interactive', ejercicio_id=ej.id) }}" class="exercise-circle-node {{ class_node }}" title="Resolver interactivo para {{ ej.titulo }}">
-                            {% if es_completado %}
-                                <i class="bi bi-patch-check-fill animate-pulse text-success"></i>
-                            {% elif es_activo %}
-                                <i class="bi bi-play-circle-fill text-accent"></i>
-                            {% else %}
-                                <i class="bi bi-lock-fill text-muted"></i>
-                            {% endif %}
+                            <span class="node-number">{{ ej.id }}</span>
+                            <span class="node-status-icon">
+                                {% if es_completado %}
+                                    <i class="bi bi-patch-check-fill text-success"></i>
+                                {% elif es_activo %}
+                                    <i class="bi bi-play-circle-fill text-accent"></i>
+                                {% else %}
+                                    <i class="bi bi-lock-fill text-muted"></i>
+                                {% endif %}
+                            </span>
                         </a>
 
                         <span class="node-label">

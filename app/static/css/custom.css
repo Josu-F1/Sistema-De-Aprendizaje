@@ -49,6 +49,11 @@
     /* Academic Monochromatic Tokens in Light Mode */
     --academic-ink: #000000;
     --academic-ink-light: #334155;
+    
+    /* Academic Grading Stamp Tokens in Light Mode */
+    --mint-approved: #15803d;
+    --lightbulb-amber: #b45309;
+    --coral-correction: #b91c1c;
 }
 
 /* ==========================================================================
@@ -451,6 +456,24 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.25s ease;
 }
 
+.node-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #525252;
+    transition: all 0.25s ease;
+}
+
+.node-status-icon {
+    display: inline-flex;
+    margin-top: 4px;
+}
+
+.node-status-icon i {
+    font-size: 1.1rem !important;
+    transition: all 0.25s ease;
+}
+
 .node-label {
     display: block;
     width: 100%;
@@ -499,12 +522,18 @@ h1, h2, h3, h4, h5, h6 {
 .exercise-circle-node.completed i {
     color: #10b981;
 }
+.exercise-circle-node.completed .node-number {
+    color: #10b981;
+}
 
 [data-theme="light"] .exercise-circle-node.completed {
     border-color: #059669;
     background: rgba(5, 150, 105, 0.05);
 }
 [data-theme="light"] .exercise-circle-node.completed i {
+    color: #059669;
+}
+[data-theme="light"] .exercise-circle-node.completed .node-number {
     color: #059669;
 }
 
@@ -516,12 +545,18 @@ h1, h2, h3, h4, h5, h6 {
 .exercise-circle-node.active-node i {
     color: #ffffff;
 }
+.exercise-circle-node.active-node .node-number {
+    color: #ffffff;
+}
 
 [data-theme="light"] .exercise-circle-node.active-node {
     border-color: #000000;
     background: rgba(0, 0, 0, 0.05);
 }
 [data-theme="light"] .exercise-circle-node.active-node i {
+    color: #000000;
+}
+[data-theme="light"] .exercise-circle-node.active-node .node-number {
     color: #000000;
 }
 
@@ -547,6 +582,9 @@ h1, h2, h3, h4, h5, h6 {
 .exercise-circle-node:hover i {
     color: #000000;
 }
+.exercise-circle-node:hover .node-number {
+    color: #000000;
+}
 .exercise-circle-node:hover .node-label {
     color: #ffffff;
 }
@@ -556,6 +594,9 @@ h1, h2, h3, h4, h5, h6 {
     border-color: #000000;
 }
 [data-theme="light"] .exercise-circle-node:hover i {
+    color: #ffffff;
+}
+[data-theme="light"] .exercise-circle-node:hover .node-number {
     color: #ffffff;
 }
 [data-theme="light"] .exercise-circle-node:hover .node-label {
@@ -1025,6 +1066,9 @@ p.lead {
 [data-theme="light"] .exercise-circle-node i {
     color: #a3a3a3 !important;
 }
+[data-theme="light"] .exercise-circle-node .node-number {
+    color: #a3a3a3 !important;
+}
 
 /* Nodo Activo */
 [data-theme="light"] .exercise-circle-node.active-node {
@@ -1032,6 +1076,9 @@ p.lead {
     border-color: #000000 !important;
 }
 [data-theme="light"] .exercise-circle-node.active-node i {
+    color: #000000 !important;
+}
+[data-theme="light"] .exercise-circle-node.active-node .node-number {
     color: #000000 !important;
 }
 
@@ -1042,6 +1089,9 @@ p.lead {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
 }
 [data-theme="light"] .exercise-circle-node.completed i {
+    color: #ffffff !important;
+}
+[data-theme="light"] .exercise-circle-node.completed .node-number {
     color: #ffffff !important;
 }
 
@@ -1499,6 +1549,17 @@ p.lead {
 }
 [data-theme="light"] .finish-node-label span {
     color: #d97706 !important;
+}
+
+/* Conservar el fondo negro y texto claro (estilo terminal) de la consola C++ en modo claro */
+[data-theme="light"] .verdict-card pre,
+[data-theme="light"] #consola-pane pre {
+    background-color: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+[data-theme="light"] .verdict-card pre code,
+[data-theme="light"] #consola-pane pre code {
+    color: #22c55e !important;
 }
 
 
