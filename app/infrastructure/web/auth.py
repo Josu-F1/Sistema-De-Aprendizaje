@@ -133,7 +133,8 @@ def profile():
 
         try:
             g.usuario.username = username
-            g.usuario.email = email
+            # El correo electrónico está protegido y no se permite su modificación posterior
+            # g.usuario.email = email 
 
             if password:
                 if password != confirm_password:

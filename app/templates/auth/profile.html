@@ -39,7 +39,12 @@
                                    id="email" 
                                    name="email" 
                                    value="{{ g.usuario.email }}" 
+                                   readonly
+                                   style="cursor: not-allowed; opacity: 0.65;"
                                    required>
+                        </div>
+                        <div class="form-text text-muted small" style="font-size: 0.75rem;">
+                            <i class="bi bi-lock-fill text-accent"></i> El correo electrónico está vinculado a tu registro académico de la UTA y no puede ser modificado.
                         </div>
                     </div>
 
