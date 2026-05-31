@@ -155,20 +155,20 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
     
     // Determinar tokens del sello
     let claseCard = "verdict-ac";
-    let textStamp = "ACCEPTED";
+    let textStamp = "ÉXITO";
     let classStamp = "stamp-mark-ac";
     
     if (estado_oj === "WA") {
         claseCard = "verdict-wa";
-        textStamp = "REVISAR";
+        textStamp = "FALLIDO";
         classStamp = "stamp-mark-wa";
     } else if (estado_oj === "RE") {
         claseCard = "verdict-re";
-        textStamp = "FALLO RE";
+        textStamp = "ERROR RE";
         classStamp = "stamp-mark-re";
     } else if (estado_oj === "TLE") {
         claseCard = "verdict-tle";
-        textStamp = "BUCLE TLE";
+        textStamp = "LÍMITE TLE";
         classStamp = "stamp-mark-tle";
     }
     
@@ -179,6 +179,30 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
             <span>${rec}</span>
         </li>
     `).join("");
+
+    // Generar botón de navegación del siguiente reto en caso de éxito
+    let nextButtonHtml = "";
+    if (estado_oj === "AC") {
+        if (ejercicioId < 24) {
+            nextButtonHtml = `
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-15 text-center">
+                    <a href="/interactive/${ejercicioId + 1}" class="btn btn-success rounded-pill px-4 py-2.5 w-100 fw-bold d-flex align-items-center justify-content-center hover-white">
+                        <span>Ir al Siguiente Reto (Reto #${ejercicioId + 1})</span>
+                        <i class="bi bi-arrow-right-circle-fill ms-2 fs-5"></i>
+                    </a>
+                </div>
+            `;
+        } else {
+            nextButtonHtml = `
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-15 text-center">
+                    <a href="/theory/path" class="btn btn-warning rounded-pill px-4 py-2.5 w-100 fw-bold d-flex align-items-center justify-content-center">
+                        <i class="bi bi-trophy-fill me-2 fs-5 text-dark"></i>
+                        <span class="text-dark">¡Felicidades! Has completado todos los retos del mapa</span>
+                    </a>
+                </div>
+            `;
+        }
+    }
 
     // Generar explicación del concepto clave por ejercicio
     let conceptoClave = "";
@@ -261,6 +285,7 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
                         </div>
                     </div>
                 </div>
+                ${nextButtonHtml}
             </div>
         </div>
     `;
