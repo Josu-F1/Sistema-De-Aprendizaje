@@ -77,13 +77,6 @@
                                 {{ ej.titulo.split(': ')[1] if ': ' in ej.titulo else ej.titulo }}
                             </span>
                         </span>
-                        
-                        <!-- Mini acciones de estudio -->
-                        <div class="learning-path-btn-wrapper mt-3 text-center" style="z-index: 10;">
-                            <a href="{{ url_for('solved.view_solved', ejercicio_id=ej.id) }}" class="btn btn-glass-secondary py-1 px-3 rounded-pill shadow-sm" style="font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1);" title="Ver pseudocódigo y solución explicada paso a paso">
-                                <i class="bi bi-search me-1"></i> Guía Resuelta
-                            </a>
-                        </div>
                     </div>
                 {% endfor %}
             </div>
