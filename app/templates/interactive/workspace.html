@@ -34,9 +34,10 @@
 
     <!-- Panel de Control e Interacción -->
     <div class="row">
-        <!-- Formulario Interactivo de Parámetros (Lado Izquierdo) -->
-        <div class="col-lg-5 mb-4">
-            <div class="card card-glass border-0 p-4 shadow h-100 position-relative">
+        <!-- Columna Izquierda (Controles y Resultados) -->
+        <div class="col-lg-5 col-md-12 mb-4 d-flex flex-column gap-4">
+            <!-- Formulario Interactivo de Parámetros -->
+            <div class="card card-glass border-0 p-4 shadow position-relative mb-0">
                 <!-- Overlay de Carga (Spinner) -->
                 <div class="loading-overlay" id="loading-overlay">
                     <div class="text-center text-white">
@@ -78,29 +79,29 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Resultados del Juez Online (Centro) -->
-        <div class="col-lg-4 mb-4">
-            <!-- Contenedor dinámico del veredicto del Juez (cargado por Fetch API) -->
-            <div id="verdict-result-container" style="display: none;"></div>
+            <!-- Resultados del Juez Online -->
+            <div class="position-relative">
+                <!-- Contenedor dinámico del veredicto del Juez (cargado por Fetch API) -->
+                <div id="verdict-result-container" style="display: none;"></div>
 
-            <!-- Panel Inicial Fijo si no se ha ejecutado -->
-            <div class="card card-glass border-0 p-5 shadow text-center h-100 d-flex flex-column justify-content-center align-items-center" id="verdict-placeholder-card">
-                <div class="placeholder-icon-wrapper">
-                    <i class="bi bi-cpu-fill text-accent fs-2"></i>
+                <!-- Panel Inicial Fijo si no se ha ejecutado -->
+                <div class="card card-glass border-0 p-5 shadow text-center d-flex flex-column justify-content-center align-items-center mb-0" id="verdict-placeholder-card" style="min-height: 280px;">
+                    <div class="placeholder-icon-wrapper">
+                        <i class="bi bi-cpu-fill text-accent fs-2"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-2">Espera de Entrada</h4>
+                    <p class="text-secondary small mx-auto" style="max-width: 320px;">Llena el formulario interactivo y haz clic en "Ejecutar" para mandar los datos a la consola C++.</p>
                 </div>
-                <h4 class="text-white fw-bold mb-2">Espera de Entrada</h4>
-                <p class="text-secondary small mx-auto" style="max-width: 320px;">Llena el formulario interactivo y haz clic en "Ejecutar" para mandar los datos a la consola C++.</p>
             </div>
         </div>
 
         <!-- Código Fuente (Lado Derecho) -->
-        <div class="col-lg-3 mb-4">
-            <div class="card card-glass border-0 p-4 shadow h-100">
-                <h4 class="text-white mb-3 fw-bold"><i class="bi bi-code-slash text-accent me-1"></i> C++ Source</h4>
-                <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-10 h-100 overflow-auto">
-                    <pre class="mb-0 small"><code class="text-light-accent font-monospace" style="font-size: 0.8rem; line-height: 1.4;">{{ ejercicio.codigo_fuente_cpp }}</code></pre>
+        <div class="col-lg-7 col-md-12 mb-4">
+            <div class="card card-glass border-0 p-4 shadow h-100 mb-0 d-flex flex-column">
+                <h4 class="text-white mb-3 fw-bold"><i class="bi bi-code-slash text-accent me-1"></i> Código Fuente C++</h4>
+                <div class="flex-grow-1 overflow-auto" style="min-height: 500px;">
+                    <pre class="code-block h-100 mb-0"><code class="text-light-accent font-monospace" style="font-size: 0.9rem; line-height: 1.55;">{{ ejercicio.codigo_fuente_cpp }}</code></pre>
                 </div>
             </div>
         </div>

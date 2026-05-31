@@ -64,10 +64,10 @@
                     <button id="theme-toggle-btn" class="btn btn-glass-secondary rounded-circle p-0 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;" title="Cambiar Tema (Claro/Oscuro)">
                         <i id="theme-toggle-icon" class="bi bi-sun-fill text-warning"></i>
                     </button>
-                    <div class="user-badge px-3 py-1.5 rounded-pill d-flex align-items-center">
+                    <a href="{{ url_for('auth.profile') }}" class="user-badge px-3 py-1.5 rounded-pill d-flex align-items-center text-decoration-none hover-border-accent" title="Configuración de Perfil" id="nav-user-profile-link">
                         <i class="bi bi-person-circle text-accent me-2"></i>
                         <span class="fw-semibold small" id="nav-username">{{ g.usuario.username }}</span>
-                    </div>
+                    </a>
                     <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3" id="nav-logout-btn">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>

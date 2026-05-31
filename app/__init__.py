@@ -46,11 +46,33 @@ def _seeding_ejercicios_base():
     from app.infrastructure.database.models import ExerciseModel
     import os
 
-    # Verificar si hay exactamente 24 ejercicios (contando los nuevos retos)
-    if ExerciseModel.query.count() == 24:
+    # Si hay 24 ejercicios y todos tienen código fuente, no hacemos nada
+    if ExerciseModel.query.count() == 24 and ExerciseModel.query.filter(ExerciseModel.codigo_fuente_cpp.isnot(None)).count() == 24:
         return
 
-    # Limpiar tabla para evitar duplicados si el conteo es incorrecto
+    # Leer contenidos de C++ para sembrar
+    src_path = os.path.join(os.getcwd(), "cpp_modules", "src")
+    cpp_codes = {}
+    try:
+        for f in ["factorial.cpp", "bisiesto.cpp", "primo.cpp", "ordenar.cpp"]:
+            f_full_path = os.path.join(src_path, f)
+            if os.path.exists(f_full_path):
+                with open(f_full_path, "r", encoding="utf-8") as f_file:
+                    cpp_codes[f.split(".")[0]] = f_file.read()
+    except Exception as e:
+        print(f"[!] Error leyendo código C++ para seeding: {e}")
+
+    # Si ya existen registros, los actualizamos para evitar borrar y recrear (preserva claves foráneas)
+    if ExerciseModel.query.count() == 24:
+        print("[*] Sincronizando código fuente C++ de ejercicios existentes...")
+        for ej in ExerciseModel.query.all():
+            if not ej.codigo_fuente_cpp:
+                ej.codigo_fuente_cpp = cpp_codes.get(ej.ruta_binario_cpp, "// Código fuente no disponible")
+        db.session.commit()
+        print("[+] Códigos fuente C++ actualizados con éxito.")
+        return
+
+    # Limpiar tabla para evitar duplicados si el conteo es incorrecto y volver a sembrar
     ExerciseModel.query.delete()
     db.session.commit()
 
