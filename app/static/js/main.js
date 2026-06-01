@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 0. Inicializar y Gestionar el Tema (Claro / Oscuro)
     const themeBtn = document.getElementById("theme-toggle-btn");
     const themeIcon = document.getElementById("theme-toggle-icon");
-    
+
     const aplicarTema = (tema) => {
         if (tema === "light") {
             document.documentElement.setAttribute("data-theme", "light");
@@ -44,11 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnReset && editor) {
         const modalEl = document.getElementById("modalConfirmarRestaurar");
         const modalInstance = new bootstrap.Modal(modalEl);
-        
+
         btnReset.addEventListener("click", () => {
             modalInstance.show();
         });
-        
+
         if (btnConfirmarRestaurar) {
             btnConfirmarRestaurar.addEventListener("click", () => {
                 editor.value = editor.getAttribute("data-original");
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Inicializar el anotador táctil de C++
     const lineasCodigo = document.querySelectorAll(".code-line-commented");
     const panelExplicacion = document.getElementById("cpp-line-explanation");
-    
+
     lineasCodigo.forEach(linea => {
         linea.addEventListener("click", () => {
             lineasCodigo.forEach(l => l.classList.remove("code-line-active"));
@@ -97,22 +97,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (formEjecutar) {
         formEjecutar.addEventListener("submit", async (e) => {
             e.preventDefault();
-            
+
             const ejercicioId = formEjecutar.getAttribute("data-ejercicio-id");
             const loadingOverlay = document.getElementById("loading-overlay");
             const btnSubmit = formEjecutar.querySelector("button[type='submit']");
             const verdictContainer = document.getElementById("verdict-result-container");
             const verdictPlaceholder = document.getElementById("verdict-placeholder-card");
-            
+
             const formData = new FormData(formEjecutar);
             const data = {};
             formData.forEach((value, key) => data[key] = value);
-            
+
             const editorEl = document.getElementById("editor-codigo");
             if (editorEl) {
                 data["codigo"] = editorEl.value;
             }
-            
+
             let hayErrores = false;
             formEjecutar.querySelectorAll("input").forEach(input => {
                 if (input.value.trim() === "") {
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     input.classList.remove("is-invalid");
                 }
             });
-            
+
             if (hayErrores) return;
 
             // Mostrar cargando con desenfoque
@@ -138,27 +138,27 @@ document.addEventListener("DOMContentLoaded", () => {
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(data)
                 });
-                
+
                 const resultado = await respuesta.json();
-                
+
                 if (resultado.success) {
                     // Ocultar placeholder inicial
                     if (verdictPlaceholder) {
                         verdictPlaceholder.classList.add("d-none");
                         verdictPlaceholder.classList.remove("d-flex");
                     }
-                    
+
                     // Renderizar veredicto interactivo (Sello del Docente + Pestañas)
                     actualizarVeredictoUI(resultado, verdictContainer, ejercicioId);
-                    
+
                     // Sincronizar tabla de intentos sin recarga
                     agregarIntentoATabla(resultado, data);
-                    
+
                     verdictContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 } else {
                     mostrarAlertaVisual(resultado.error || "Error en la compilación.");
                 }
-                
+
             } catch (error) {
                 console.error("Fetch error:", error);
                 mostrarAlertaVisual("Fallo de red al conectar con el servidor de evaluación.");
@@ -178,15 +178,15 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 function actualizarVeredictoUI(resultado, container, ejercicioId) {
     if (!container) return;
-    
+
     const { estado_oj, salida, tiempo_ejecucion, feedback } = resultado;
     ejercicioId = parseInt(ejercicioId);
-    
+
     // Determinar tokens del sello
     let claseCard = "verdict-ac";
     let textStamp = "ÉXITO";
     let classStamp = "stamp-mark-ac";
-    
+
     if (estado_oj === "WA") {
         claseCard = "verdict-wa";
         textStamp = "FALLIDO";
@@ -200,7 +200,7 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
         textStamp = "LÍMITE TLE";
         classStamp = "stamp-mark-tle";
     }
-    
+
     // Generar recomendaciones
     const listaRecomendaciones = feedback.recomendaciones.map(rec => `
         <li class="mb-2 d-flex align-items-start">
@@ -271,12 +271,12 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
                 <!-- Pestañas del Cuaderno de Laboratorio -->
                 <ul class="nav nav-tabs nav-tabs-classroom border-secondary border-opacity-25" id="classroomTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="analisis-tab" data-bs-toggle="tab" data-bs-target="#analisis-pane" type="button" role="tab" aria-controls="analisis-pane" aria-selected="true">
+                        <button class="nav-link" id="analisis-tab" data-bs-toggle="tab" data-bs-target="#analisis-pane" type="button" role="tab" aria-controls="analisis-pane" aria-selected="false">
                             <i class="bi bi-journal-text me-1"></i> Análisis
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="consola-tab" data-bs-toggle="tab" data-bs-target="#consola-pane" type="button" role="tab" aria-controls="consola-pane" aria-selected="false">
+                        <button class="nav-link active" id="consola-tab" data-bs-toggle="tab" data-bs-target="#consola-pane" type="button" role="tab" aria-controls="consola-pane" aria-selected="true">
                             <i class="bi bi-terminal me-1"></i> Consola C++
                         </button>
                     </li>
@@ -290,7 +290,7 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
                 <!-- Contenido de las Pestañas -->
                 <div class="tab-content" id="classroomTabsContent">
                     <!-- Ficha 1: Análisis Didáctico -->
-                    <div class="tab-pane fade show active" id="analisis-pane" role="tabpanel" aria-labelledby="analisis-tab" tabindex="0">
+                    <div class="tab-pane fade" id="analisis-pane" role="tabpanel" aria-labelledby="analisis-tab" tabindex="0">
                         <div class="bg-dark bg-opacity-20 p-3 rounded border border-light border-opacity-5">
                             <h6 class="text-white mb-2 small fw-bold">
                                 <i class="bi bi-journal-bookmark-fill text-warning me-1"></i> Notas del Profesor:
@@ -302,7 +302,7 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
                     </div>
 
                     <!-- Ficha 2: Consola stdout C++ -->
-                    <div class="tab-pane fade" id="consola-pane" role="tabpanel" aria-labelledby="consola-tab" tabindex="0">
+                    <div class="tab-pane fade show active" id="consola-pane" role="tabpanel" aria-labelledby="consola-tab" tabindex="0">
                         <p class="text-muted small mb-2">Flujo de salida estándar (std::cout) capturado:</p>
                         <pre class="bg-black text-light p-3 rounded font-monospace small border border-secondary border-opacity-20 mb-0" style="max-height: 160px; overflow-y: auto;"><code>${salida || '(Sin salida)'}</code></pre>
                     </div>
@@ -319,7 +319,7 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
         </div>
     `;
     container.style.display = "block";
-    
+
     // Inicializar el sistema de pestañas de Bootstrap en el contenedor inyectado
     const triggerTabList = [].slice.call(container.querySelectorAll('#classroomTabs button'));
     triggerTabList.forEach(triggerEl => {
@@ -337,13 +337,13 @@ function actualizarVeredictoUI(resultado, container, ejercicioId) {
 function agregarIntentoATabla(resultado, inputs) {
     const tablaCuerpo = document.getElementById("attempts-table-body");
     const vacioAlerta = document.getElementById("no-attempts-alert");
-    
+
     if (!tablaCuerpo) return;
     if (vacioAlerta) vacioAlerta.style.display = "none";
-    
+
     const { intento_id, estado_oj, salida, feedback } = resultado;
     const inputsStr = Object.entries(inputs).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(", ");
-    
+
     let badgeClass = "badge-oj-ac";
     let badgeText = "Éxito";
     if (estado_oj === "WA") {
@@ -356,16 +356,16 @@ function agregarIntentoATabla(resultado, inputs) {
         badgeClass = "badge-oj-re";
         badgeText = estado_oj;
     }
-    
+
     const fecha = new Date().toLocaleString('es-ES', { hour12: false });
-    
+
     // Fila principal clicable
     const nuevaFila = document.createElement("tr");
     nuevaFila.className = "animate-fade-in accordion-toggle cursor-pointer bg-transparent border-bottom border-secondary border-opacity-20 text-light-emphasis small";
     nuevaFila.setAttribute("data-bs-toggle", "collapse");
     nuevaFila.setAttribute("data-bs-target", `#collapse-attempt-${intento_id}`);
     nuevaFila.setAttribute("aria-expanded", "false");
-    
+
     nuevaFila.innerHTML = `
         <td>
             <div class="d-flex align-items-center">
@@ -378,11 +378,11 @@ function agregarIntentoATabla(resultado, inputs) {
         <td><span class="badge badge-oj ${badgeClass}">${badgeText}</span></td>
         <td><span class="text-muted small">${fecha}</span></td>
     `;
-    
+
     // Fila colapsable de detalle
     const nuevaFilaDetalle = document.createElement("tr");
     nuevaFilaDetalle.className = "border-0";
-    
+
     const recomendaciones = (feedback && feedback.recomendaciones && feedback.recomendaciones.length > 0)
         ? feedback.recomendaciones.map(rec => `
             <li class="mb-1.5 d-flex align-items-start">
@@ -391,7 +391,7 @@ function agregarIntentoATabla(resultado, inputs) {
             </li>
         `).join("")
         : `<li class="text-muted small">No hay recomendaciones adicionales para este intento.</li>`;
-        
+
     nuevaFilaDetalle.innerHTML = `
         <td colspan="5" class="p-0 border-0">
             <div class="collapse" id="collapse-attempt-${intento_id}">
@@ -416,7 +416,7 @@ function agregarIntentoATabla(resultado, inputs) {
             </div>
         </td>
     `;
-    
+
     // Insertamos ambas filas consecutivamente al inicio
     tablaCuerpo.insertBefore(nuevaFila, tablaCuerpo.firstChild);
     tablaCuerpo.insertBefore(nuevaFilaDetalle, nuevaFila.nextSibling);
