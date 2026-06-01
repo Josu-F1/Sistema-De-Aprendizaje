@@ -37,6 +37,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Evento click para restaurar código original
+    const btnReset = document.getElementById("btn-reset-code");
+    const editor = document.getElementById("editor-codigo");
+    if (btnReset && editor) {
+        btnReset.addEventListener("click", () => {
+            if (confirm("¿Estás seguro de que deseas restaurar el código original de este reto? Se perderán tus cambios actuales.")) {
+                editor.value = editor.getAttribute("data-original");
+            }
+        });
+    }
+
+
     // Autofocus automático al primer campo de entrada editable de cualquier formulario visible
     const primerInput = document.querySelector("form input:not([type='hidden']):not([readonly]):not([disabled]), form select:not([disabled]), form textarea:not([readonly])");
     if (primerInput) {
@@ -83,6 +95,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const formData = new FormData(formEjecutar);
             const data = {};
             formData.forEach((value, key) => data[key] = value);
+            
+            const editorEl = document.getElementById("editor-codigo");
+            if (editorEl) {
+                data["codigo"] = editorEl.value;
+            }
             
             let hayErrores = false;
             formEjecutar.querySelectorAll("input").forEach(input => {

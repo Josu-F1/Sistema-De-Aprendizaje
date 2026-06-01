@@ -10,7 +10,7 @@ import os
 import sys
 import subprocess
 import time
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from app.application.interfaces.runner import CppRunnerInterface
 
 class SubprocessCppRunner(CppRunnerInterface):
@@ -23,7 +23,7 @@ class SubprocessCppRunner(CppRunnerInterface):
         os.makedirs(self.bin_dir, exist_ok=True)
         os.makedirs(self.src_dir, exist_ok=True)
 
-    def ejecutar(self, nombre_binario: str, inputs: Dict[str, Any]) -> dict:
+    def ejecutar(self, nombre_binario: str, inputs: Dict[str, Any], codigo: Optional[str] = None) -> dict:
         # 1. Resolver el nombre de archivo ejecutable de acuerdo al Sistema Operativo
         if os.name == "nt":  # Windows
             if not nombre_binario.endswith(".exe"):
@@ -34,24 +34,42 @@ class SubprocessCppRunner(CppRunnerInterface):
             nombre_binario_os = nombre_binario.replace(".exe", "")
 
         ruta_ejecutable = os.path.join(self.bin_dir, nombre_binario_os)
+        ruta_codigo_fuente = os.path.join(self.src_dir, nombre_binario.replace(".exe", "") + ".cpp")
+
+        # Escribir el código fuente del estudiante si está disponible
+        if codigo:
+            try:
+                with open(ruta_codigo_fuente, "w", encoding="utf-8") as f:
+                    f.write(codigo)
+                # Forzar recompilación eliminando el binario anterior si existe
+                if os.path.exists(ruta_ejecutable):
+                    os.remove(ruta_ejecutable)
+            except Exception as e:
+                print(f"[!] Error escribiendo código fuente del estudiante: {e}")
 
         # Formatear entradas como texto para stdin (separadas por espacio o nueva línea)
         stdin_data = self._formatear_entradas_para_stdin(nombre_binario, inputs)
 
-        # 2. Intentar ejecutar el binario nativo si existe
+        # 2. Intentar compilar si hay código fuente y compilador nativo
+        if os.path.exists(ruta_codigo_fuente) and self._existe_compilador():
+            compilado, stderr = self._compilar_codigo(ruta_codigo_fuente, ruta_ejecutable)
+            if compilado:
+                return self._ejecutar_proceso_nativo(ruta_ejecutable, stdin_data)
+            else:
+                return {
+                    "salida": "",
+                    "error": f"Error de compilación C++:\n{stderr}",
+                    "estado_oj": "RE",
+                    "tiempo_ejecucion": 0.0
+                }
+
+        # 3. Intentar ejecutar el binario nativo si existe sin recompilar
         if os.path.exists(ruta_ejecutable):
             return self._ejecutar_proceso_nativo(ruta_ejecutable, stdin_data)
 
-        # 3. Intentar compilar si no existe el binario pero está el código fuente y hay compilador
-        ruta_codigo_fuente = os.path.join(self.src_dir, nombre_binario.replace(".exe", "") + ".cpp")
-        if os.path.exists(ruta_codigo_fuente) and self._existe_compilador():
-            compilado = self._compilar_codigo(ruta_codigo_fuente, ruta_ejecutable)
-            if compilado:
-                return self._ejecutar_proceso_nativo(ruta_ejecutable, stdin_data)
-
         # 4. Fallback: Simulación C++ de alta fidelidad si no hay binario ni compilador nativo
         # Esto asegura que el sistema funcione perfectamente en entornos sin compiladores de C++ configurados.
-        return self._ejecutar_simulacion_cpp(nombre_binario, inputs)
+        return self._ejecutar_simulacion_cpp(nombre_binario, inputs, codigo)
 
     def _formatear_entradas_para_stdin(self, nombre_binario: str, inputs: Dict[str, Any]) -> str:
         """Formatea las variables de entrada según lo que espera std::cin en C++."""
@@ -120,7 +138,7 @@ class SubprocessCppRunner(CppRunnerInterface):
         except FileNotFoundError:
             return False
 
-    def _compilar_codigo(self, ruta_fuente: str, ruta_salida: str) -> bool:
+    def _compilar_codigo(self, ruta_fuente: str, ruta_salida: str) -> tuple:
         """Compila dinámicamente un archivo C++ en caliente."""
         try:
             resultado = subprocess.run(
@@ -130,9 +148,9 @@ class SubprocessCppRunner(CppRunnerInterface):
                 text=True,
                 timeout=10.0
             )
-            return resultado.returncode == 0
-        except Exception:
-            return False
+            return resultado.returncode == 0, resultado.stderr
+        except Exception as e:
+            return False, str(e)
 
     def _ejecutar_proceso_nativo(self, ruta_ejecutable: str, stdin_data: str) -> dict:
         """
@@ -180,7 +198,195 @@ class SubprocessCppRunner(CppRunnerInterface):
                 "tiempo_ejecucion": 0.0
             }
 
-    def _ejecutar_simulacion_cpp(self, nombre_binario: str, inputs: Dict[str, Any]) -> dict:
+    def _comprobar_sintaxis_cpp(self, codigo: str) -> Optional[str]:
+        # Check braces count
+        if codigo.count("{") != codigo.count("}"):
+            return "error: expected '}' at end of input"
+        if codigo.count("(") != codigo.count(")"):
+            return "error: expected ')'"
+        
+        # Check for missing semicolons (very basic check for lines ending without a semicolon)
+        lines = codigo.splitlines()
+        for idx, line in enumerate(lines, 1):
+            line_clean = line.strip()
+            # Ignore comments, preprocessor directives, empty lines, and lines ending with opening/closing braces or parentheses
+            if not line_clean:
+                continue
+            if line_clean.startswith("#") or line_clean.startswith("//") or line_clean.startswith("/*") or line_clean.endswith("*/"):
+                continue
+            if line_clean.endswith("{") or line_clean.endswith("}") or line_clean.endswith(")") or line_clean.endswith(":"):
+                continue
+            if "using namespace" in line_clean and not line_clean.endswith(";"):
+                return f"error: expected ';' on line {idx} before end of statement"
+            if "cout" in line_clean and not line_clean.endswith(";"):
+                return f"error: expected ';' on line {idx} before end of statement"
+            if "cin" in line_clean and not line_clean.endswith(";"):
+                return f"error: expected ';' on line {idx} before end of statement"
+            if "return" in line_clean and not line_clean.endswith(";"):
+                return f"error: expected ';' on line {idx} before end of statement"
+            if "int " in line_clean and "=" in line_clean and not line_clean.endswith(";") and "for" not in line_clean:
+                return f"error: expected ';' on line {idx} before end of statement"
+            if "double " in line_clean and "=" in line_clean and not line_clean.endswith(";") and "for" not in line_clean:
+                return f"error: expected ';' on line {idx} before end of statement"
+                
+        # Check for missing main
+        if "main(" not in codigo:
+            return "error: 'main' must return 'int'"
+            
+        return None
+
+    def _comprobar_logica_ejercicio(self, nombre: str, codigo: str) -> Optional[str]:
+        # Convert code to lowercase and remove spaces for easy pattern matching
+        c_lower = codigo.lower()
+        c_no_space = "".join(c_lower.split())
+        
+        # 1. hola
+        if nombre == "hola":
+            # Check if cout prints "Hola a todos"
+            import re
+            match = re.search(r'cout\s*<<\s*"([^"]+)"', codigo)
+            if not match:
+                return "Error lógico: El programa no usa 'cout' para mostrar el saludo."
+            texto_impreso = match.group(1)
+            if texto_impreso.strip().lower() != "hola a todos":
+                return f"Error lógico: El programa imprime '{texto_impreso}' en lugar de 'Hola a todos'."
+                
+        # 2. aritmetica
+        elif nombre == "aritmetica":
+            if "+" not in c_no_space or "-" not in c_no_space or "*" not in c_no_space or "/" not in c_no_space:
+                return "Error lógico: El programa debe calcular e imprimir la suma (+), resta (-), producto (*) y división (/)."
+            if "cin" not in c_lower:
+                return "Error lógico: Debes leer los dos números con 'cin'."
+
+        # 3. felsius_f
+        elif nombre == "felsius_f":
+            if "9" not in c_no_space or "5" not in c_no_space or "32" not in c_no_space:
+                return "Error lógico: No se detecta la fórmula correcta de conversión a Fahrenheit (celsius * 9/5 + 32)."
+
+        # 4. circulo
+        elif nombre == "circulo":
+            if "radio" not in c_lower:
+                return "Error lógico: No se detecta la variable 'radio'."
+            if "*" not in c_lower:
+                return "Error lógico: Debes multiplicar el radio al cuadrado por PI."
+
+        # 5. mayor_edad
+        elif nombre == "mayor_edad":
+            if "if" not in c_lower:
+                return "Error lógico: Debes utilizar una estructura condicional 'if'."
+            if "18" not in c_no_space:
+                return "Error lógico: Debes verificar la mayoría de edad (18 años)."
+
+        # 6. menu
+        elif nombre == "menu":
+            if "switch" not in c_lower and "if" not in c_lower:
+                return "Error lógico: Debes utilizar una estructura switch o if para procesar el menú."
+
+        # 7. sumatoria
+        elif nombre == "sumatoria":
+            if "for" not in c_lower and "while" not in c_lower:
+                return "Error lógico: Se requiere un bucle ('for' o 'while') para acumular la sumatoria."
+
+        # 8. pide_clave
+        elif nombre == "pide_clave":
+            if "1234" not in c_no_space:
+                return "Error lógico: El programa debe comparar la contraseña con la clave maestra '1234'."
+            if "while" not in c_lower:
+                return "Error lógico: Se requiere un bucle iterativo ('while' o 'do-while') para validar la contraseña."
+
+        # 9. vector_suma
+        elif nombre == "vector_suma":
+            if "[" not in c_lower:
+                return "Error lógico: Debes declarar y usar un arreglo (vector) con corchetes '[ ]'."
+            if "for" not in c_lower and "while" not in c_lower:
+                return "Error lógico: Se requiere un ciclo para recorrer los elementos del vector."
+
+        # 10. vector_max
+        elif nombre == "vector_max":
+            if "[" not in c_lower:
+                return "Error lógico: Debes almacenar los elementos en un arreglo."
+            if ">" not in c_lower and "<" not in c_lower:
+                return "Error lógico: Debes realizar comparaciones para encontrar el elemento máximo."
+
+        # 11. texto_reves
+        elif nombre == "texto_reves":
+            if "string" not in c_lower:
+                return "Error lógico: Debes utilizar variables de tipo 'string'."
+            if "length" not in c_lower and "size" not in c_lower:
+                return "Error lógico: Debes usar '.length()' o '.size()' para obtener la longitud de la cadena."
+
+        # 12. struct_usuario
+        elif nombre == "struct_usuario":
+            if "struct" not in c_lower:
+                return "Error lógico: Debes definir una estructura ('struct') para el usuario."
+
+        # 13. func_factorial
+        elif nombre == "func_factorial":
+            if "int" not in c_lower or "factorial" not in c_lower:
+                return "Error lógico: Debes implementar una función específica para calcular el factorial."
+
+        # 14. func_swap
+        elif nombre == "func_swap":
+            if "&" not in c_lower:
+                return "Error lógico: Debes pasar los parámetros por referencia usando el operador '&'."
+
+        # 15. func_area
+        elif nombre == "func_area":
+            if "*" not in c_no_space:
+                return "Error lógico: Debes calcular el producto de la base por la altura."
+
+        # 16. func_defecto
+        elif nombre == "func_defecto":
+            if "=" not in c_lower:
+                return "Error lógico: Debes definir un parámetro por defecto (ej. double iva = 0.15)."
+
+        # 17. punt_dir
+        elif nombre == "punt_dir":
+            if "*" not in c_lower or "&" not in c_lower:
+                return "Error lógico: Debes declarar un puntero (*) y asignarle la dirección (&) de la variable."
+
+        # 18. punt_aritmetica
+        elif nombre == "punt_aritmetica":
+            if "*" not in c_lower or "+" not in c_lower:
+                return "Error lógico: Debes usar aritmética de punteros, por ejemplo *(p + i)."
+
+        # 19. punt_dinamico
+        elif nombre == "punt_dinamico":
+            if "new" not in c_lower:
+                return "Error lógico: Se requiere usar el operador 'new' para reservar memoria."
+            if "delete" not in c_lower:
+                return "Error lógico: Debes liberar la memoria dinámica con el operador 'delete'."
+
+        # 20. punt_arreglo
+        elif nombre == "punt_arreglo":
+            if "new" not in c_lower or "[" not in c_lower:
+                return "Error lógico: Debes usar 'new int[n]' para el arreglo dinámico."
+            if "delete" not in c_lower:
+                return "Error lógico: Debes liberar el arreglo con 'delete[]'."
+
+        # 21. rec_fibo
+        elif nombre == "rec_fibo":
+            if "fibo" not in c_lower:
+                return "Error lógico: Debes definir una función recursiva para Fibonacci."
+
+        # 22. rec_busqueda
+        elif nombre == "rec_busqueda":
+            if "busqueda" not in c_lower:
+                return "Error lógico: Debes definir una función de búsqueda binaria recursiva."
+
+        # 23. file_escribir
+        elif nombre == "file_escribir":
+            if "ofstream" not in c_lower:
+                return "Error lógico: Debes usar 'ofstream' para flujos de salida de archivos."
+
+        # 24. file_leer
+        elif nombre == "file_leer":
+            if "ifstream" not in c_lower:
+                return "Error lógico: Debes usar 'ifstream' para flujos de entrada de archivos."
+
+        return None
+
+    def _ejecutar_simulacion_cpp(self, nombre_binario: str, inputs: Dict[str, Any], codigo: Optional[str] = None) -> dict:
         """
         Simula de forma exacta el comportamiento del programa C++ precompilado.
         Reproduce tipos de datos, límites aritméticos y de tiempo para el aprendizaje del estudiante.
@@ -188,10 +394,38 @@ class SubprocessCppRunner(CppRunnerInterface):
         nombre = nombre_binario.lower().replace(".exe", "")
         time.sleep(0.05)  # Simular latencia mínima de proceso
         
+        # Si se envió código, realizar validaciones estáticas de sintaxis y palabras clave
+        if codigo:
+            # 1. Comprobar sintaxis básica
+            error_sintaxis = self._comprobar_sintaxis_cpp(codigo)
+            if error_sintaxis:
+                return {
+                    "salida": "",
+                    "error": f"Error de compilación C++ simulado:\n{error_sintaxis}",
+                    "estado_oj": "RE",
+                    "tiempo_ejecucion": 0.001
+                }
+            
+            # 2. Comprobar palabras clave y lógica didáctica
+            error_logica = self._comprobar_logica_ejercicio(nombre, codigo)
+            if error_logica:
+                return {
+                    "salida": f"{error_logica}\n",
+                    "error": "",
+                    "estado_oj": "WA",
+                    "tiempo_ejecucion": 0.001
+                }
+
         # 1. Simulación de Hola Mundo (Reto #1)
         if nombre == "hola":
+            salida_impresa = "Hola a todos\n"
+            if codigo:
+                import re
+                match = re.search(r'cout\s*<<\s*"([^"]+)"', codigo)
+                if match:
+                    salida_impresa = match.group(1) + "\n"
             return {
-                "salida": "Hola a todos\n",
+                "salida": salida_impresa,
                 "error": "",
                 "estado_oj": "AC",
                 "tiempo_ejecucion": 0.001

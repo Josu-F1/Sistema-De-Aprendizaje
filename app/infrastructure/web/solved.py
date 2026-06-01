@@ -104,12 +104,175 @@ GUIAS_ESTUDIO = {
     23: {
         "caso_real": "Los logs de un servidor deben guardarse en un archivo para análisis posterior. Escribir datos persistentes asegura que la información no se pierda al apagar el equipo.",
         "analisis_logico": ["Biblioteca <fstream>", "Objeto ofstream", "Cierre de archivos .close()"]
-    },
-    24: {
-        "caso_real": "Analizar registros bancarios o climáticos guardados en texto requiere flujos de entrada. Leer hasta el final del archivo es un patrón vital de procesamiento.",
-        "analisis_logico": ["Objeto ifstream", "Bucle de lectura eof()", "Manejo de estados de flujo"]
     }
 }
+
+DIAGRAMAS_MERMAID = {
+    1: """graph TD
+    A([Inicio]) --> B[/"Mostrar: 'Hola a todos'"/] --> C([Fin])""",
+    2: """graph TD
+    A([Inicio]) --> B[/"Leer a, b"/]
+    B --> C["Suma = a + b\\nResta = a - b\\nProducto = a * b"]
+    C --> D{"¿b != 0?"}
+    D -- SÍ --> E["División = a / b"]
+    D -- NO --> F[/"División: No definida"/]
+    E --> G[/"Mostrar resultados"/]
+    F --> G
+    G --> H([Fin])""",
+    3: """graph TD
+    A([Inicio]) --> B[/"Leer celsius"/]
+    B --> C["fahrenheit = (celsius * 9/5) + 32"]
+    C --> D[/"Mostrar fahrenheit"/]
+    D --> E([Fin])""",
+    4: """graph TD
+    A([Inicio]) --> B[/"Leer radio"/]
+    B --> C{"¿radio < 0?"}
+    C -- SÍ --> D[/"Mostrar Error/nan"/]
+    C -- NO --> E["area = PI * radio * radio"]
+    E --> F[/"Mostrar area"/]
+    D --> G([Fin])
+    F --> G""",
+    5: """graph TD
+    A([Inicio]) --> B[/"Leer edad"/]
+    B --> C{"¿edad >= 18?"}
+    C -- SÍ --> D[/"Mostrar: Mayor de edad"/]
+    C -- NO --> E[/"Mostrar: Menor de edad"/]
+    D --> F([Fin])
+    E --> F""",
+    6: """graph TD
+    A([Inicio]) --> B[/"Leer opcion, n1, n2"/]
+    B --> C{"opcion"}
+    C -- 1 --> D[/"Mostrar Suma"/]
+    C -- 2 --> E[/"Mostrar Resta"/]
+    C -- 3 --> F[/"Mostrar Producto"/]
+    C -- default --> G[/"Mostrar Opción no válida"/]
+    D --> H([Fin])
+    E --> H
+    F --> H
+    G --> H""",
+    7: """graph TD
+    A([Inicio]) --> B[/"Leer N"/]
+    B --> C["suma = 0\\ni = 1"]
+    C --> D{"¿i <= N?"}
+    D -- SÍ --> E["suma = suma + i"]
+    E --> F["i = i + 1"]
+    F --> D
+    D -- NO --> G[/"Mostrar suma"/]
+    G --> H([Fin])""",
+    8: """graph TD
+    A([Inicio]) --> B[/"Leer clave"/]
+    B --> C{"¿clave == 1234?"}
+    C -- NO --> B
+    C -- SÍ --> D[/"Mostrar: Clave correcta"/]
+    D --> E([Fin])""",
+    9: """graph TD
+    A([Inicio]) --> B[/"Leer v[5]"/]
+    B --> C["suma = 0\\ni = 0"]
+    C --> D{"¿i < 5?"}
+    D -- SÍ --> E["suma = suma + v[i]"]
+    E --> F["i = i + 1"]
+    F --> D
+    D -- NO --> G[/"Mostrar suma"/]
+    G --> H([Fin])""",
+    10: """graph TD
+    A([Inicio]) --> B[/"Leer v[5]"/]
+    B --> C["maximo = v[0]\\ni = 1"]
+    C --> D{"¿i < 5?"}
+    D -- SÍ --> E{"¿v[i] > maximo?"}
+    E -- SÍ --> F["maximo = v[i]"]
+    E -- NO --> G["i = i + 1"]
+    F --> G
+    G --> D
+    D -- NO --> H[/"Mostrar maximo"/]
+    H --> I([Fin])""",
+    11: """graph TD
+    A([Inicio]) --> B[/"Leer texto"/]
+    B --> C["len = texto.length()\\ni = len - 1"]
+    C --> D{"¿i >= 0?"}
+    D -- SÍ --> E[/"Mostrar texto[i]"/]
+    E --> F["i = i - 1"]
+    F --> D
+    D -- NO --> G([Fin])""",
+    12: """graph TD
+    A([Inicio]) --> B[/"Leer Persona (nombre, edad)"/]
+    B --> C[/"Mostrar nombre y edad"/]
+    C --> D([Fin])""",
+    13: """graph TD
+    A([Inicio]) --> B[/"Leer n"/]
+    B --> C{"¿n < 0?"}
+    C -- SÍ --> D[/"Mostrar Error"/]
+    C -- NO --> E["Llamar factorial(n)"]
+    E --> F[/"Mostrar resultado"/]
+    D --> G([Fin])
+    F --> G""",
+    14: """graph TD
+    A([Inicio]) --> B[/"Leer a, b"/]
+    B --> C["Llamar swap(a, b)\\n(Intercambiar por referencia)"]
+    C --> D[/"Mostrar a y b"/]
+    D --> E([Fin])""",
+    15: """graph TD
+    A([Inicio]) --> B[/"Leer base, altura"/]
+    B --> C["Llamar calcularArea(base, altura)"]
+    C --> D[/"Mostrar area"/]
+    D --> E([Fin])""",
+    16: """graph TD
+    A([Inicio]) --> B[/"Leer precio"/]
+    B --> C["Llamar calcularPrecioConIva(precio)"]
+    C --> D[/"Mostrar precio con IVA"/]
+    D --> E([Fin])""",
+    17: """graph TD
+    A([Inicio]) --> B["Definir x = 10\\nDefinir puntero p = &x"]
+    B --> C[/"Mostrar dirección p y valor *p"/]
+    C --> D([Fin])""",
+    18: """graph TD
+    A([Inicio]) --> B["Arreglo v[5]\\nPuntero p = v\\ni = 0"]
+    B --> C{"¿i < 5?"}
+    C -- SÍ --> D[/"Mostrar *(p + i)"/]
+    D --> E["i = i + 1"]
+    E --> C
+    C -- NO --> F([Fin])""",
+    19: """graph TD
+    A([Inicio]) --> B["Crear p en Heap (new int)\\nAsignar *p = 100"]
+    B --> C[/"Mostrar *p"/]
+    C --> D["Liberar memoria (delete p)"]
+    D --> E([Fin])""",
+    20: """graph TD
+    A([Inicio]) --> B[/"Leer n"/]
+    B --> C["Crear arreglo dinámico en Heap (new int[n])"]
+    C --> D["Inicializar y Mostrar elementos"]
+    D --> E["Liberar memoria (delete[] p)"]
+    E --> F([Fin])""",
+    21: """graph TD
+    A([Inicio]) --> B[/"Leer n"/]
+    B --> C["Llamar recursivo fibo(n)"]
+    C --> D[/"Mostrar resultado"/]
+    D --> E([Fin])""",
+    22: """graph TD
+    A([Inicio]) --> B[/"Leer arreglo ordenado y target"/]
+    B --> C["Llamar búsqueda recursiva"]
+    C --> D[/"Mostrar posición o No encontrado"/]
+    D --> E([Fin])""",
+    23: """graph TD
+    A([Inicio]) --> B[/"Leer texto"/]
+    B --> C["Abrir archivo para escribir"]
+    C --> D["Escribir texto en archivo"]
+    D --> E["Cerrar archivo"]
+    E --> F([Fin])""",
+    24: """graph TD
+    A([Inicio]) --> B["Abrir archivo para leer"]
+    B --> C{"¿Se pudo abrir?"}
+    C -- SÍ --> D{"¿Fin de archivo?"}
+    D -- NO --> E["Leer línea y Mostrar"]
+    E --> D
+    D -- SÍ --> F["Cerrar archivo"]
+    C -- NO --> G[/"Mostrar error de lectura"/]
+    F --> H([Fin])
+    G --> H"""
+}
+
+for k, diag in DIAGRAMAS_MERMAID.items():
+    if k in GUIAS_ESTUDIO:
+        GUIAS_ESTUDIO[k]["diagrama_mermaid"] = diag
 
 def get_explanation_for_line(binary_name: str, line_text: str, line_number: int) -> str:
     """Devuelve la explicación didáctica para una línea de código específica en C++."""

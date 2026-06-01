@@ -117,9 +117,14 @@
         <!-- Código Fuente (Lado Derecho) -->
         <div class="col-lg-7 col-md-12 mb-4">
             <div class="card card-glass border-0 p-4 shadow h-100 mb-0 d-flex flex-column">
-                <h4 class="text-white mb-3 fw-bold"><i class="bi bi-code-slash text-accent me-1"></i> Código Fuente C++</h4>
-                <div class="flex-grow-1 overflow-auto" style="min-height: 500px;">
-                    <pre class="code-block h-100 mb-0"><code class="text-light-accent font-monospace" style="font-size: 0.9rem; line-height: 1.55;">{{ ejercicio.codigo_fuente_cpp }}</code></pre>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-white mb-0 fw-bold"><i class="bi bi-code-slash text-accent me-1"></i> Código Fuente C++</h4>
+                    <button type="button" class="btn btn-sm btn-glass-secondary rounded-pill px-3 py-1.5 small" id="btn-reset-code">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Restaurar Código
+                    </button>
+                </div>
+                <div class="flex-grow-1 position-relative" style="min-height: 500px;">
+                    <textarea id="editor-codigo" name="codigo" data-original="{{ ejercicio.codigo_fuente_cpp }}" class="form-control bg-dark bg-opacity-20 text-light-accent font-monospace p-3 border border-secondary border-opacity-25 h-100 w-100" style="font-size: 0.95rem; line-height: 1.55; resize: none; border-radius: 8px; font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace; color: #a5d6ff !important;" spellcheck="false">{{ ejercicio.codigo_fuente_cpp }}</textarea>
                 </div>
             </div>
         </div>

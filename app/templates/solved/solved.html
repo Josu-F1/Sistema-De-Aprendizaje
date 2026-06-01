@@ -72,53 +72,7 @@
                 
                 <div class="d-flex flex-column align-items-center justify-content-center border border-secondary border-opacity-25 rounded-3 p-3 bg-dark bg-opacity-10 h-100">
                     <div class="mermaid w-100">
-                    {% if ejercicio.ruta_binario_cpp == 'factorial' %}
-                    graph TD
-                        A([Inicio]) --> B[/"Leer n"/]
-                        B --> C{"¿n < 0?"}
-                        C -- SÍ --> D[/"Mostrar: Negativo no definido"/]
-                        D --> E([Fin])
-                        C -- NO --> F["fact = 1"]
-                        F --> G{"¿i <= n?"}
-                        G -- SÍ --> H["fact = fact * i"]
-                        H --> I["i = i + 1"]
-                        I --> G
-                        G -- NO --> J[/"Mostrar fact"/]
-                        J --> E
-                    {% elif ejercicio.ruta_binario_cpp == 'bisiesto' %}
-                    graph TD
-                        A([Inicio]) --> B[/"Leer año"/]
-                        B --> C{"¿año % 4 == 0 AND año % 100 != 0 <br/> OR año % 400 == 0?"}
-                        C -- SÍ --> D[/"Mostrar: Es Bisiesto"/]
-                        C -- NO --> E[/"Mostrar: No es Bisiesto"/]
-                        D --> F([Fin])
-                        E --> F
-                    {% elif ejercicio.ruta_binario_cpp == 'primo' %}
-                    graph TD
-                        A([Inicio]) --> B[/"Leer n"/]
-                        B --> C{"¿n <= 1?"}
-                        C -- SÍ --> D[/"Mostrar: No es Primo"/]
-                        D --> E([Fin])
-                        C -- NO --> F["es_primo = verdadero <br/> i = 2"]
-                        F --> G{"¿i * i <= n?"}
-                        G -- SÍ --> H{"¿n % i == 0?"}
-                        H -- SÍ --> I["es_primo = falso"]
-                        I --> J["Salir Ciclo"]
-                        H -- NO --> K["i = i + 1"]
-                        K --> G
-                        G -- NO --> L{"¿es_primo?"}
-                        J --> L
-                        L -- SÍ --> M[/"Mostrar: Es Primo"/]
-                        L -- NO --> D
-                        M --> E
-                    {% elif ejercicio.ruta_binario_cpp == 'ordenar' %}
-                    graph TD
-                        A([Inicio]) --> B[/"Leer a, b, c"/]
-                        B --> C["Almacenar en Arreglo arr"]
-                        C --> D["Ordenar arr ascendentemente"]
-                        D --> E[/"Mostrar arr[0], arr[1], arr[2]"/]
-                        E --> F([Fin])
-                    {% endif %}
+                    {{ guia.diagrama_mermaid | safe }}
                     </div>
                 </div>
             </div>

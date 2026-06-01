@@ -53,15 +53,18 @@ class EjecutarEjercicioUseCase:
         if not ejercicio:
             raise EjercicioNoEncontrado(ejercicio_id)
 
-        # 1. Validaciones de entrada preventivas
+        # 1. Extraer código fuente si se envía
+        codigo = inputs.pop("codigo", None)
+
+        # 2. Validaciones de entrada preventivas
         self._validar_entradas(ejercicio.ruta_binario_cpp, inputs)
 
-        # 2. Ejecutar C++ a través de la infraestructura
+        # 3. Ejecutar C++ a través de la infraestructura
         # Capturamos excepciones de infraestructura (como TLE o RE) y las mapeamos a estados del Online Judge
         inicio_tiempo = time.perf_counter()
         
         try:
-            resultado_runner = self.cpp_runner.ejecutar(ejercicio.ruta_binario_cpp, inputs)
+            resultado_runner = self.cpp_runner.ejecutar(ejercicio.ruta_binario_cpp, inputs, codigo=codigo)
             salida = resultado_runner["salida"].strip()
             error_msg = resultado_runner["error"].strip()
             estado_oj = resultado_runner["estado_oj"]
