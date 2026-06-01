@@ -224,4 +224,25 @@
         </div>
     </div>
 </div>
+
+<!-- Modal de Confirmación de Restauración de Código -->
+<div class="modal fade" id="modalConfirmarRestaurar" tabindex="-1" aria-labelledby="modalConfirmarRestaurarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-secondary border-opacity-25 shadow-lg" style="border-radius: 16px; background-color: #12141c !important;">
+            <div class="modal-header border-secondary border-opacity-15">
+                <h5 class="modal-title text-white fw-bold d-flex align-items-center" id="modalConfirmarRestaurarLabel">
+                    <i class="bi bi-exclamation-triangle-fill text-warning me-2 fs-4"></i> Restaurar Código Original
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-secondary small py-4" style="font-size: 0.9rem; line-height: 1.5;">
+                ¿Estás seguro de que deseas restaurar el código original de este reto? Se perderán todos tus cambios actuales y se volverá a la solución de estudio recomendada por el libro.
+            </div>
+            <div class="modal-footer border-secondary border-opacity-15">
+                <button type="button" class="btn btn-glass-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-accent rounded-pill px-4" id="btn-confirmar-restaurar-ok">Restaurar Código</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

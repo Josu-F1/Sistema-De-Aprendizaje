@@ -1753,6 +1753,61 @@ p.lead {
     color: #ffffff !important;
 }
 
+/* ==========================================================================
+   MODAL CONFIRMAR RESTAURAR OVERRIDES (Modo Claro/Oscuro High Contrast)
+   ========================================================================== */
+#modalConfirmarRestaurar.modal,
+#modalConfirmarRestaurar .modal-content,
+#modalConfirmarRestaurar h5,
+#modalConfirmarRestaurar .modal-body,
+#modalConfirmarRestaurar .modal-header,
+#modalConfirmarRestaurar .modal-footer {
+    color: #f1f5f9 !important;
+}
+
+#modalConfirmarRestaurar .modal-title {
+    color: #ffffff !important;
+}
+
+#modalConfirmarRestaurar .modal-body {
+    color: #94a3b8 !important;
+}
+
+#modalConfirmarRestaurar .btn-close {
+    filter: none !important;
+    opacity: 0.8;
+}
+
+#modalConfirmarRestaurar .btn-close:hover {
+    opacity: 1;
+}
+
+#modalConfirmarRestaurar .btn-glass-secondary {
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+#modalConfirmarRestaurar .btn-glass-secondary:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+}
+
+#modalConfirmarRestaurar .btn-accent {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15) !important;
+}
+
+#modalConfirmarRestaurar .btn-accent:hover {
+    background: #e5e5e5 !important;
+    color: #000000 !important;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25) !important;
+}
+
+
 
 
 

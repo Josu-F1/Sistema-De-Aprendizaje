@@ -40,12 +40,24 @@ document.addEventListener("DOMContentLoaded", () => {
     // Evento click para restaurar código original
     const btnReset = document.getElementById("btn-reset-code");
     const editor = document.getElementById("editor-codigo");
+    const btnConfirmarRestaurar = document.getElementById("btn-confirmar-restaurar-ok");
     if (btnReset && editor) {
+        const modalEl = document.getElementById("modalConfirmarRestaurar");
+        const modalInstance = new bootstrap.Modal(modalEl);
+        
         btnReset.addEventListener("click", () => {
-            if (confirm("¿Estás seguro de que deseas restaurar el código original de este reto? Se perderán tus cambios actuales.")) {
-                editor.value = editor.getAttribute("data-original");
-            }
+            modalInstance.show();
         });
+        
+        if (btnConfirmarRestaurar) {
+            btnConfirmarRestaurar.addEventListener("click", () => {
+                editor.value = editor.getAttribute("data-original");
+                modalInstance.hide();
+                if (typeof showToast === "function") {
+                    showToast("Código original restaurado con éxito.", "success");
+                }
+            });
+        }
     }
 
 
