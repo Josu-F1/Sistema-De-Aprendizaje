@@ -1807,6 +1807,22 @@ p.lead {
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25) !important;
 }
 
+/* ==========================================================================
+   EDITOR DE CÓDIGO INTERACTIVO C++ (High Contrast Claro / Oscuro)
+   ========================================================================== */
+#editor-codigo {
+    color: #a5d6ff !important; /* Azul claro legible en Modo Oscuro */
+    background-color: #0d131f !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="light"] #editor-codigo {
+    color: #0f172a !important; /* Carbón oscuro legible en Modo Claro */
+    background-color: #f8fafc !important; /* Fondo gris tiza claro */
+    border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+
 
 
 
