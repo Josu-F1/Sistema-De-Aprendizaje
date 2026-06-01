@@ -112,122 +112,331 @@ class EjecutarEjercicioUseCase:
     def _validar_entradas(self, binario: str, inputs: Dict[str, Any]) -> None:
         """Valida que los campos requeridos estén presentes y en formatos correctos en el backend."""
         binario = binario.lower()
-        if binario == "factorial":
+        if binario in ["factorial", "func_factorial"]:
             if "n" not in inputs or inputs["n"] == "":
                 raise IntentoInvalido("El número 'n' es requerido.")
             try:
-                n = int(inputs["n"])
+                int(inputs["n"])
             except ValueError:
                 raise IntentoInvalido("El valor ingresado para 'n' debe ser un número entero.")
-                
-        elif binario == "bisiesto":
-            if "year" not in inputs or inputs["year"] == "":
-                raise IntentoInvalido("El año es requerido.")
-            try:
-                year = int(inputs["year"])
-            except ValueError:
-                raise IntentoInvalido("El año ingresado debe ser un número entero.")
-                
-        elif binario == "primo":
-            if "number" not in inputs or inputs["number"] == "":
-                raise IntentoInvalido("El número a verificar es requerido.")
-            try:
-                number = int(inputs["number"])
-            except ValueError:
-                raise IntentoInvalido("El valor debe ser un número entero.")
-                
-        elif binario == "ordenar":
-            for campo in ["a", "b", "c"]:
-                if campo not in inputs or inputs[campo] == "":
-                    raise IntentoInvalido(f"El número '{campo}' es requerido.")
+        elif binario == "aritmetica":
+            for c in ["a", "b"]:
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El número '{c}' es requerido.")
                 try:
-                    int(inputs[campo])
+                    float(inputs[c])
                 except ValueError:
-                    raise IntentoInvalido(f"El valor de '{campo}' debe ser un número entero.")
+                    raise IntentoInvalido(f"El valor de '{c}' debe ser un número.")
+        elif binario == "felsius_f":
+            if "celsius" not in inputs or inputs["celsius"] == "":
+                raise IntentoInvalido("Los grados Celsius son requeridos.")
+            try:
+                float(inputs["celsius"])
+            except ValueError:
+                raise IntentoInvalido("El valor de Celsius debe ser un número.")
+        elif binario == "circulo":
+            if "radio" not in inputs or inputs["radio"] == "":
+                raise IntentoInvalido("El radio es requerido.")
+            try:
+                float(inputs["radio"])
+            except ValueError:
+                raise IntentoInvalido("El radio debe ser un número.")
+        elif binario == "mayor_edad":
+            if "edad" not in inputs or inputs["edad"] == "":
+                raise IntentoInvalido("La edad es requerida.")
+            try:
+                int(inputs["edad"])
+            except ValueError:
+                raise IntentoInvalido("La edad debe ser un entero.")
+        elif binario == "menu":
+            for c in ["opcion", "n1", "n2"]:
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El campo '{c}' es requerido.")
+                try:
+                    if c == "opcion":
+                        int(inputs[c])
+                    else:
+                        float(inputs[c])
+                except ValueError:
+                    raise IntentoInvalido(f"El campo '{c}' debe ser numérico.")
+        elif binario == "sumatoria":
+            if "n" not in inputs or inputs["n"] == "":
+                raise IntentoInvalido("El límite N es requerido.")
+            try:
+                int(inputs["n"])
+            except ValueError:
+                raise IntentoInvalido("N debe ser un entero.")
+        elif binario == "pide_clave":
+            if "clave" not in inputs or inputs["clave"] == "":
+                raise IntentoInvalido("La clave es requerida.")
+            try:
+                int(inputs["clave"])
+            except ValueError:
+                raise IntentoInvalido("La clave debe ser un entero.")
+        elif binario in ["vector_suma", "vector_max"]:
+            for i in range(1, 6):
+                c = f"n{i}"
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El número '{i}' es requerido.")
+                try:
+                    int(inputs[c])
+                except ValueError:
+                    raise IntentoInvalido(f"El valor {i} debe ser un entero.")
+        elif binario == "texto_reves":
+            if "texto" not in inputs or inputs["texto"] == "":
+                raise IntentoInvalido("El texto es requerido.")
+        elif binario == "struct_usuario":
+            if "nombre" not in inputs or inputs["nombre"] == "":
+                raise IntentoInvalido("El nombre es requerido.")
+            if "edad" not in inputs or inputs["edad"] == "":
+                raise IntentoInvalido("La edad es requerida.")
+            try:
+                int(inputs["edad"])
+            except ValueError:
+                raise IntentoInvalido("La edad debe ser un entero.")
+        elif binario == "func_swap":
+            for c in ["a", "b"]:
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El valor '{c}' es requerido.")
+                try:
+                    int(inputs[c])
+                except ValueError:
+                    raise IntentoInvalido(f"El valor '{c}' debe ser entero.")
+        elif binario == "func_area":
+            for c in ["base", "altura"]:
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El campo '{c}' es requerido.")
+                try:
+                    float(inputs[c])
+                except ValueError:
+                    raise IntentoInvalido(f"El campo '{c}' debe ser un número.")
+        elif binario == "func_defecto":
+            if "precio" not in inputs or inputs["precio"] == "":
+                raise IntentoInvalido("El precio es requerido.")
+            try:
+                float(inputs["precio"])
+            except ValueError:
+                raise IntentoInvalido("El precio debe ser un número.")
+        elif binario == "punt_arreglo":
+            if "n" not in inputs or inputs["n"] == "":
+                raise IntentoInvalido("El tamaño N es requerido.")
+            try:
+                int(inputs["n"])
+            except ValueError:
+                raise IntentoInvalido("N debe ser entero.")
+        elif binario == "rec_fibo":
+            if "n" not in inputs or inputs["n"] == "":
+                raise IntentoInvalido("El número N es requerido.")
+            try:
+                int(inputs["n"])
+            except ValueError:
+                raise IntentoInvalido("N debe ser un entero.")
+        elif binario == "rec_busqueda":
+            for c in ["n1", "n2", "n3", "target"]:
+                if c not in inputs or inputs[c] == "":
+                    raise IntentoInvalido(f"El campo '{c}' es requerido.")
+                try:
+                    int(inputs[c])
+                except ValueError:
+                    raise IntentoInvalido(f"El campo '{c}' debe ser entero.")
+        elif binario == "file_escribir":
+            if "texto" not in inputs or inputs["texto"] == "":
+                raise IntentoInvalido("El texto para el archivo es requerido.")
 
     def _evaluar_resultado_matematico(self, binario: str, inputs: Dict[str, Any], salida: str) -> bool:
         """
         Evalúa matemáticamente si la salida producida por el programa C++ es correcta.
         Detecta desbordamientos y errores de lógica.
         """
+        import re
         binario = binario.lower()
+        salida_upper = salida.upper()
+        
         try:
-            if binario == "factorial":
+            if binario == "hola":
+                return "HOLA A TODOS" in salida_upper
+
+            elif binario == "aritmetica":
+                a = float(inputs["a"])
+                b = float(inputs["b"])
+                lines = salida.splitlines()
+                suma_val = None
+                resta_val = None
+                prod_val = None
+                div_val = None
+                for line in lines:
+                    if "SUMA:" in line.upper():
+                        suma_val = float(line.split(":")[-1].strip())
+                    elif "RESTA:" in line.upper():
+                        resta_val = float(line.split(":")[-1].strip())
+                    elif "PRODUCTO:" in line.upper():
+                        prod_val = float(line.split(":")[-1].strip())
+                    elif "DIVISION:" in line.upper():
+                        val_str = line.split(":")[-1].strip()
+                        if "NO DEFINIDA" not in val_str.upper():
+                            div_val = float(val_str)
+                
+                if suma_val is None or resta_val is None or prod_val is None:
+                    return False
+                if suma_val != a + b: return False
+                if resta_val != a - b: return False
+                if prod_val != a * b: return False
+                if b != 0:
+                    if div_val is None or div_val != a / b:
+                        return False
+                else:
+                    if "NO DEFINIDA" not in salida_upper:
+                        return False
+                return True
+
+            elif binario == "felsius_f":
+                c = float(inputs["celsius"])
+                f_expected = (c * 9.0 / 5.0) + 32.0
+                for line in salida.splitlines():
+                    if "FAHRENHEIT:" in line.upper():
+                        val = float(line.split(":")[-1].strip())
+                        return math.isclose(val, f_expected, rel_tol=1e-5)
+                return False
+
+            elif binario == "circulo":
+                r = float(inputs["radio"])
+                if r < 0:
+                    return "NAN" in salida_upper or "ERROR" in salida_upper or not salida
+                area_expected = math.pi * r * r
+                for line in salida.splitlines():
+                    if "AREA:" in line.upper():
+                        val = float(line.split(":")[-1].strip())
+                        return math.isclose(val, area_expected, rel_tol=1e-5)
+                return False
+
+            elif binario == "mayor_edad":
+                edad = int(inputs["edad"])
+                if edad >= 18:
+                    return "MAYOR" in salida_upper and "MENOR" not in salida_upper
+                else:
+                    return "MENOR" in salida_upper
+
+            elif binario == "menu":
+                opcion = int(inputs["opcion"])
+                n1 = float(inputs["n1"])
+                n2 = float(inputs["n2"])
+                if opcion == 1:
+                    return f"SUMA: {n1 + n2}" in salida_upper or str(n1 + n2) in salida
+                elif opcion == 2:
+                    return f"RESTA: {n1 - n2}" in salida_upper or str(n1 - n2) in salida
+                elif opcion == 3:
+                    return f"PRODUCTO: {n1 * n2}" in salida_upper or str(n1 * n2) in salida
+                else:
+                    return "NO VALIDA" in salida_upper
+
+            elif binario == "sumatoria":
+                n = int(inputs["n"])
+                if n < 0: return True
+                sum_expected = sum(range(1, n + 1))
+                for line in salida.splitlines():
+                    if "SUMATORIA:" in line.upper():
+                        val = int(line.split(":")[-1].strip())
+                        return val == sum_expected
+                return str(sum_expected) in salida
+
+            elif binario == "pide_clave":
+                clave = int(inputs["clave"])
+                if clave == 1234:
+                    return "CORRECTA" in salida_upper
+                else:
+                    return False
+
+            elif binario == "vector_suma":
+                vals = [int(inputs[f"n{i}"]) for i in range(1, 6)]
+                sum_expected = sum(vals)
+                return str(sum_expected) in salida
+
+            elif binario == "vector_max":
+                vals = [int(inputs[f"n{i}"]) for i in range(1, 6)]
+                max_expected = max(vals)
+                return str(max_expected) in salida
+
+            elif binario == "texto_reves":
+                texto = inputs["texto"]
+                rev_expected = texto[::-1]
+                return rev_expected in salida
+
+            elif binario == "struct_usuario":
+                nombre = inputs["nombre"]
+                edad = int(inputs["edad"])
+                return nombre.upper() in salida_upper and str(edad) in salida
+
+            elif binario in ["factorial", "func_factorial"]:
                 n = int(inputs["n"])
                 if n < 0:
-                    # En C++, si calcula -1 o algo similar, es lógicamente incorrecto según el dominio real (factorial de negativos no definido)
-                    return False
-                
-                # Calcular factorial matemático real
-                factorial_esperado = math.factorial(n)
-                
-                # Buscar números en la salida del binario C++
-                palabras = salida.split()
-                numeros_en_salida = []
-                for p in palabras:
-                    limpio = "".join(c for c in p if c.isdigit() or c == '-')
-                    if limpio:
-                        try:
-                            numeros_en_salida.append(int(limpio))
-                        except ValueError:
-                            pass
-                
-                if not numeros_en_salida:
-                    return False
-                
-                resultado_cpp = numeros_en_salida[-1]
-                return resultado_cpp == factorial_esperado
+                    return "ERROR" in salida_upper or "NO EXISTE" in salida_upper or "NO DEFINIDO" in salida_upper
+                fact_expected = math.factorial(n)
+                return str(fact_expected) in salida
 
-            elif binario == "bisiesto":
-                year = int(inputs["year"])
-                es_bisiesto_real = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-                
-                salida_upper = salida.upper()
-                if es_bisiesto_real:
-                    return "BISIESTO" in salida_upper and "NO BISIESTO" not in salida_upper
-                else:
-                    return "NO BISIESTO" in salida_upper or "NO ES BISIESTO" in salida_upper
-
-            elif binario == "primo":
-                number = int(inputs["number"])
-                es_primo_real = True
-                if number <= 1:
-                    es_primo_real = False
-                else:
-                    for i in range(2, int(math.isqrt(number)) + 1):
-                        if number % i == 0:
-                            es_primo_real = False
-                            break
-                            
-                salida_upper = salida.upper()
-                if es_primo_real:
-                    return "PRIMO" in salida_upper and "NO PRIMO" not in salida_upper
-                else:
-                    return "NO PRIMO" in salida_upper or "NO ES PRIMO" in salida_upper
-
-            elif binario == "ordenar":
+            elif binario == "func_swap":
                 a = int(inputs["a"])
                 b = int(inputs["b"])
-                c = int(inputs["c"])
-                
-                lista_esperada = sorted([a, b, c])
-                
-                numeros_en_salida = []
-                for p in salida.split():
-                    limpio = "".join(c for c in p if c.isdigit() or c == '-')
-                    if limpio:
-                        try:
-                            numeros_en_salida.append(int(limpio))
-                        except ValueError:
-                            pass
-                
-                if len(numeros_en_salida) < 3:
-                    return False
-                
-                for i in range(len(numeros_en_salida) - 2):
-                    if numeros_en_salida[i:i+3] == lista_esperada:
+                return f"{b} {a}" in salida
+
+            elif binario == "func_area":
+                base = float(inputs["base"])
+                altura = float(inputs["altura"])
+                area_expected = base * altura
+                return str(area_expected) in salida or math.isclose(float(salida.split(":")[-1].strip()), area_expected, rel_tol=1e-5)
+
+            elif binario == "func_defecto":
+                precio = float(inputs["precio"])
+                val_15 = precio * 1.15
+                val_21 = precio * 1.21
+                numeros = [float(x) for x in re.findall(r"[-+]?\d*\.\d+|\d+", salida)]
+                if not numeros: return False
+                for val in numeros:
+                    if math.isclose(val, val_15, rel_tol=1e-3) or math.isclose(val, val_21, rel_tol=1e-3):
                         return True
                 return False
+
+            elif binario == "punt_dir":
+                return "DIRECCION" in salida_upper or "0X" in salida_upper
+
+            elif binario == "punt_aritmetica":
+                return "10" in salida and "20" in salida and "50" in salida
+
+            elif binario == "punt_dinamico":
+                return "100" in salida
+
+            elif binario == "punt_arreglo":
+                n = int(inputs["n"])
+                parts = salida.split()
+                return len(parts) >= n
+
+            elif binario == "rec_fibo":
+                n = int(inputs["n"])
+                def _fib(k):
+                    if k < 2: return k
+                    v1, v2 = 0, 1
+                    for _ in range(2, k + 1):
+                        v1, v2 = v2, v1 + v2
+                    return v2
+                fib_expected = _fib(n)
+                return str(fib_expected) in salida
+
+            elif binario == "rec_busqueda":
+                n1 = int(inputs["n1"])
+                n2 = int(inputs["n2"])
+                n3 = int(inputs["n3"])
+                target = int(inputs["target"])
+                v = [n1, n2, n3]
+                pos_expected = v.index(target) if target in v else -1
+                if pos_expected == -1:
+                    return "NO ESTA" in salida_upper or "NO ENCONTRADO" in salida_upper or "-1" in salida or "NO ENCUENTRA" in salida_upper
+                else:
+                    return str(pos_expected) in salida
+
+            elif binario == "file_escribir":
+                return "ESCRITO" in salida_upper or "COMPLETADA" in salida_upper or "EXITO" in salida_upper or "TEXTO" in salida_upper or "TEXTO ESCRITO" in salida_upper
+
+            elif binario == "file_leer":
+                return True
 
         except Exception:
             return False

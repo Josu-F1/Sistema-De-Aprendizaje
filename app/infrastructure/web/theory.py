@@ -93,108 +93,109 @@ def learning_path():
 # Diccionario Académico de Teoría de Lógica y Algoritmos (LogicWeb UTA)
 UNIDADES_TEORIA = {
     1: {
-        "titulo": "Unidad 1: Fundamentos y Condicionales",
-        "introduccion": "Las estructuras condicionales permiten alterar el flujo secuencial de un programa basándose en el cumplimiento de una condición lógica.",
-        "logica_algoritmos": "En lógica de programación, un algoritmo es una secuencia lógica, finita y definida de pasos. Para tomar decisiones, se evalúan expresiones booleanas (que resultan en Verdadero o Falso) mediante operadores relacionales (>, <, ==, !=) y lógicos (AND, OR, NOT). Los diagramas de flujo representan estas bifurcaciones con rombos de decisión.",
-        "sintaxis_cpp": "En C++ declaramos variables con tipos específicos como int, float, double y char. Las bifurcaciones se implementan con 'if', 'else if', 'else', o 'switch-case' para selecciones múltiples de valores constantes discretos.",
+        "titulo": "Unidad 1: Introducción, E/S y Expresiones",
+        "introduccion": "Esta unidad cubre la sintaxis básica para escribir un primer programa en C++, los tipos de datos primitivos y las expresiones aritméticas y lógicas que componen los cálculos de bajo nivel.",
+        "logica_algoritmos": "Todo programa en C++ inicia su ejecución en la función 'main()'. Declaramos variables especificando su tipo estático (como int, double, char, bool) para indicarle al compilador cuántos bytes debe reservar en memoria RAM. Usamos cin para lectura y cout para escritura.",
+        "sintaxis_cpp": "Usamos '#include <iostream>' para operaciones de entrada/salida y '#include <cmath>' para funciones matemáticas como sqrt() y pow(). Los operadores de incremento (++ y --) y asignación compuesta (+=, -=) optimizan la escritura del código.",
         "secciones": [
-            {"subtitulo": "1. Variables y Tipos de Datos", "contenido": "Todo dato ocupa un espacio en memoria. C++ es fuertemente tipado: 'int' (enteros de 32 bits con signo), 'float' y 'double' (números con punto decimal), y 'char' (caracteres de 8 bits)."},
-            {"subtitulo": "2. Control de Flujo Selectivo (if/else)", "contenido": "Permite ejecutar un bloque de código alternativo. Ejemplo: if (condicion) { // código } else { // código alternativo }"},
-            {"subtitulo": "3. Bifurcación Estructurada (Switch-Case)", "contenido": "Evalúa una variable contra múltiples constantes discretas. Requiere la palabra clave 'break' al final de cada caso para evitar la ejecución en cascada."}
+            {"subtitulo": "1. Estructura y Entrada/Salida", "contenido": "Uso de la directiva include, el espacio de nombres std, la función main() y los flujos básicos cin y cout."},
+            {"subtitulo": "2. Tipos de Datos y Variables", "contenido": "Uso de int, float, double, char, bool. Reglas de identificadores válidos y constantes usando la palabra clave const."},
+            {"subtitulo": "3. Expresiones y Operadores", "contenido": "Precedencia y asociatividad de operadores aritméticos (+, -, *, /, %). Conversiones implícitas y explícitas (cast)."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Clasificación de Notas Académicas",
-            "descripcion": "Un docente de la UTA requiere convertir notas de exámenes (de 0 a 100) a calificaciones cualitativas equivalentes (A, B, C, D o F) usando condicionales anidados if-else en C++.",
-            "pseudocodigo": "Algoritmo ClasificarNota\n  Leer nota\n  Si nota >= 90 Entonces\n    Escribir \"Calificacion: A\"\n  Sino Si nota >= 80 Entonces\n    Escribir \"Calificacion: B\"\n  Sino Si nota >= 70 Entonces\n    Escribir \"Calificacion: C\"\n  Sino Si nota >= 60 Entonces\n    Escribir \"Calificacion: D\"\n  Sino\n    Escribir \"Calificacion: F\"\n  FinSi\nFinAlgoritmo",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nota;\n    cout << \"Ingrese la nota (0-100): \";\n    if (cin >> nota) {\n        if (nota >= 90) cout << \"Calificacion: A\" << endl;\n        else if (nota >= 80) cout << \"Calificacion: B\" << endl;\n        else if (nota >= 70) cout << \"Calificacion: C\" << endl;\n        else if (nota >= 60) cout << \"Calificacion: D\" << endl;\n        else cout << \"Calificacion: F\" << endl;\n    }\n    return 0;\n}"
+            "titulo": "Cálculo de Área de Círculo",
+            "descripcion": "Escriba un programa que lea el radio de un círculo y calcule su área utilizando M_PI.",
+            "pseudocodigo": "Algoritmo AreaCirculo\n  Leer radio\n  area <- 3.141592 * radio * radio\n  Escribir area\nFinAlgoritmo",
+            "codigo_cpp": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    double radio;\n    cin >> radio;\n    double area = M_PI * radio * radio;\n    cout << \"Area: \" << area << endl;\n    return 0;\n}"
         }
     },
     2: {
-        "titulo": "Unidad 2: Ciclos y Bucles Iterativos",
-        "introduccion": "Los bucles permiten repetir instrucciones un número determinado de veces o mientras se cumpla una condición.",
-        "logica_algoritmos": "El diseño de bucles requiere definir con precisión una condición de parada lógica. Si la condición nunca es falsa, ocurre un bucle infinito (que en sistemas de evaluación interactivos provoca un error TLE - Time Limit Exceeded). Los contadores e incrementos controlan el progreso de la iteración.",
-        "sintaxis_cpp": "C++ cuenta con tres estructuras repetitivas estándar: 'for' (ideal para iteraciones con rango conocido), 'while' (evalúa la condición antes de entrar al ciclo) y 'do-while' (garantiza que el bloque se ejecute al menos una vez antes de evaluar la condición).",
+        "titulo": "Unidad 2: Estructuras de Control",
+        "introduccion": "Las estructuras de control determinan el flujo de ejecución del programa a través de condiciones lógicas y repeticiones controladas.",
+        "logica_algoritmos": "La evaluación de condiciones lógicas utiliza operadores de comparación y operadores lógicos (&&, ||, !). Las estructuras repetitivas permiten procesar secuencias de datos, acumular cálculos y validar entradas de datos.",
+        "sintaxis_cpp": "Usamos 'if' y 'else' para bifurcaciones simples, y 'switch' para selección múltiple basada en valores enteros o caracteres. Para ciclos usamos 'while' (mientras), 'do-while' (hacer-mientras) y 'for' (para ciclos controlados por contador).",
         "secciones": [
-            {"subtitulo": "1. Estructura Iterativa 'for'", "contenido": "Sintaxis: for (inicializacion; condicion; incremento) { // cuerpo }. Controlado por un contador que avanza en cada paso."},
-            {"subtitulo": "2. Bucles Condicionales (while & do-while)", "contenido": "El ciclo 'while' se repite cero o más veces. El 'do-while' evalúa al final, por lo que se ejecuta una o más veces. Ideales para validaciones de entrada."},
-            {"subtitulo": "3. Bucles Anidados y Control de Saltos", "contenido": "Un ciclo dentro de otro permite recorrer dos dimensiones (como matrices o tablas). 'break' interrumpe el ciclo actual; 'continue' salta al siguiente incremento."}
+            {"subtitulo": "1. Sentencias Condicionales", "contenido": "Estructuras if, else, if-else anidadas y el operador condicional ternario (? : )."},
+            {"subtitulo": "2. Selección Múltiple", "contenido": "La sentencia switch-case, el uso del break y la etiqueta default para flujos alternativos."},
+            {"subtitulo": "3. Bucle Iterativo y Control", "contenido": "Ciclos for, while, do-while. Uso de break y continue para alterar dinámicamente las iteraciones."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Suma de Valores Pares en Rango",
-            "descripcion": "Un sensor requiere acumular la suma únicamente de los números pares detectados en un intervalo desde 1 hasta un valor límite N ingresado por el usuario.",
-            "pseudocodigo": "Algoritmo SumarPares\n  Leer N\n  suma <- 0\n  Para i <- 1 Hasta N Hacer\n    Si i % 2 == 0 Entonces\n      suma <- suma + i\n    FinSi\n  FinPara\n  Escribir \"La suma es: \", suma\nFinAlgoritmo",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, suma = 0;\n    cout << \"Ingrese el limite N: \";\n    if (cin >> n) {\n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 0) {\n                suma += i;\n            }\n        }\n        cout << \"Suma de pares: \" << suma << endl;\n    }\n    return 0;\n}"
+            "titulo": "Validar Contraseña",
+            "descripcion": "Lea valores enteros hasta que el usuario introduzca la clave maestra correcta (1234).",
+            "pseudocodigo": "Algoritmo ValidarClave\n  Repetir\n    Leer clave\n  Hasta Que clave = 1234\n  Escribir \"Acceso concedido\"\nFinAlgoritmo",
+            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int clave;\n    do {\n        cin >> clave;\n    } while (clave != 1234);\n    cout << \"Clave correcta\" << endl;\n    return 0;\n}"
         }
     },
     3: {
-        "titulo": "Unidad 3: Funciones y Modularización",
-        "introduccion": "Dividir un programa en funciones facilita el mantenimiento, la reutilización y la legibilidad del código.",
-        "logica_algoritmos": "El principio de 'Divide y Vencerás' descompone problemas complejos en submódulos o subalgoritmos. Cada subalgoritmo recibe parámetros (entradas) y devuelve un resultado (salida). La recursividad ocurre cuando un algoritmo se define en términos de sí mismo, requiriendo un caso base para evitar la recursión infinita.",
-        "sintaxis_cpp": "Toda función requiere un prototipo (declaración) y una implementación. Los parámetros pueden pasarse por valor (creando una copia en el stack) o por referencia (usando el operador '&' que apunta directamente a la variable original, optimizando memoria).",
+        "titulo": "Unidad 3: Tipos de Datos Estructurados",
+        "introduccion": "Los tipos de datos estructurados permiten agrupar colecciones de datos contiguos del mismo tipo (vectores) o agrupar variables de tipos heterogéneos (estructuras).",
+        "logica_algoritmos": "Un vector (arreglo unidimensional) agrupa múltiples elementos que comparten tipo de datos. Las cadenas (strings) representan secuencias de caracteres. Las estructuras (structs) definen nuevos tipos personalizados agrupando campos.",
+        "sintaxis_cpp": "Declaramos vectores estáticos como 'tipo nombre[TAMANO];'. Los strings se manipulan mediante la clase 'string' de la biblioteca '<string>'. Las estructuras se definen con 'struct' y sus campos se acceden con el operador punto (.).",
         "secciones": [
-            {"subtitulo": "1. Prototipos e Implementación", "contenido": "El prototipo le indica al compilador la firma de la función (tipo de retorno, nombre y parámetros). Ejemplo: int calcularFactorial(int n);"},
-            {"subtitulo": "2. Paso por Valor vs Referencia", "contenido": "El paso por referencia (ej. void swap(int &a, int &b)) permite modificar las variables originales directamente desde la función llamada."},
-            {"subtitulo": "3. Recursividad", "contenido": "Una función recursiva consta de un caso base (donde se detiene) y un caso recursivo (donde se invoca a sí misma con argumentos reducidos)."}
+            {"subtitulo": "1. Vectores y Arrays", "contenido": "Definición de arreglos, indexación en base 0, y recorrido secuencial mediante ciclos."},
+            {"subtitulo": "2. Cadenas de Caracteres", "contenido": "Uso del tipo string, concatenación, longitud (.length()) y lectura con espacios usando getline()."},
+            {"subtitulo": "3. Estructuras (struct)", "contenido": "Definición de estructuras, inicialización de miembros y vectores de estructuras."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Cálculo de Área de Cilindro Modularizado",
-            "descripcion": "Desarrollar un algoritmo que calcule el área de un cilindro delegando la lógica del área de la base y del área lateral a funciones independientes en C++.",
-            "pseudocodigo": "Funcion calcularBase(r)\n  Retornar 3.14159 * r * r\nFinFuncion\n\nFuncion calcularLateral(r, h)\n  Retornar 2 * 3.14159 * r * h\nFinFuncion\n\nAlgoritmo AreaCilindro\n  Leer radio, altura\n  total <- 2 * calcularBase(radio) + calcularLateral(radio, altura)\n  Escribir \"Area total: \", total\nFinAlgoritmo",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nconst double PI = 3.14159265;\n\ndouble areaBase(double r) {\n    return PI * r * r;\n}\n\ndouble areaLateral(double r, double h) {\n    return 2 * PI * r * h;\n}\n\nint main() {\n    double radio, altura;\n    cout << \"Ingrese radio y altura: \";\n    if (cin >> radio >> altura) {\n        double total = 2 * areaBase(radio) + areaLateral(radio, altura);\n        cout << \"Area total: \" << total << endl;\n    }\n    return 0;\n}"
+            "titulo": "Mayor de edad en Registro",
+            "descripcion": "Defina una estructura Persona y determine si los datos ingresados indican que es mayor de edad.",
+            "pseudocodigo": "Estructura Persona { string nombre; int edad; }\nAlgoritmo Registro\n  Leer p.nombre, p.edad\n  Si p.edad >= 18 Entonces Escribir p.nombre\nFinAlgoritmo",
+            "codigo_cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Persona {\n    string nombre;\n    int edad;\n};\n\nint main() {\n    Persona p;\n    cin >> p.nombre >> p.edad;\n    cout << \"Nombre: \" << p.nombre << endl;\n    cout << \"Edad: \" << p.edad << endl;\n    return 0;\n}"
         }
     },
     4: {
-        "titulo": "Unidad 4: Arreglos y Estructuras de Datos",
-        "introduccion": "Los arreglos permiten agrupar múltiples valores del mismo tipo bajo un solo nombre identificador.",
-        "logica_algoritmos": "Los arreglos son estructuras lineales contiguas en memoria. La indexación comienza en cero (0). Los algoritmos de búsqueda (lineal o binaria) y ordenamiento (burbuja, inserción, quicksort) manipulan los elementos a través de sus índices de posición.",
-        "sintaxis_cpp": "Declaración: tipo nombre[tamaño];. Para matrices bidimensionales: tipo nombre[filas][columnas];. Las cadenas de texto en C++ clásico son arreglos de caracteres ('char str[]') terminados en el caracter nulo '\\0', o el objeto dinámico 'std::string'.",
+        "titulo": "Unidad 4: Modularización con Funciones",
+        "introduccion": "Las funciones permiten dividir un problema complejo en subproblemas más sencillos y reutilizables, aplicando el enfoque modular.",
+        "logica_algoritmos": "Una función encapsula una tarea específica. Recibe parámetros de entrada, ejecuta la lógica en su pila local de variables y retorna un resultado de salida.",
+        "sintaxis_cpp": "Declaramos funciones con su prototipo (interfaz) antes de main. El paso de parámetros puede ser por valor (copia) o por referencia (usando '&' para modificar la variable original).",
         "secciones": [
-            {"subtitulo": "1. Arreglos Unidimensionales (Vectores)", "contenido": "Colección de elementos indexados desde 0 hasta N-1. Se recorren eficientemente usando un ciclo 'for' controlado por el índice."},
-            {"subtitulo": "2. Arreglos Multidimensionales (Matrices)", "contenido": "Representan tablas bidimensionales de datos. Requieren ciclos anidados para su recorrido e inicialización (uno para filas y otro para columnas)."},
-            {"subtitulo": "3. Manipulación de Cadenas", "contenido": "C++ maneja cadenas mediante 'std::string' de la librería <string>, permitiendo concatenar (+), comparar (==) y obtener su longitud (.length()) de forma segura."}
+            {"subtitulo": "1. Definición y Prototipos", "contenido": "Sintaxis de funciones, funciones void, tipo de retorno y orden de definición en C++."},
+            {"subtitulo": "2. Paso por Referencia", "contenido": "Diferencia entre paso por valor (copia) y por referencia, uso del carácter & para modificar variables del llamador."},
+            {"subtitulo": "3. Argumentos por Defecto y Sobrecarga", "contenido": "Funciones con parámetros opcionales e implementación de funciones con el mismo nombre pero distintas firmas."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Búsqueda del Valor Mayor en Lecturas",
-            "descripcion": "Leer un conjunto de 7 lecturas de sensores climáticos almacenadas en un arreglo unidimensional para determinar cuál fue la temperatura máxima registrada.",
-            "pseudocodigo": "Algoritmo TemperaturaMaxima\n  Leer arreglo temps de tam 7\n  maximo <- temps[0]\n  Para i <- 1 Hasta 6 Hacer\n    Si temps[i] > maximo Entonces\n      maximo <- temps[i]\n    FinSi\n  FinPara\n  Escribir \"Temperatura maxima: \", maximo\nFinAlgoritmo",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double temps[7];\n    cout << \"Ingrese 7 lecturas de temperatura: \";\n    for (int i = 0; i < 7; i++) {\n        cin >> temps[i];\n    }\n    double maximo = temps[0];\n    for (int i = 1; i < 7; i++) {\n        if (temps[i] > maximo) {\n            maximo = temps[i];\n        }\n    }\n    cout << \"Lectura maxima: \" << maximo << endl;\n    return 0;\n}"
+            "titulo": "Intercambio de Variables (Swap)",
+            "descripcion": "Implemente una función con paso por referencia para intercambiar los valores de dos variables enteras.",
+            "pseudocodigo": "Procedimiento swap(ref x, ref y)\n  aux <- x; x <- y; y <- aux\nFinProcedimiento",
+            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nvoid intercambiar(int &a, int &b) {\n    int aux = a;\n    a = b;\n    b = aux;\n}\n\nint main() {\n    int x, y;\n    cin >> x >> y;\n    intercambiar(x, y);\n    cout << \"Swap: \" << x << \" \" << y << endl;\n    return 0;\n}"
         }
     },
     5: {
-        "titulo": "Unidad 5: Punteros y Gestión de Memoria",
-        "introduccion": "Los punteros son variables que almacenan direcciones de memoria, permitiendo un control directo sobre el hardware.",
-        "logica_algoritmos": "La memoria de una aplicación se divide en Stack (memoria estática de ejecución rápida controlada automáticamente) y Heap (memoria dinámica grande administrada por el programador). Los punteros permiten acceder, leer y escribir datos directamente en las direcciones físicas del hardware.",
-        "sintaxis_cpp": "Declaración de puntero: int* ptr;. Operador '&' obtiene la dirección de una variable. Operador '*' desreferencia (accede al valor). Para memoria dinámica en el Heap se usa 'new' para asignar y obligatoriamente 'delete' para liberar y evitar memory leaks.",
+        "titulo": "Unidad 5: Punteros y Gestión Dinámica",
+        "introduccion": "Los punteros y la memoria dinámica otorgan control directo sobre la memoria RAM física del computador, permitiendo crear estructuras flexibles en tiempo de ejecución.",
+        "logica_algoritmos": "Un puntero almacena la dirección de memoria de otra variable. La gestión de memoria dinámica permite solicitar espacio en el montón (Heap) cuando el tamaño de los datos no se conoce de antemano.",
+        "sintaxis_cpp": "Declaramos punteros con '*'. El operador de dirección '&' obtiene la dirección de una variable. Usamos 'new' para reservar memoria y 'delete' o 'delete[]' para liberarla obligatoriamente.",
         "secciones": [
-            {"subtitulo": "1. Direccionamiento y Desreferenciación", "contenido": "Si 'int x = 5;', entonces '&x' es su dirección en memoria (ej. 0x7ffe) y '*ptr' accede o modifica el valor contenido en esa dirección."},
-            {"subtitulo": "2. Memoria Dinámica (New y Delete)", "contenido": "Permite reservar memoria de tamaño variable durante la ejecución del programa. Ejemplo: int* arr = new int[tam]; ... delete[] arr;"},
-            {"subtitulo": "3. Aritmética de Punteros", "contenido": "Sumar 1 a un puntero lo desplaza al siguiente bloque de memoria contiguo según el tamaño de su tipo de dato. Es la base de la navegación en arreglos."}
+            {"subtitulo": "1. Punteros y Direcciones", "contenido": "El tipo puntero, asignación de direcciones, desreferenciación con el operador *."},
+            {"subtitulo": "2. Aritmética de Punteros", "contenido": "Desplazamiento por arreglos mediante sumas al puntero base, relación estrecha entre vectores y punteros."},
+            {"subtitulo": "3. Memoria Dinámica", "contenido": "El montón (Heap), reserva con new y new[], liberación estricta con delete y delete[] para evitar fugas de memoria."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Duplicación In-Situ usando Punteros",
-            "descripcion": "Escribir una función que reciba la dirección de memoria de una variable y multiplique su valor por dos directamente, alterando la variable original en main sin retornar nada.",
-            "pseudocodigo": "Procedimiento duplicar(ptrVal)\n  *ptrVal <- *ptrVal * 2\nFinProcedimiento\n\nAlgoritmo DuplicarVariable\n  Leer x\n  duplicar(direccion_de_x)\n  Escribir \"Duplicado: \", x\nFinAlgoritmo",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nvoid duplicar(int* ptr) {\n    if (ptr != nullptr) {\n        *ptr = (*ptr) * 2;\n    }\n}\n\nint main() {\n    int x;\n    cout << \"Ingrese el valor de x: \";\n    if (cin >> x) {\n        duplicar(&x);\n        cout << \"Valor modificado: \" << x << endl;\n    }\n    return 0;\n}"
+            "titulo": "Arreglo Dinámico de Enteros",
+            "descripcion": "Solicite al usuario el tamaño de un arreglo, reserve memoria dinámicamente y libérela al finalizar.",
+            "pseudocodigo": "Algoritmo VectorDinamico\n  Leer n\n  p <- nuevo int[n]\n  liberar[] p\nFinAlgoritmo",
+            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int *p = new int[n];\n    delete[] p;\n    return 0;\n}"
         }
     },
     6: {
-        "titulo": "Unidad 6: Programación Orientada a Objetos",
-        "introduccion": "El paradigma POO organiza el software en 'objetos' que combinan datos (atributos) y lógica de comportamiento (métodos).",
-        "logica_algoritmos": "La POO abstrae entidades de la vida real en clases. Se rige por cuatro pilares: Abstracción (filtrar detalles irrelevantes), Encapsulamiento (ocultar el estado interno y exponer interfaces controladas), Herencia (reutilizar código creando jerarquías) y Polimorfismo (comportamientos diferentes bajo la misma firma).",
-        "sintaxis_cpp": "Se definen clases con la palabra clave 'class'. Se especifican secciones de acceso: 'public' (accesible desde fuera), 'private' (solo interno) y 'protected' (accesible por clases derivadas). La herencia se declara como: class Perro : public Animal.",
+        "titulo": "Unidad 6: Recursividad y Flujos de Datos",
+        "introduccion": "Esta unidad enseña a resolver problemas complejos autoinvocando funciones (recursión) y a persistir datos en archivos de texto (flujos).",
+        "logica_algoritmos": "Una función recursiva divide el problema en casos idénticos más pequeños hasta alcanzar un caso base. Los flujos permiten que los datos persistan en el disco duro tras cerrarse el programa.",
+        "sintaxis_cpp": "La recursión requiere definir un caso base que detenga la pila de llamadas. Para archivos, incluimos '<fstream>' y usamos 'ifstream' para lectura y 'ofstream' para escritura.",
         "secciones": [
-            {"subtitulo": "1. Clases, Objetos y Constructores", "contenido": "La clase define la plantilla; el objeto es la instancia en memoria. Los constructores inicializan los atributos automáticamente al instanciar el objeto."},
-            {"subtitulo": "2. Encapsulamiento y Métodos de Acceso", "contenido": "Protege los datos internos declarándolos como 'private'. Se accede a ellos de forma segura mediante métodos públicos 'getters' y 'setters'."},
-            {"subtitulo": "3. Herencia y Polimorfismo", "contenido": "La herencia permite extender clases. El polimorfismo se implementa mediante funciones miembro virtuales ('virtual') y punteros a la clase base."}
+            {"subtitulo": "1. Conceptos Recursivos", "contenido": "Estructura de una función recursiva, el caso base, caso inductivo y ejemplos como la serie de Fibonacci."},
+            {"subtitulo": "2. Flujos y Archivos de Salida", "contenido": "Creación y escritura de archivos de texto con ofstream, asociación de ficheros y el cierre de flujos."},
+            {"subtitulo": "3. Flujos de Entrada y Estado", "contenido": "Lectura secuencial con ifstream, verificación del estado de apertura (.is_open()) y fin de fichero (.eof())."}
         ],
         "ejercicio_referencia": {
-            "titulo": "Simulador de Cuenta Bancaria Encapsulada",
-            "descripcion": "Modelar una cuenta de ahorros mediante una clase en C++ que encapsule el saldo de forma privada, exponiendo métodos públicos para depositar y retirar fondos con validación de saldos.",
-            "pseudocodigo": "Clase CuentaBancaria\n  Privado: saldo\n  Publico:\n    Metodo depositar(m)\n      saldo <- saldo + m\n    Metodo retirar(m)\n      Si saldo >= m Entonces\n        saldo <- saldo - m\n        Retornar Verdadero\n      Sino\n        Retornar Falso\n      FinSi\n    Metodo obtenerSaldo()\n      Retornar saldo\nFinClase",
-            "codigo_cpp": "#include <iostream>\nusing namespace std;\n\nclass CuentaBancaria {\nprivate:\n    double saldo;\npublic:\n    CuentaBancaria() : saldo(0.0) {}\n    void depositar(double m) {\n        if (m > 0) saldo += m;\n    }\n    bool retirar(double m) {\n        if (m > 0 && saldo >= m) {\n            saldo -= m;\n            return true;\n        }\n        return false;\n    }\n    double obtenerSaldo() const {\n        return saldo;\n    }\n};\n\nint main() {\n    CuentaBancaria cuenta;\n    cuenta.depositar(150.0);\n    if (cuenta.retirar(80.0)) {\n        cout << \"Retiro exitoso. Saldo: $\" << cuenta.obtenerSaldo() << endl;\n    } else {\n        cout << \"Fondos insuficientes.\" << endl;\n    }\n    return 0;\n}"
+            "titulo": "Guardar texto en Archivo",
+            "descripcion": "Escriba un programa que reciba una frase del usuario y la almacene de manera persistente en 'salida.txt'.",
+            "pseudocodigo": "Algoritmo EscribirArchivo\n  Leer linea\n  Abrir \"salida.txt\"\n  Escribir linea\n  Cerrar\nFinAlgoritmo",
+            "codigo_cpp": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string texto;\n    getline(cin >> ws, texto);\n    ofstream archivo(\"salida.txt\");\n    if (archivo.is_open()) {\n        archivo << texto << endl;\n        archivo.close();\n    }\n    return 0;\n}"
         }
     }
 }
+
 
 @theory_bp.route('/unit/<int:unit_id>')
 @login_required

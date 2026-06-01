@@ -14,196 +14,100 @@ solved_bp = Blueprint('solved', __name__, url_prefix='/solved')
 # Catálogo completo de guías didácticas y casos reales para los 24 desafíos
 GUIAS_ESTUDIO = {
     1: {
-        "caso_real": "En microcontroladores y sistemas embebidos de la UTA, es crucial optimizar el uso de memoria. Declarar tipos incorrectos puede causar pérdidas de precisión en mediciones críticas de temperatura o desbordamientos.",
-        "analisis_logico": [
-            "Las variables en C++ reservan espacio específico en memoria RAM.",
-            "Elegir el tipo correcto (int, float, char) optimiza el consumo de hardware.",
-            "El desbordamiento (overflow) ocurre cuando un cálculo excede el límite del tipo de dato."
-        ]
+        "caso_real": "En el desarrollo de software, el primer paso es asegurar que el entorno de desarrollo y la salida básica funcionen. Un 'Hola Mundo' personalizado confirma que la comunicación con el monitor es correcta.",
+        "analisis_logico": ["Uso de #include <iostream>", "Uso de cout para salida", "Estructura básica de main()"]
     },
     2: {
-        "caso_real": "Los sistemas de reservas aéreas manejan calendarios que cruzan zonas horarias. Si un año bisiesto se calcula mal, las reservas del 29 de febrero se desfasarán, cancelando boletos automáticamente y perjudicando a los usuarios.",
-        "analisis_logico": [
-            "Un año es bisiesto si es divisible por 4 y no por 100, excepto si es divisible por 400.",
-            "Los operadores lógicos AND (&&) y OR (||) permiten agrupar condiciones complejas.",
-            "El operador módulo (%) calcula el residuo para verificar divisibilidad exacta."
-        ]
+        "caso_real": "Cualquier sistema contable requiere realizar cálculos básicos como sumas, restas y promedios. Entender los operadores aritméticos es la base de cualquier lógica financiera.",
+        "analisis_logico": ["Operadores +, -, *, /", "Precedencia de operaciones", "Uso de variables tipo double"]
     },
     3: {
-        "caso_real": "En sensores hidráulicos redundantes en presas de agua, el sistema debe elegir la mayor de tres lecturas para activar compuertas de alivio. Un error de comparación podría causar inundaciones en zonas agrícolas.",
-        "analisis_logico": [
-            "Se reciben tres lecturas numéricas independientes.",
-            "Se emplean condicionales anidados (if-else if-else) para descartar valores menores.",
-            "La estructura asegura que un solo camino sea ejecutado, ahorrando tiempo de procesador."
-        ]
+        "caso_real": "Sistemas climáticos internacionales requieren convertir escalas térmicas (Celsius a Fahrenheit) constantemente. Una fórmula mal escrita puede dar alertas volcánicas erróneas.",
+        "analisis_logico": ["Uso de constantes", "Fórmulas matemáticas en código", "Entrada de datos con cin"]
     },
     4: {
-        "caso_real": "Los menús interactivos de los cajeros automáticos del Banco UTA requieren responder al instante a la selección del usuario. Usar if-else anidados para múltiples opciones vuelve el código ineficiente y difícil de mantener.",
-        "analisis_logico": [
-            "Se evalúa el valor de una variable de opción discreta.",
-            "La estructura 'switch' crea una tabla de saltos en memoria, siendo más rápida que 'if' sucesivos.",
-            "Cada bloque de caso debe terminar con 'break' para evitar ejecutar otros bloques accidentalmente."
-        ]
+        "caso_real": "En ingeniería civil, calcular el área de secciones circulares para tuberías es vital. El uso de precisiones matemáticas (como PI) evita colapsos por presión mal calculada.",
+        "analisis_logico": ["Biblioteca <cmath>", "Uso de constantes simbólicas", "Salida con precisión decimal"]
     },
     5: {
-        "caso_real": "En una planta embotelladora automatizada, se requiere calcular el número total de combinaciones de lotes para empacar productos. La fórmula requiere factoriales. Si ocurre desbordamiento de memoria, la planta programará camiones con cantidades erróneas.",
-        "analisis_logico": [
-            "Para calcular N!, multiplicamos 1 * 2 * 3 * ... * N.",
-            "Usamos un ciclo 'for' controlado por contador incrementado de 1 en 1.",
-            "Control de límites: Si N > 12, superamos 2,147,483,647 (límite físico de int en C++), causando un overflow."
-        ]
+        "caso_real": "Sistemas de validación de acceso verifican si un usuario tiene la edad legal. Una estructura condicional decide si permitir o denegar el acceso a un servicio.",
+        "analisis_logico": ["Estructura if-else", "Operadores relacionales (>=)", "Salida condicional de mensajes"]
     },
     6: {
-        "caso_real": "En la criptografía moderna que protege las transferencias bancarias (algoritmo RSA), se requiere verificar números primos gigantes. Si el validador falla, la clave criptográfica será vulnerable a hackeos.",
-        "analisis_logico": [
-            "Un número primo es divisible únicamente por 1 y por sí mismo.",
-            "Optimización lógica: Basta evaluar divisores hasta la raíz cuadrada de N (i * i <= N) en lugar de evaluar hasta N-1.",
-            "El ciclo 'while' se detiene con 'break' inmediatamente al encontrar el primer divisor."
-        ]
+        "caso_real": "Las terminales de punto de venta (POS) usan menús para seleccionar productos. Un switch-case permite procesar la selección del cliente de forma rápida y limpia.",
+        "analisis_logico": ["Estructura switch", "Uso de break", "Etiqueta default para errores"]
     },
     7: {
-        "caso_real": "Las terminales de punto de venta (POS) requieren una rutina de configuración obligatoria que se ejecute al menos una vez al encender el dispositivo antes de verificar las credenciales del operador.",
-        "analisis_logico": [
-            "Se requiere ejecutar el bloque de código antes de evaluar la condición de salida.",
-            "El bucle 'do-while' evalúa la condición de permanencia al final de cada iteración.",
-            "Asegura que el menú interactivo se muestre al menos una vez pase lo que pase."
-        ]
+        "caso_real": "El cálculo de acumulados (como el total de una compra o una sumatoria estadística) requiere recorrer rangos numéricos. El bucle for es la herramienta ideal.",
+        "analisis_logico": ["Ciclo for", "Variable acumuladora", "Contadores de iteración"]
     },
     8: {
-        "caso_real": "Los generadores de grillas para escáneres acústicos y radares meteorológicos calculan coordenadas de reflectividad en dos dimensiones, cruzando distancias radiales con ángulos azimutales simultáneamente.",
-        "analisis_logico": [
-            "Se procesa una estructura de dos dimensiones (filas y columnas).",
-            "Un ciclo interno corre por completo por cada paso individual del ciclo externo.",
-            "La complejidad temporal resultante es de orden cuadrático, O(N * M)."
-        ]
+        "caso_real": "Sistemas de seguridad requieren que el usuario ingrese una contraseña válida. Un bucle do-while garantiza que el usuario sea consultado al menos una vez.",
+        "analisis_logico": ["Ciclo do-while", "Validación de entrada", "Condiciones de salida de bucle"]
     },
     9: {
-        "caso_real": "En software de modelado 3D de piezas mecánicas, el cálculo del área circular se delega a funciones por valor para garantizar que las coordenadas originales de la pieza no sean alteradas por error.",
-        "analisis_logico": [
-            "Las funciones por valor crean una copia local de la variable en el stack.",
-            "Cualquier modificación dentro de la función no afecta a las variables del ámbito principal (main).",
-            "Promueve la seguridad del código y el aislamiento de datos (inmutabilidad)."
-        ]
+        "caso_real": "Procesar listas de precios o de sensores requiere almacenar muchos datos. Un vector permite agruparlos y procesarlos en bloque con un solo ciclo.",
+        "analisis_logico": ["Declaración de arreglos", "Acceso por índice", "Recorrido de vectores con for"]
     },
     10: {
-        "caso_real": "En los intercambiadores de buffers de transmisión de datos en tiempo real (ej. streaming de video), copiar datos pesados causa latencia. Se debe intercambiar punteros o referencias directamente.",
-        "analisis_logico": [
-            "El paso por referencia (&) pasa la dirección original de memoria, no una copia.",
-            "Modificar la variable dentro de la función altera directamente la variable original en main.",
-            "Optimiza el uso de recursos al evitar duplicar estructuras de datos complejas en memoria."
-        ]
+        "caso_real": "En análisis de datos, encontrar el valor crítico (máximo) de una serie es fundamental para detectar fallas o picos de demanda eléctrica.",
+        "analisis_logico": ["Comparación secuencial", "Inicialización del máximo", "Algoritmo de búsqueda lineal"]
     },
     11: {
-        "caso_real": "Los simuladores de crecimiento de virus informáticos en redes cerradas calculan potencias exponenciales de dispersión. Implementarlo de forma iterativa requiere mucha memoria de pila en simulaciones paralelas.",
-        "analisis_logico": [
-            "El cálculo de potencia se divide en subproblemas recursivos: base * potencia(base, exp - 1).",
-            "Se define obligatoriamente un caso base (exponente == 0) para detener el proceso.",
-            "Cada llamada añade una trama de activación al stack de memoria."
-        ]
+        "caso_real": "El procesamiento de nombres y textos en C++ usa la clase string. Invertir una cadena es un ejercicio clásico de lógica para entender cómo se mapea el texto en memoria.",
+        "analisis_logico": ["Biblioteca <string>", "Método .length()", "Acceso a caracteres individuales"]
     },
     12: {
-        "caso_real": "Los routers de telecomunicaciones requieren encontrar el máximo divisor de frecuencia de paquetes para sincronizar transmisiones ópticas. El algoritmo de Euclides halla esto de forma recursiva al instante.",
-        "analisis_logico": [
-            "El algoritmo de Euclides reduce el cálculo aplicando propiedades de división: MCD(a, b) = MCD(b, a % b).",
-            "El caso base detiene la función cuando el divisor es exactamente cero.",
-            "Es uno de los algoritmos recursivos más antiguos y eficientes de la computación."
-        ]
+        "caso_real": "Registrar un usuario requiere nombre, edad y correo. Una estructura (struct) permite empaquetar estos datos heterogéneos como una sola entidad.",
+        "analisis_logico": ["Definición de struct", "Miembros de la estructura", "Operador punto (.)"]
     },
     13: {
-        "caso_real": "Las estaciones meteorológicas de la UTA recopilan temperaturas por segundo. Para reportar el clima diario, se almacena la información en vectores continuos y se extrae el promedio aritmético.",
-        "analisis_logico": [
-            "Los arreglos unidimensionales (vectores) agrupan elementos contiguos en memoria física.",
-            "Se recorren secuencialmente mediante índices indexados desde 0 hasta N-1.",
-            "Se acumula la suma de lecturas y se divide entre la cantidad total de elementos."
-        ]
+        "caso_real": "En combinatoria y probabilidad, el factorial es recurrente. Crear una función específica permite reutilizar este cálculo en cualquier parte de un proyecto grande.",
+        "analisis_logico": ["Definición de funciones", "Paso de parámetros por valor", "Sentencia return"]
     },
     14: {
-        "caso_real": "En el sistema de control de accesos de la universidad, se busca si un ID de estudiante se encuentra en la base de datos local pre-cargada para permitir o denegar el paso en los torniquetes.",
-        "analisis_logico": [
-            "La búsqueda lineal compara el elemento buscado uno a uno con el arreglo.",
-            "El proceso finaliza con éxito al encontrar coincidencia, o recorre todo si no existe.",
-            "Tiene una complejidad lineal de peor caso O(N)."
-        ]
+        "caso_real": "Intercambiar dos variables es vital en algoritmos de ordenamiento. Usar el paso por referencia evita crear copias innecesarias y modifica los valores originales.",
+        "analisis_logico": ["Paso por referencia (&)", "Variables auxiliares", "Ámbito de la función"]
     },
     15: {
-        "caso_real": "Las tarjetas gráficas aplican rotaciones y giros de imágenes en 2D transponiendo matrices de píxeles en tiempo real. Esto permite cambiar filas por columnas instantáneamente en la pantalla.",
-        "analisis_logico": [
-            "Las matrices se modelan en C++ como arreglos bidimensionales con dos índices [fila][columna].",
-            "La transposición reubica el elemento en la posición simétrica: B[j][i] = A[i][j].",
-            "Requiere dos bucles anidados para recorrer fila por fila y columna por columna."
-        ]
+        "caso_real": "Un sistema gráfico puede calcular áreas de distintas formas (cuadrados o círculos). La sobrecarga permite usar el mismo nombre de función para lógicas distintas.",
+        "analisis_logico": ["Sobrecarga de funciones", "Diferenciación por parámetros", "Reutilización de nombres"]
     },
     16: {
-        "caso_real": "En la transmisión de archivos encriptados en canales seguros, los textos se revierten para dificultar los análisis de intercepción rápidos de piratas informáticos.",
-        "analisis_logico": [
-            "Las cadenas de texto clásicas de C++ son arreglos de tipo 'char' terminados en '\\0'.",
-            "Se calcula la longitud de la cadena y se itera de forma inversa desde N-1 hasta 0.",
-            "Permite manipular caracteres individuales mediante índices como cualquier arreglo."
-        ]
+        "caso_real": "En simulaciones físicas, a veces se usan valores por defecto (como la gravedad terrestre) a menos que el usuario especifique lo contrario.",
+        "analisis_logico": ["Parámetros por defecto", "Reglas de posición de argumentos", "Simplificación de llamadas"]
     },
     17: {
-        "caso_real": "Los depuradores del sistema operativo necesitan leer registros específicos del procesador. Usar variables normales es insuficiente; se debe apuntar a la dirección física del chip.",
-        "analisis_logico": [
-            "Un puntero almacena una dirección hexadecimal de memoria física del hardware.",
-            "El operador '&' (dirección de) obtiene la ubicación física de una variable.",
-            "El operador '*' (desreferencia) lee o escribe el valor en la dirección almacenada."
-        ]
+        "caso_real": "Los sistemas operativos gestionan memoria física. Un puntero nos permite ver dónde reside un dato en el hardware real.",
+        "analisis_logico": ["Operador de dirección (&)", "Punteros y tipos", "Lectura de direcciones HEX"]
     },
     18: {
-        "caso_real": "Los motores de videojuegos 3D renderizan miles de polígonos por segundo. Para optimizar velocidad, recorren los vértices usando aritmética de punteros en lugar de indexación por corchetes.",
-        "analisis_logico": [
-            "En C++, el nombre de un arreglo representa la dirección del primer elemento.",
-            "Sumar 1 a un puntero lo desplaza al siguiente elemento contiguo basándose en su tipo de dato.",
-            "Evita cálculos de multiplicación de índices, optimizando los accesos del procesador."
-        ]
+        "caso_real": "Desplazarse por una lista de datos en memoria es más rápido sumando direcciones que usando índices. Es la base de los sistemas de alto rendimiento.",
+        "analisis_logico": ["Aritmética de punteros", "Relación arreglo-puntero", "Desplazamiento binario"]
     },
     19: {
-        "caso_real": "Los gestores de cola de reproducción de música dinámica asignan memoria según la cantidad de canciones agregadas. No se puede predefinir un tamaño fijo en el código de forma estática.",
-        "analisis_logico": [
-            "El operador 'new' solicita memoria física dinámicamente al sistema operativo en el Heap.",
-            "Permite definir el tamaño de estructuras de datos durante la ejecución.",
-            "Toda memoria reservada con 'new' debe liberarse con 'delete' para evitar memory leaks."
-        ]
+        "caso_real": "Si no sabemos cuánta memoria necesitaremos hasta que el usuario la pida, usamos el montón (Heap). Reservar una variable dinámicamente es el primer paso.",
+        "analisis_logico": ["Operador new", "Punteros al montón", "Operador delete"]
     },
     20: {
-        "caso_real": "Los sistemas operativos gestionan interrupciones físicas de botones mediante callbacks, pasando la dirección de la subrutina del botón como argumento mediante punteros a funciones.",
-        "analisis_logico": [
-            "Un puntero a función almacena la dirección del código ejecutable en la sección de texto.",
-            "Permite llamar a una función dinámicamente en tiempo de ejecución ( callbacks ).",
-            "Facilita la modularización extrema y el desarrollo de sistemas orientados a eventos."
-        ]
+        "caso_real": "Procesar archivos de tamaño desconocido requiere arreglos dinámicos. Esto evita desperdiciar RAM o quedarse corto de espacio.",
+        "analisis_logico": ["Asignación dinámica de arreglos", "Uso de delete[]", "Prevención de memory leaks"]
     },
     21: {
-        "caso_real": "En el simulador de tránsito de la UTA, cada bus eléctrico debe rastrear su propio nivel de batería y ruta. Modelar esto con variables sueltas causaría caos lógico en el sistema.",
-        "analisis_logico": [
-            "Las clases definen la plantilla lógica (atributos y métodos) que representará a la entidad.",
-            "Los objetos son las instancias reales en memoria creadas a partir de la clase.",
-            "Permite organizar la información bajo el paradigma Orientado a Objetos (POO)."
-        ]
+        "caso_real": "La naturaleza sigue patrones recursivos (como conejos o plantas). Fibonacci es el ejemplo clásico de cómo un problema se define por sus pasos anteriores.",
+        "analisis_logico": ["Definición recursiva", "Caso base", "Caso inductivo"]
     },
     22: {
-        "caso_real": "En conexiones a bases de datos de LogicWeb, es vital asegurar que la base de datos se conecte al abrir la página y se cierre inmediatamente al salir para evitar saturación de puertos.",
-        "analisis_logico": [
-            "El constructor se ejecuta automáticamente al instanciar el objeto, ideal para inicializaciones.",
-            "El destructor se ejecuta automáticamente cuando el objeto sale de ámbito o es liberado.",
-            "Sigue el patrón de diseño RAII para la gestión limpia de recursos de red."
-        ]
+        "caso_real": "Buscar un dato en un millón es lento si es lineal. La búsqueda binaria (recursiva) divide la carga a la mitad en cada paso, siendo ultra eficiente.",
+        "analisis_logico": ["Divide y vencerás", "Recursión con rangos", "Complejidad logarítmica"]
     },
     23: {
-        "caso_real": "El sistema de seguridad de transacciones electrónicas del Banco UTA prohíbe que el saldo de una cuenta sea modificado directamente desde fuera, protegiéndolo de accesos maliciosos.",
-        "analisis_logico": [
-            "Los atributos sensibles se declaran bajo la sección privada (private).",
-            "Los accesos y modificaciones se realizan únicamente mediante métodos públicos getters y setters.",
-            "Asegura la encapsulación y la validación de reglas de negocio antes de alterar datos."
-        ]
+        "caso_real": "Los logs de un servidor deben guardarse en un archivo para análisis posterior. Escribir datos persistentes asegura que la información no se pierda al apagar el equipo.",
+        "analisis_logico": ["Biblioteca <fstream>", "Objeto ofstream", "Cierre de archivos .close()"]
     },
     24: {
-        "caso_real": "El sistema de nómina docente de la universidad calcula salarios para profesores titulares, investigadores y técnicos compartiendo datos base pero aplicando fórmulas de cálculo distintas.",
-        "analisis_logico": [
-            "La herencia permite crear clases derivadas reutilizando atributos de una clase base común.",
-            "El polimorfismo permite llamar al método 'calcularSueldo()' de forma genérica.",
-            "El uso de métodos virtuales ('virtual') asegura la redefinición correcta en las clases hijas."
-        ]
+        "caso_real": "Analizar registros bancarios o climáticos guardados en texto requiere flujos de entrada. Leer hasta el final del archivo es un patrón vital de procesamiento.",
+        "analisis_logico": ["Objeto ifstream", "Bucle de lectura eof()", "Manejo de estados de flujo"]
     }
 }
 
@@ -231,65 +135,175 @@ def get_explanation_for_line(binary_name: str, line_text: str, line_number: int)
         return "Instrucción de retorno de error. Indica que el programa finalizó con fallas (código de salida 1)."
         
     # Explicaciones específicas por tipo de ejecutable/módulo
-    if "factorial" in binary_name:
-        if "int n;" in lt:
-            return "Declara una variable entera firmada de 32 bits para almacenar la entrada numérica del usuario."
-        elif "cin >> n" in lt:
-            return "Lee el valor ingresado por teclado (stdin) y lo asigna a la variable 'n'. Si el valor ingresado no es entero, el flujo se marca como inválido."
-        elif "n < 0" in lt:
-            return "Condición de validación: Verifica si el número es negativo, ya que matemáticamente el factorial de un número negativo no existe."
-        elif "int fact = 1;" in lt:
-            return "Inicializa el acumulador multiplicativo en 1. Si fuera 0, cualquier multiplicación acumulada daría 0."
-        elif "for (int i = 1; i <= n; i++)" in lt:
-            return "Bucle for que inicializa 'i' en 1 y se repite mientras 'i' sea menor o igual a 'n', incrementando 'i' en 1 en cada iteración."
-        elif "fact *= i;" in lt:
-            return "Operación de asignación compuesta (fact = fact * i). Nota: Si 'n' supera 12, esta multiplicación desbordará el límite físico del tipo 'int' (32 bits con signo)."
-        elif "Resultado:" in lt:
-            return "Imprime el resultado final formateado en la salida estándar (stdout) de la consola."
+    if "hola" in binary_name:
+        if 'cout << "Hola a todos"' in lt or 'cout<<' in lt:
+            return "Envía la cadena de caracteres 'Hola a todos' al flujo de salida estándar (cout) seguido de un salto de línea (endl)."
             
-    elif "bisiesto" in binary_name:
-        if "int year;" in lt:
-            return "Declara una variable entera firmada de 32 bits para guardar el año a evaluar."
-        elif "cin >> year" in lt:
-            return "Lee el año ingresado desde la entrada estándar del sistema."
-        elif "year % 4 == 0" in lt:
-            return "Evalúa la condición lógica de año bisiesto combinando operadores relacionales y operadores lógicos AND (&&) y OR (||)."
-        elif "BISIESTO" in lt and "NO BISIESTO" not in lt:
-            return "Línea que se ejecuta si el año cumple con las condiciones lógicas evaluadas por el 'if'."
-        elif "NO BISIESTO" in lt:
-            return "Línea que se ejecuta en el bloque 'else' si el año no cumplió las condiciones requeridas."
-                
-    elif "primo" in binary_name:
-        if "int n;" in lt:
-            return "Declara la variable de entrada para verificar la primalidad."
-        elif "cin >> n" in lt:
-            return "Lee el número ingresado por el teclado."
-        elif "n <= 1" in lt:
-            return "Valida si el número es menor o igual a 1 (0, 1 o negativos no son primos por definición)."
-        elif "bool es_primo = true;" in lt:
-            return "Declara una bandera booleana inicializada en verdadero, asumiendo temporalmente que el número es primo."
-        elif "i * i <= n" in lt:
-            return "Optimización matemática fundamental: en lugar de buscar divisores hasta N-1, se detiene en √N, reduciendo drásticamente la complejidad."
-        elif "n % i == 0" in lt:
-            return "Verifica si el residuo de la división es cero. De ser así, se encontró un divisor."
-        elif "es_primo = false;" in lt:
-            return "Marca la bandera como falsa al encontrar un divisor, demostrando que es un número compuesto."
-        elif "break;" in lt:
-            return "Interrumpe el bucle de inmediato. No hace falta seguir buscando otros divisores si ya encontramos uno."
-        elif "es_primo" in lt:
-            return "Evalúa el estado final de la bandera para imprimir el veredicto en consola."
+    elif "aritmetica" in binary_name:
+        if "double a, b;" in lt:
+            return "Declara dos variables reales de doble precisión ('a' y 'b') para almacenar los números de entrada."
+        elif "cin >> a >> b;" in lt:
+            return "Lee dos valores numéricos ingresados por el usuario y los guarda en las variables 'a' y 'b'."
+        elif "Suma:" in lt:
+            return "Calcula la suma de 'a' y 'b' y la muestra en la salida estándar."
+        elif "Resta:" in lt:
+            return "Calcula la resta de 'a' y 'b' y la muestra."
+        elif "Producto:" in lt:
+            return "Calcula el producto de 'a' y 'b' y lo muestra."
+        elif "if (b != 0)" in lt:
+            return "Verifica que el divisor 'b' no sea cero antes de realizar la división para evitar fallos de ejecución."
+        elif "Division:" in lt:
+            return "Calcula la división real de 'a' entre 'b' y muestra el resultado."
             
-    elif "ordenar" in binary_name:
-        if "int a, b, c;" in lt:
-            return "Declara las tres variables enteras destinadas a almacenar las tres lecturas de entrada."
-        elif "cin >> a >> b >> c" in lt:
-            return "Lee secuencialmente las tres variables de entrada separadas por espacio."
-        elif "int arr[3]" in lt:
-            return "Inicializa un arreglo estático de 3 posiciones indexadas de 0 a 2 para almacenar los elementos."
-        elif "sort(arr, arr + 3);" in lt:
-            return "Invoca la función de biblioteca estándar sort para ordenar el arreglo en orden ascendente."
-        elif "Numeros ordenados" in lt:
-            return "Imprime en consola los elementos ordenados accediendo a los índices 0, 1 y 2 del arreglo."
+    elif "felsius_f" in binary_name:
+        if "double celsius;" in lt:
+            return "Declara la variable real 'celsius' para almacenar los grados centígrados ingresados."
+        elif "fahrenheit =" in lt:
+            return "Aplica la fórmula matemática para convertir Celsius a Fahrenheit: (Celsius * 9/5) + 32."
+        elif "Fahrenheit:" in lt:
+            return "Muestra la temperatura convertida a Fahrenheit en la consola."
+            
+    elif "circulo" in binary_name:
+        if "double radio;" in lt:
+            return "Declara la variable 'radio' para guardar el radio del círculo ingresado."
+        elif "M_PI" in lt:
+            return "Calcula el área usando M_PI (definida en <cmath>) y el radio al cuadrado."
+            
+    elif "mayor_edad" in binary_name:
+        if "int edad;" in lt:
+            return "Declara una variable entera para guardar la edad ingresada."
+        elif "edad >= 18" in lt:
+            return "Evalúa la condición: si el usuario es mayor o igual a 18 años."
+        elif "Mayor de edad" in lt:
+            return "Línea que se ejecuta si se cumple la condición de mayoría de edad."
+        elif "Menor de edad" in lt:
+            return "Línea que se ejecuta en el bloque 'else' si el usuario tiene menos de 18 años."
+            
+    elif "menu" in binary_name:
+        if "switch (opcion)" in lt:
+            return "Estructura de control switch para ejecutar diferentes bloques basados en el valor de la opción elegida."
+        elif "case 1:" in lt:
+            return "Se ejecuta si el usuario selecciona la opción 1 (Suma)."
+        elif "case 2:" in lt:
+            return "Se ejecuta si el usuario selecciona la opción 2 (Resta)."
+        elif "case 3:" in lt:
+            return "Se ejecuta si el usuario selecciona la opción 3 (Multiplicación)."
+        elif "default:" in lt:
+            return "Se ejecuta si la opción introducida es inválida (cualquier valor que no sea 1, 2 o 3)."
+            
+    elif "sumatoria" in binary_name:
+        if "int suma = 0;" in lt:
+            return "Declara e inicializa la variable acumuladora 'suma' en cero."
+        elif "for (" in lt:
+            return "Ciclo for para iterar desde 1 hasta el número N de forma consecutiva."
+        elif "suma += i;" in lt:
+            return "Suma el valor actual del contador 'i' al acumulador de forma aditiva."
+            
+    elif "pide_clave" in binary_name:
+        if "do {" in lt:
+            return "Inicio de un ciclo do-while que garantiza que el bloque interno se ejecute al menos una vez."
+        elif "while (clave != 1234)" in lt:
+            return "Repite el bucle mientras la clave ingresada sea diferente de la clave correcta (1234)."
+            
+    elif "vector_suma" in binary_name:
+        if "int v[5];" in lt:
+            return "Declara un vector estático de 5 enteros indexados de 0 a 4."
+        elif "suma += v[i];" in lt:
+            return "Suma el elemento del vector en la posición 'i' al acumulador 'suma'."
+            
+    elif "vector_max" in binary_name:
+        if "int maximo = v[0];" in lt:
+            return "Inicializa la variable 'maximo' con el primer elemento del vector como punto de partida."
+        elif "v[i] > maximo" in lt:
+            return "Condición que evalúa si el elemento actual en el recorrido del vector es mayor al máximo temporal."
+        elif "maximo = v[i];" in lt:
+            return "Actualiza el máximo con el elemento mayor encontrado."
+            
+    elif "texto_reves" in binary_name:
+        if "string s;" in lt:
+            return "Declara un string para almacenar la palabra ingresada."
+        elif "s.length() - 1" in lt:
+            return "Bucle que inicia en la última posición (longitud - 1) y decrece hasta la posición 0."
+        elif "cout << s[i]" in lt:
+            return "Imprime el carácter individual en la posición 'i', mostrando la palabra al revés."
+            
+    elif "struct_usuario" in binary_name:
+        if "struct Persona" in lt:
+            return "Define una estructura personalizada llamada 'Persona' con campos heterogéneos."
+        elif "Persona p;" in lt:
+            return "Instancia la variable 'p' del tipo de la estructura Persona."
+        elif "p.nombre" in lt and "cin" in lt:
+            return "Lee los campos nombre y edad del usuario directamente a la estructura."
+            
+    elif "func_factorial" in binary_name:
+        if "int factorial(int n)" in lt:
+            return "Declara la función 'factorial' que toma un entero N y devuelve su factorial calculado."
+            
+    elif "func_swap" in binary_name:
+        if "int &a, int &b" in lt:
+            return "La función recibe los parámetros por referencia (con '&'), permitiendo modificar las variables originales."
+        elif "int aux = a;" in lt:
+            return "Almacena temporalmente el valor de 'a' en la variable temporal 'aux' para el intercambio."
+            
+    elif "func_area" in binary_name:
+        if "calcularArea" in lt and "double" in lt:
+            return "Define la función modular calcularArea que calcula y retorna el producto de la base y altura."
+            
+    elif "func_defecto" in binary_name:
+        if "double iva = 0.15" in lt:
+            return "Define un parámetro por defecto 'iva' con valor inicial del 15% (0.15)."
+            
+    elif "punt_dir" in binary_name:
+        if "int *p = &x;" in lt:
+            return "Declara el puntero a entero 'p' y le asigna la dirección física de la variable 'x' usando el operador '&'."
+        elif "Direccion:" in lt:
+            return "Muestra la dirección de memoria hexadecimal apuntada por el puntero 'p'."
+            
+    elif "punt_aritmetica" in binary_name:
+        if "int *p = v;" in lt:
+            return "Apunta el puntero al inicio del vector (el nombre del vector es equivalente a su dirección inicial)."
+        elif "*(p + i)" in lt:
+            return "Usa aritmética de punteros para desreferenciar el elemento i-ésimo del vector: *(p + i)."
+            
+    elif "punt_dinamico" in binary_name:
+        if "new int" in lt:
+            return "Reserva memoria en el montón (Heap) para albergar un entero de forma dinámica."
+        elif "delete p;" in lt:
+            return "Libera la memoria dinámica reservada en el Heap para evitar fugas de memoria."
+            
+    elif "punt_arreglo" in binary_name:
+        if "new int[n]" in lt:
+            return "Reserva memoria dinámica en el montón para un arreglo de tamaño 'n' definido por el usuario."
+        elif "delete[] p;" in lt:
+            return "Libera la memoria dinámica del arreglo completo utilizando corchetes de liberación."
+            
+    elif "rec_fibo" in binary_name:
+        if "fibo(int n)" in lt:
+            return "Función recursiva para calcular la sucesión de Fibonacci."
+        elif "n < 2" in lt:
+            return "Caso base: si N es 0 o 1, retorna N sin realizar llamadas recursivas."
+        elif "fibo(n - 1) + fibo(n - 2)" in lt:
+            return "Caso inductivo: se autoinvoca para sumar los dos elementos anteriores de la sucesión."
+            
+    elif "rec_busqueda" in binary_name:
+        if "busqueda_rec" in lt:
+            return "Función recursiva para realizar búsqueda binaria en un vector ordenado."
+        elif "ini > fin" in lt:
+            return "Caso base de fallo: si los límites se cruzan, el elemento no existe en el vector (-1)."
+        elif "medio = (ini + fin)" in lt:
+            return "Determina el elemento central del vector para dividir la búsqueda en dos mitades."
+            
+    elif "file_escribir" in binary_name:
+        if "ofstream" in lt:
+            return "Instancia un flujo de salida a archivo para crear y escribir datos en 'salida.txt'."
+        elif "archivo.close();" in lt:
+            return "Cierra el archivo para vaciar el buffer e indicar al sistema operativo la liberación del fichero."
+            
+    elif "file_leer" in binary_name:
+        if "ifstream" in lt:
+            return "Instancia un flujo de entrada para abrir y leer el archivo 'entrada.txt'."
+        elif "getline(archivo" in lt:
+            return "Lee el archivo línea a línea guardando cada línea de texto en la variable 'linea'."
             
     return "Instrucción C++ estándar que realiza operaciones y control lógico."
 

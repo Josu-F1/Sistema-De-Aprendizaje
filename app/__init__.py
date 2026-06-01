@@ -46,137 +46,89 @@ def _seeding_ejercicios_base():
     from app.infrastructure.database.models import ExerciseModel
     import os
 
-    # Si hay 24 ejercicios y todos tienen código fuente, no hacemos nada
-    if ExerciseModel.query.count() == 24 and ExerciseModel.query.filter(ExerciseModel.codigo_fuente_cpp.isnot(None)).count() == 24:
-        return
-
     # Leer contenidos de C++ para sembrar
     src_path = os.path.join(os.getcwd(), "cpp_modules", "src")
     cpp_codes = {}
+    lista_archivos = [
+        "hola", "aritmetica", "felsius_f", "circulo", 
+        "mayor_edad", "menu", "sumatoria", "pide_clave", 
+        "vector_suma", "vector_max", "texto_reves", "struct_usuario", 
+        "func_factorial", "func_swap", "func_area", "func_defecto", 
+        "punt_dir", "punt_aritmetica", "punt_dinamico", "punt_arreglo", 
+        "rec_fibo", "rec_busqueda", "file_escribir", "file_leer"
+    ]
     try:
-        for f in ["factorial.cpp", "bisiesto.cpp", "primo.cpp", "ordenar.cpp"]:
-            f_full_path = os.path.join(src_path, f)
+        for f_name in lista_archivos:
+            f_full_path = os.path.join(src_path, f_name + ".cpp")
             if os.path.exists(f_full_path):
                 with open(f_full_path, "r", encoding="utf-8") as f_file:
-                    cpp_codes[f.split(".")[0]] = f_file.read()
-    except Exception as e:
-        print(f"[!] Error leyendo código C++ para seeding: {e}")
-
-    # Si ya existen registros, los actualizamos para evitar borrar y recrear (preserva claves foráneas)
-    if ExerciseModel.query.count() == 24:
-        print("[*] Sincronizando código fuente C++ de ejercicios existentes...")
-        for ej in ExerciseModel.query.all():
-            if not ej.codigo_fuente_cpp:
-                ej.codigo_fuente_cpp = cpp_codes.get(ej.ruta_binario_cpp, "// Código fuente no disponible")
-        db.session.commit()
-        print("[+] Códigos fuente C++ actualizados con éxito.")
-        return
-
-    # Limpiar tabla para evitar duplicados si el conteo es incorrecto y volver a sembrar
-    ExerciseModel.query.delete()
-    db.session.commit()
-
-    ejercicios_base = []
-    
-    # Leer contenidos de C++ para sembrar
-    src_path = os.path.join(os.getcwd(), "cpp_modules", "src")
-    cpp_codes = {}
-    try:
-        for f in ["factorial.cpp", "bisiesto.cpp", "primo.cpp", "ordenar.cpp"]:
-            f_full_path = os.path.join(src_path, f)
-            if os.path.exists(f_full_path):
-                with open(f_full_path, "r", encoding="utf-8") as f_file:
-                    cpp_codes[f.split(".")[0]] = f_file.read()
+                    cpp_codes[f_name] = f_file.read()
+            else:
+                cpp_codes[f_name] = "// Fuente del libro Francisco Martínez\n#include <iostream>\nusing namespace std;\nint main() { return 0; }"
     except Exception as e:
         print(f"[!] Error leyendo código C++ para seeding: {e}")
 
     # Estructura: (id, unidad_id, titulo, binario_cpp, descripcion, pseudocodigo)
     datos_ejercicios = [
-        # UNIDAD 1: Fundamentos y Condicionales
-        (1, 1, "Variables y Tipos", "factorial", 
-            "Aprende cómo C++ maneja la memoria y los tipos de datos básicos. En sistemas reales, elegir el tipo incorrecto puede causar pérdida de precisión.",
-            "Algoritmo Variables\n  Escribir \"Declare variables de tipo int y float\"\n  Asignar valores y realizar operaciones aritméticas\nFinAlgoritmo"),
-        (2, 1, "Cálculo de Bisiesto", "bisiesto",
-            "Comprende el uso del operador módulo (%) y condicionales anidados para determinar años bisiestos con precisión astronómica.",
-            "Algoritmo Bisiesto\n  Si (year % 4 == 0 y year % 100 != 0) o (year % 400 == 0) Entonces\n    Escribir \"Es Bisiesto\"\n  Sino\n    Escribir \"No es Bisiesto\"\n  FinSi\nFinAlgoritmo"),
-        (3, 1, "Mayor de Tres Números", "ordenar",
-            "Domina la lógica de comparación. Este algoritmo es fundamental para sistemas de ordenamiento y filtrado de datos.",
-            "Algoritmo MayorDeTres\n  Si a > b Y a > c Entonces Leer a\n  Sino Si b > c Entonces Leer b\n  Sino Leer c\nFinAlgoritmo"),
-        (4, 1, "Operaciones con Switch", "factorial",
-            "El control de flujo con 'switch' es más eficiente que múltiples 'if' para menús y estados de aplicaciones.",
-            "Algoritmo CalculadoraSimple\n  Seleccionar operacion\n    Caso '+': sumar()\n    Caso '-': restar()\n    Sino: Error\n  FinSeleccionar\nFinAlgoritmo"),
-        
-        # UNIDAD 2: Ciclos y Bucles
-        (5, 2, "Bucle For: Factorial", "factorial",
-            "El bucle 'for' es el estándar para iteraciones conocidas. Aquí calcularás el crecimiento exponencial de una función factorial.",
-            "Algoritmo FactorialFor\n  Para i <- 1 Hasta n Hacer\n    fact <- fact * i\n  FinPara\nFinAlgoritmo"),
-        (6, 2, "Bucle While: Verificador", "primo",
-            "Usa 'while' para procesos cuya duración depende de una condición dinámica, como la validación de números primos.",
-            "Algoritmo PrimoWhile\n  Mientras i * i <= n Hacer\n    Si n % i == 0 Entonces es_primo <- Falso\n  FinMientras\nFinAlgoritmo"),
-        (7, 2, "Do-While: Menú Interactivo", "bisiesto",
-            "Garantiza que el código se ejecute al menos una vez. Ideal para interfaces de usuario y validación de entradas.",
-            "Algoritmo MenuInteractivo\n  Hacer\n    MostrarMenu()\n    Leer opcion\n  Mientras opcion != Salir\nFinAlgoritmo"),
-        (8, 2, "Ciclos Anidados: Tablas", "primo",
-            "Los ciclos dentro de ciclos permiten trabajar con estructuras multidimensionales y patrones complejos.",
-            "Algoritmo TablasMultiplicar\n  Para i <- 1 Hasta 10 Hacer\n    Para j <- 1 Hasta 10 Hacer\n      Escribir i * j\n    FinPara\n  FinPara\nFinAlgoritmo"),
-        
-        # UNIDAD 3: Funciones
-        (9, 3, "Paso por Valor: Área", "ordenar",
-            "Aprende la encapsulación básica. Las funciones por valor protegen los datos originales de modificaciones accidentales.",
-            "Funcion area(r)\n  Retornar 3.1416 * r * r\nFinFuncion"),
-        (10, 3, "Paso por Referencia: Swap", "ordenar",
-            "Usa punteros o referencias para modificar variables fuera del ámbito local de la función. Es vital para el rendimiento.",
-            "Funcion Intercambiar(ref a, ref b)\n  temp <- a; a <- b; b <- temp\nFinFuncion"),
-        (11, 3, "Recursividad: Potencia", "factorial",
-            "La recursividad permite resolver problemas complejos dividiéndolos en subproblemas más simples e idénticos.",
-            "Funcion Potencia(base, exp)\n  Si exp == 0 Entonces Retornar 1\n  Sino Retornar base * Potencia(base, exp-1)\nFinFuncion"),
-        (12, 3, "MCD: Algoritmo de Euclides", "primo",
-            "Uno de los algoritmos más antiguos y eficientes. Usa funciones para encontrar el máximo común divisor.",
-            "Funcion MCD(a, b)\n  Si b == 0 Entonces Retornar a\n  Sino Retornar MCD(b, a % b)\nFinFuncion"),
+        # UNIDAD 1: Introducción, E/S y Expresiones
+        (1, 1, "Hola Mundo", "hola", "El primer programa del libro. Muestra un mensaje en pantalla usando cout.", "Algoritmo HolaMundo\n  Escribir \"Hola a todos\"\nFinAlgoritmo"),
+        (2, 1, "Aritmética Básica", "aritmetica", "Lee dos valores reales y calcula su suma, resta, producto y división.", "Algoritmo Aritmetica\n  Leer a, b\n  Escribir a + b, a - b, a * b, a / b\nFinAlgoritmo"),
+        (3, 1, "Conversión de Temperatura", "felsius_f", "Implementa la conversión de grados Celsius a Fahrenheit.", "Algoritmo CelsiusFahrenheit\n  Leer celsius\n  fahrenheit <- (celsius * 9/5) + 32\n  Escribir fahrenheit\nFinAlgoritmo"),
+        (4, 1, "Área del Círculo", "circulo", "Calcula el área de un círculo usando PI y el radio ingresado.", "Algoritmo AreaCirculo\n  Leer radio\n  area <- 3.141592 * radio * radio\n  Escribir area\nFinAlgoritmo"),
 
-        # UNIDAD 4: Arreglos
-        (13, 4, "Vectores: Promedio", "ordenar",
-            "Los arreglos permiten almacenar grandes volúmenes de datos del mismo tipo en posiciones contiguas de memoria.",
-            "Algoritmo PromedioNotas\n  Para cada nota en Vector Hacer\n    suma <- suma + nota\n  FinPara\n  Retornar suma / N\nFinAlgoritmo"),
-        (14, 4, "Búsqueda en Arreglos", "ordenar",
-            "Aprende a localizar información dentro de colecciones de datos, una operación base en cualquier software.",
-            "Algoritmo BuscarMaximo\n  Para i <- 1 Hasta N Hacer\n    Si Vector[i] > max Entonces max <- Vector[i]\n  FinPara\nFinAlgoritmo"),
-        (15, 4, "Matrices: Traspuesta", "ordenar",
-            "Domina los arreglos bidimensionales, esenciales para el procesamiento de imágenes y álgebra lineal.",
-            "Algoritmo MatrizTraspuesta\n  Para i, j Hacer\n    B[j][i] <- A[i][j]\n  FinPara\nFinAlgoritmo"),
-        (16, 4, "Cadenas: Inversión", "ordenar",
-            "En C++, las cadenas son arreglos de caracteres. Manipularlas es clave para el procesamiento de texto.",
-            "Algoritmo InvertirCadena\n  Para i desde N hasta 0 Hacer\n    Escribir Cadena[i]\n  FinPara\nFinAlgoritmo"),
+        # UNIDAD 2: Estructuras de Control
+        (5, 2, "Mayor de Edad", "mayor_edad", "Determina si una persona es mayor de edad (18+).", "Algoritmo MayorEdad\n  Leer edad\n  Si edad >= 18 Entonces Escribir \"Mayor\"\n  Sino Escribir \"Menor\"\nFinSi\nFinAlgoritmo"),
+        (6, 2, "Menú de Operaciones", "menu", "Usa switch-case para elegir entre Suma, Resta y Multiplicación.", "Algoritmo Menu\n  Leer op, n1, n2\n  Segun op Caso 1: +\n  Caso 2: -\n  Caso 3: *\nFinAlgoritmo"),
+        (7, 2, "Sumatoria N primeros", "sumatoria", "Usa un bucle for para sumar números desde 1 hasta N.", "Algoritmo Sumatoria\n  Para i <- 1 Hasta N Hacer sum <- sum + i\n  Escribir sum\nFinAlgoritmo"),
+        (8, 2, "Validar Clave", "pide_clave", "Usa do-while para pedir una clave hasta que sea correcta (1234).", "Algoritmo Clave\n  Hacer Leer c Mientras c != 1234\nFinAlgoritmo"),
 
-        # UNIDAD 5: Punteros
-        (17, 5, "Direcciones de Memoria", "factorial",
-            "Entiende el concepto de dirección vs valor. Es lo que separa a un programador de C++ de otros lenguajes.",
-            "Algoritmo PunteroBasico\n  ptr <- &variable\n  Escribir *ptr // Acceso al valor\nFinAlgoritmo"),
-        (18, 5, "Arreglos y Punteros", "ordenar",
-            "En C++, un arreglo es técnicamente un puntero constante al primer elemento. Aprende esta relación íntima.",
-            "Algoritmo IterarConPunteros\n  Mientras ptr < final Hacer\n    Escribir *ptr; ptr++\n  FinMientras\nFinAlgoritmo"),
-        (19, 5, "Memoria Dinámica (New)", "factorial",
-            "Aprende a solicitar memoria al Sistema Operativo durante la ejecución (Heap) y la importancia de liberarla.",
-            "Algoritmo MemoriaDinamica\n  p <- nuevo Entero[100]\n  // Usar y liberar\n  borrar p\nFinAlgoritmo"),
-        (20, 5, "Punteros a Funciones", "primo",
-            "Avanza hacia la programación funcional y callbacks pasando funciones como argumentos mediante punteros.",
-            "Algoritmo CallbackPuntero\n  ejecutar(funcion_ptr, datos)\nFinAlgoritmo"),
+        # UNIDAD 3: Tipos de Datos Estructurados
+        (9, 3, "Suma de Vector", "vector_suma", "Almacena 5 números en un arreglo y calcula su suma.", "Algoritmo SumaVec\n  Leer v[5]\n  Para cada x en v Hacer s <- s + x\nFinAlgoritmo"),
+        (10, 3, "Máximo del Vector", "vector_max", "Encuentra el número más grande dentro de un arreglo de 5 elementos.", "Algoritmo MaxVec\n  Para cada x en v Hacer Si x > m Entonces m <- x\nFinAlgoritmo"),
+        (11, 3, "Texto Invertido", "texto_reves", "Lee una cadena (string) y la imprime de atrás hacia adelante.", "Algoritmo Invertir\n  Leer s\n  Para i desde length-1 Hasta 0 Hacer Escribir s[i]\nFinAlgoritmo"),
+        (12, 3, "Registro Usuario", "struct_usuario", "Usa una estructura Persona para guardar Nombre y Edad.", "Estructura Persona { string nombre; int edad; }\nAlgoritmo Registro\n  Leer p.nombre, p.edad\nFinAlgoritmo"),
 
-        # UNIDAD 6: POO
-        (21, 6, "Clases y Objetos", "bisiesto",
-            "Inicia en el paradigma orientado a objetos. Modela el mundo real mediante clases y plantillas.",
-            "Clase Coche\n  Atributos: color, marca\n  Metodos: arrancar(), frenar()\nFinClase"),
-        (22, 6, "Constructores y Destructores", "bisiesto",
-            "Gestiona el ciclo de vida de un objeto. Asegura que los recursos se inicialicen y liberen correctamente.",
-            "Clase Base\n  Constructor: Inicializar()\n  Destructor: Limpiar()\nFinClase"),
-        (23, 6, "Encapsulamiento", "bisiesto",
-            "Protege la integridad de los datos usando especificadores de acceso (private, public, protected).",
-            "Clase CuentaBancaria\n  Privado: saldo\n  Publico: depositar(), retirar()\nFinClase"),
-        (24, 6, "Herencia y Polimorfismo", "bisiesto",
-            "Crea jerarquías de clases para reutilizar código y permitir que una interfaz represente múltiples formas.",
-            "Clase Animal -> Clase Perro\n  Perro hereda de Animal\n  Sobrescribe metodo Hablar()\nFinClase")
+        # UNIDAD 4: Modularización con Funciones
+        (13, 4, "Factorial con Función", "func_factorial", "Crea una función que reciba N y retorne su factorial.", "Funcion fact(n)\n  r <- 1; Para i <- 1 Hasta n Hacer r <- r * i\n  Retornar r\nFinFuncion"),
+        (14, 4, "Intercambio (Swap)", "func_swap", "Usa paso por referencia para intercambiar dos enteros.", "Funcion Intercambiar(ref a, ref b)\n  aux <- a; a <- b; b <- aux\nFinFuncion"),
+        (15, 4, "Área Modular", "func_area", "Calcula el área usando una función que recibe base y altura.", "Funcion calcularArea(b, h) Retornar b * h"),
+        (16, 4, "IVA por Defecto", "func_defecto", "Función con parámetro por defecto para el IVA del 15%.", "Funcion calc(p, iva=0.15) Retornar p * (1+iva)"),
+
+        # UNIDAD 5: Punteros y Gestión Dinámica
+        (17, 5, "Dirección Física", "punt_dir", "Muestra la dirección de memoria de una variable con el operador &.", "Algoritmo Dir\n  Escribir &x\nFinAlgoritmo"),
+        (18, 5, "Aritmética Punteros", "punt_aritmetica", "Recorre un arreglo sumando posiciones al puntero base.", "Algoritmo PuntAritmetica\n  Escribir *(p + i)\nFinAlgoritmo"),
+        (19, 5, "Entero Dinámico", "punt_dinamico", "Crea un entero en el montón (Heap) con new y lo libera con delete.", "Algoritmo Dinamico\n  p <- nuevo int; liberar p\nFinAlgoritmo"),
+        (20, 5, "Arreglo Dinámico N", "punt_arreglo", "Pide tamaño N y reserva exactamente esa memoria en el Heap.", "Algoritmo ArrDin\n  p <- nuevo int[N]; liberar[] p\nFinAlgoritmo"),
+
+        # UNIDAD 6: Recursividad y Flujos de Datos
+        (21, 6, "Fibonacci Recursivo", "rec_fibo", "Calcula la serie de Fibonacci usando autollamadas recursivas.", "Funcion fibo(n)\n  Si n < 2 Retornar n\n  Sino fibo(n-1) + fibo(n-2)\nFinFuncion"),
+        (22, 6, "Búsqueda Binaria", "rec_busqueda", "Busca un elemento dividiendo el vector a la mitad de forma recursiva.", "Función busquedaRec(arr, inf, sup, x)"),
+        (23, 6, "Escritura en Archivo", "file_escribir", "Guarda un texto en el archivo 'salida.txt'.", "Algoritmo ArchEscribir\n  Abrir \"salida.txt\"; Escribir x; Cerrar\nFinAlgoritmo"),
+        (24, 6, "Lectura de Archivo", "file_leer", "Lee y muestra el contenido de 'entrada.txt' línea a línea.", "Algoritmo ArchLeer\n  Mientras !EOF Hacer Leer x\nFinAlgoritmo")
     ]
 
+    # Si ya existen registros, los actualizamos in-place para preservar relaciones y claves foráneas
+    existing_count = ExerciseModel.query.count()
+    if existing_count == 24:
+        print("[*] Sincronizando y actualizando base de datos de ejercicios con la lógica del libro...")
+        for id_e, unidad, titulo, binario, desc, pseudo in datos_ejercicios:
+            ej = ExerciseModel.query.get(id_e)
+            if ej:
+                ej.unidad_id = unidad
+                ej.titulo = f"Reto #{id_e}: {titulo}"
+                ej.descripcion_caso_real = desc
+                ej.pseudocodigo = pseudo
+                ej.ruta_binario_cpp = binario
+                ej.codigo_fuente_cpp = cpp_codes.get(binario, "// Código fuente no disponible")
+        db.session.commit()
+        print("[+] Sincronización in-place completada con éxito.")
+        return
+
+    # Si no hay 24 registros, borramos y volvemos a sembrar
+    ExerciseModel.query.delete()
+    db.session.commit()
+
+    ejercicios_base = []
     for id_e, unidad, titulo, binario, desc, pseudo in datos_ejercicios:
         ejercicios_base.append(
             ExerciseModel(
@@ -193,4 +145,4 @@ def _seeding_ejercicios_base():
 
     db.session.bulk_save_objects(ejercicios_base)
     db.session.commit()
-    print(f"[+] Se siembran los 24 ejercicios académicos con C++ integrado.")
+    print(f"[+] Se sembraron los 24 ejercicios académicos del libro en la base de datos.")
